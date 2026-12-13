@@ -1,0 +1,30 @@
+{% extends "yonetim/base.html" %}
+
+{% block yonetim_content %}
+<div class="ym-topbar">
+    <h1 class="ym-title">Export</h1>
+</div>
+
+<div class="ym-panel">
+    <p class="ym-muted">Export islemleri audit log'a yazilir. Tek dosyada tum site dokumu yerine modullu cikti uretilir.</p>
+    <form method="post" class="ym-filters" data-ym-ajax="false">
+        {% csrf_token %}
+        <div>
+            <label class="form-label">Modul</label>
+            <select class="form-select" name="module">
+                {% for value,label in form.fields.module.choices %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="form-label">Format</label>
+            <select class="form-select" name="format">
+                <option value="csv">CSV</option>
+                <option value="json">JSON</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-download"></i> Indir</button>
+    </form>
+</div>
+{% endblock %}

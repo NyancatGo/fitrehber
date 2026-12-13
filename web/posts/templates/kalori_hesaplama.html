@@ -1,0 +1,514 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .khs-wrap { max-width: 920px; margin: 0 auto; }
+    .khs-wrap, .khs-wrap * { box-sizing: border-box; }
+    .khs-baslik { font-size: 1.9rem; font-weight: 900; color: #0f172a; letter-spacing: -.02em; }
+    .khs-lead { color: #475569; font-size: 1.02rem; max-width: 720px; }
+    .khs-ozellikler { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .khs-ozellikler span {
+        display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+        color: #475569; background: #fff; border: 1px solid #e9edf3; border-radius: 999px; padding: 7px 13px;
+    }
+    .khs-ozellikler .bi { color: #6366f1; }
+
+    .khs-card {
+        background: #fff; border: 1px solid #e9edf3; border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, .05); padding: 22px;
+    }
+
+    /* --- Sekmeler --- */
+    .khs-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #eef2f7;
+        padding: 5px; border-radius: 14px; margin-bottom: 20px; }
+    .khs-tab {
+        border: none; background: transparent; border-radius: 10px; padding: 11px 8px;
+        font-weight: 800; font-size: 14px; color: #64748b; cursor: pointer; transition: all .15s;
+    }
+    .khs-tab.aktif { background: #fff; color: #4f46e5; box-shadow: 0 2px 8px rgba(15,23,42,.08); }
+    .khs-tab small { display: block; font-weight: 600; font-size: 11px; color: #94a3b8; margin-top: 1px; }
+    .khs-tab.aktif small { color: #818cf8; }
+
+    /* --- Form --- */
+    .khs-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+    .khs-alan { display: flex; flex-direction: column; gap: 6px; }
+    .khs-alan.khs-tam { grid-column: 1 / -1; }
+    .khs-label { font-size: 13px; font-weight: 700; color: #334155; }
+    .khs-input, .khs-select {
+        border: 1px solid #dbe1ea; border-radius: 12px; padding: 11px 13px; font-size: 15px;
+        color: #0f172a; background: #fff; width: 100%; transition: border-color .15s, box-shadow .15s;
+    }
+    .khs-input:focus, .khs-select:focus {
+        outline: none; border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+    }
+    .khs-yardim { font-size: 11.5px; color: #94a3b8; }
+
+    /* Cinsiyet segmented (radio + label, buton sizintisi yok) */
+    .khs-cinsiyet { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .khs-cinsiyet input { position: absolute; opacity: 0; pointer-events: none; }
+    .khs-cinsiyet label {
+        display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
+        border: 1px solid #dbe1ea; border-radius: 12px; padding: 11px; font-weight: 700;
+        font-size: 14px; color: #475569; transition: all .15s; margin: 0;
+    }
+    .khs-cinsiyet input:checked + label {
+        border-color: #6366f1; background: #eef2ff; color: #4f46e5;
+    }
+    .khs-cinsiyet input:focus-visible + label { box-shadow: 0 0 0 3px rgba(99,102,241,.2); }
+
+    #khs-detay-alanlar { margin-top: 14px; padding-top: 16px; border-top: 1px dashed #e2e8f0; }
+    .khs-detay-baslik { font-size: 13px; font-weight: 800; color: #4f46e5; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+
+    .khs-hesapla-btn {
+        margin-top: 18px; width: 100%; border: none; border-radius: 14px; padding: 15px;
+        font-size: 16px; font-weight: 800; color: #fff; cursor: pointer;
+        background: linear-gradient(135deg, #6366f1, #22d3ee);
+        box-shadow: 0 8px 22px rgba(99,102,241,.32); transition: transform .12s, box-shadow .12s;
+    }
+    .khs-hesapla-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(99,102,241,.4); }
+    .khs-hesapla-btn:active { transform: translateY(0); }
+
+    .khs-hata {
+        margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-weight: 600; font-size: 14px;
+        background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
+    }
+
+    /* --- Sonuc --- */
+    #khs-sonuc { margin-top: 22px; }
+    .khs-hero {
+        text-align: center; border-radius: 18px; padding: 26px 18px; color: #fff;
+        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #22d3ee 130%);
+        box-shadow: 0 12px 30px rgba(79,70,229,.3);
+    }
+    .khs-hero-num { font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+    .khs-hero-unit { font-size: 14px; font-weight: 700; opacity: .9; margin-top: 2px; }
+    .khs-hero-label { font-size: 14px; font-weight: 600; opacity: .92; margin-top: 8px; }
+    .khs-hero-makro { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: center; }
+    .khs-hero-makro .khs-m { background: rgba(255,255,255,.18); color: #fff; }
+    .khs-hero-gram { font-size: 11px; font-weight: 600; opacity: .8; }
+    .khs-hero-sub { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px;
+        background: rgba(255,255,255,.18); padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+    .khs-hero-koru { opacity: .85; }
+
+    .khs-metrik-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .khs-metrik { background: #f8fafc; border: 1px solid #eef2f7; border-radius: 14px; padding: 14px 12px; text-align: center; }
+    .khs-metrik-ust { display: block; font-size: 11.5px; font-weight: 700; color: #94a3b8; }
+    .khs-metrik-deger { display: block; font-size: 26px; font-weight: 900; color: #0f172a; line-height: 1.1; margin: 3px 0; }
+    .khs-metrik-deger small { font-size: 12px; font-weight: 700; color: #94a3b8; margin-left: 2px; }
+    .khs-metrik-alt { display: block; font-size: 11.5px; font-weight: 600; color: #64748b; }
+
+    /* --- Hedef secici (tiklanabilir serit) --- */
+    .khs-hedef-secici {
+        display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin-bottom: 14px;
+        scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+    }
+    .khs-hedef-chip {
+        flex: 0 0 auto; border: 1px solid #e9edf3; background: #fff; border-radius: 13px;
+        padding: 9px 13px; cursor: pointer; text-align: center; min-width: 92px;
+        display: flex; flex-direction: column; gap: 2px; transition: all .15s;
+    }
+    .khs-hedef-chip:hover { border-color: #c7d2fe; }
+    .khs-hedef-chip.khs-secili { border-color: #6366f1; background: #eef2ff; box-shadow: 0 4px 14px rgba(99,102,241,.16); }
+    .khs-chip-ad { font-size: 12px; font-weight: 800; color: #334155; white-space: nowrap; }
+    .khs-chip-kcal { font-size: 15px; font-weight: 900; color: #0f172a; white-space: nowrap; }
+    .khs-chip-kcal small { font-size: 10px; font-weight: 700; color: #94a3b8; margin-left: 2px; }
+    .khs-hedef-chip.khs-secili .khs-chip-ad { color: #4f46e5; }
+    .khs-chip-acik .khs-chip-kcal { color: #16a34a; }
+    .khs-chip-fazla .khs-chip-kcal { color: #ea580c; }
+
+    .khs-m { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 7px; white-space: nowrap; }
+    .khs-mp { background: #eff6ff; color: #2563eb; }
+    .khs-mk { background: #fff7ed; color: #d97706; }
+    .khs-my { background: #fef2f2; color: #dc2626; }
+
+    /* --- Makro preset secici (sonucta) --- */
+    .khs-makro-secici { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; }
+    .khs-makro-baslik { font-size: 12.5px; font-weight: 800; color: #64748b; display: inline-flex; align-items: center; gap: 5px; }
+    .khs-makro-baslik .bi { color: #6366f1; }
+    .khs-makro-tablar { display: inline-flex; gap: 6px; background: #eef2f7; padding: 4px; border-radius: 11px; flex-wrap: wrap; }
+    .khs-makro-tab {
+        border: none; background: transparent; border-radius: 8px; padding: 6px 11px;
+        font-size: 12.5px; font-weight: 700; color: #64748b; cursor: pointer; transition: all .15s;
+    }
+    .khs-makro-tab.khs-secili { background: #fff; color: #4f46e5; box-shadow: 0 2px 6px rgba(15,23,42,.08); }
+
+    .khs-ekstra-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+    .khs-ekstra { background: #f8fafc; border: 1px solid #eef2f7; border-radius: 12px; padding: 12px 14px;
+        display: flex; flex-direction: column; gap: 2px; }
+    .khs-ekstra span { font-size: 11.5px; font-weight: 700; color: #94a3b8; }
+    .khs-ekstra b { font-size: 16px; font-weight: 800; color: #0f172a; }
+    .khs-kucuk-not { font-size: 12px; color: #64748b; margin-top: 12px; }
+
+    .khs-cta { margin-top: 22px; }
+    .khs-cta-ana {
+        display: flex; align-items: center; gap: 14px; text-decoration: none;
+        border-radius: 15px; padding: 16px 18px; color: #fff;
+        background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 8px 22px rgba(22,163,74,.28);
+    }
+    .khs-cta-ana > span { flex: 1; font-weight: 800; font-size: 15px; display: flex; flex-direction: column; }
+    .khs-cta-ana small { font-weight: 600; font-size: 12px; opacity: .9; }
+    .khs-cta-ana .bi:first-child { font-size: 22px; }
+    .khs-cta-uygulama {
+        margin-top: 10px; font-size: 13px; color: #475569; background: #f1f5f9;
+        border-radius: 12px; padding: 11px 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .khs-cta-uygulama .bi { color: #6366f1; font-size: 18px; }
+
+    /* --- SEO icerik + SSS --- */
+    .khs-icerik { margin-top: 34px; color: #334155; line-height: 1.7; }
+    .khs-icerik h2 { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin: 26px 0 10px; }
+    .khs-icerik p { margin-bottom: 12px; }
+    .khs-sss details {
+        border: 1px solid #e9edf3; border-radius: 13px; padding: 4px 16px; margin-bottom: 10px; background: #fff;
+    }
+    .khs-sss summary {
+        cursor: pointer; font-weight: 700; color: #0f172a; padding: 12px 0; list-style: none;
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .khs-sss summary::-webkit-details-marker { display: none; }
+    .khs-sss summary::after { content: "\F282"; font-family: "bootstrap-icons"; color: #6366f1; transition: transform .2s; }
+    .khs-sss details[open] summary::after { transform: rotate(180deg); }
+    .khs-sss details p { color: #475569; padding-bottom: 14px; margin: 0; line-height: 1.65; }
+
+    /* base.html'deki global "main button" kurali (<=768px: height:52px !important,
+       width:100% !important, margin-bottom:12px !important, display:flex) app-stili
+       sekme + hesapla butonlarina sizar. Reset'i AYNI breakpoint'te yap (yalniz
+       <=576 degil), yoksa 576-768px arasi tabletlerde sekmeler 52px'e sikisip
+       display:flex ile <small> alt yazisi yatay kayar. */
+    @media (max-width: 768px) {
+        .khs-tab {
+            height: auto !important;
+            width: auto !important;
+            margin-bottom: 0 !important;
+            display: block !important;
+        }
+        .khs-hesapla-btn { height: auto !important; margin-bottom: 0 !important; }
+        /* Sonuctaki hedef cipleri + makro tablari da ayni global buton sizintisina maruz */
+        .khs-hedef-chip {
+            height: auto !important; width: auto !important; margin-bottom: 0 !important;
+            display: flex !important; flex-direction: column !important;
+        }
+        .khs-makro-tab { height: auto !important; width: auto !important; margin-bottom: 0 !important; display: inline-flex !important; }
+    }
+
+    @media (max-width: 575.98px) {
+        .container.py-4 { padding-left: 12px; padding-right: 12px; }
+        .khs-card { padding: 16px; border-radius: 16px; }
+        .khs-baslik { font-size: 1.5rem; }
+        .khs-form-grid { grid-template-columns: 1fr; }
+        .khs-metrik-grid { grid-template-columns: 1fr; }
+        .khs-metrik { display: grid; grid-template-columns: 1fr auto; align-items: center; text-align: left; }
+        .khs-metrik-deger { margin: 0; }
+        .khs-metrik-ust, .khs-metrik-alt { text-align: left; }
+        .khs-ekstra-grid { grid-template-columns: 1fr; }
+        .khs-hero-num { font-size: 46px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="khs-wrap">
+    <h1 class="khs-baslik mb-2">Kalori Hesaplama</h1>
+    <p class="khs-lead mb-3">
+      Yaş, boy, kilo ve aktivite düzeyine göre <b>günlük kalori ihtiyacını</b> öğren. Aynı araç
+      vücut yağ oranını, <b>vücut kitle indeksini (VKİ)</b>, ideal kiloyu, günlük su ihtiyacını ve
+      makro dağılımını da hesaplar. Daha hassas sonuç için <b>Detaylı</b> sekmesinde çevre ölçümlerini gir.
+    </p>
+
+    <div class="khs-ozellikler">
+      <span><i class="bi bi-fire"></i> Günlük kalori</span>
+      <span><i class="bi bi-graph-up"></i> Vücut yağ oranı</span>
+      <span><i class="bi bi-speedometer2"></i> VKİ</span>
+      <span><i class="bi bi-bullseye"></i> İdeal kilo</span>
+      <span><i class="bi bi-droplet-half"></i> Su ihtiyacı</span>
+      <span><i class="bi bi-pie-chart"></i> Makro dağılımı</span>
+    </div>
+
+    <div class="khs-card">
+      <div class="khs-tabs" role="tablist">
+        <button type="button" class="khs-tab aktif" data-mod="basit" aria-selected="true">
+          Basit Hesaplama <small>Temel bilgilerle hızlı sonuç</small>
+        </button>
+        <button type="button" class="khs-tab" data-mod="detayli" aria-selected="false">
+          Detaylı Hesaplama <small>Çevre ölçümleriyle hassas</small>
+        </button>
+      </div>
+
+      <form id="khs-form" method="post" action="{% url 'kalori_hesaplama' %}" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="mod" id="khs-mod" value="basit">
+
+        <div class="khs-form-grid">
+          <div class="khs-alan khs-tam">
+            <span class="khs-label">Cinsiyet</span>
+            <div class="khs-cinsiyet">
+              <input type="radio" name="cinsiyet" id="khs-c-e" value="E" checked>
+              <label for="khs-c-e"><i class="bi bi-gender-male"></i> Erkek</label>
+              <input type="radio" name="cinsiyet" id="khs-c-k" value="K">
+              <label for="khs-c-k"><i class="bi bi-gender-female"></i> Kadın</label>
+            </div>
+          </div>
+
+          <div class="khs-alan">
+            <label class="khs-label" for="khs-yas">Yaş</label>
+            <input class="khs-input" type="number" inputmode="numeric" id="khs-yas" name="yas" min="15" max="100" placeholder="örn. 28" required>
+          </div>
+          <div class="khs-alan">
+            <label class="khs-label" for="khs-boy">Boy (cm)</label>
+            <input class="khs-input" type="number" inputmode="numeric" id="khs-boy" name="boy" min="100" max="250" placeholder="örn. 175" required>
+          </div>
+          <div class="khs-alan">
+            <label class="khs-label" for="khs-kilo">Kilo (kg)</label>
+            <input class="khs-input" type="number" inputmode="decimal" id="khs-kilo" name="kilo" min="30" max="400" step="0.1" placeholder="örn. 72" required>
+          </div>
+          <div class="khs-alan khs-tam">
+            <label class="khs-label" for="khs-aktivite">Aktivite Düzeyi</label>
+            <select class="khs-select" id="khs-aktivite" name="aktivite">
+              {% for anahtar, bilgi in aktivite_secenekleri.items %}
+              <option value="{{ anahtar }}"{% if anahtar == 'orta' %} selected{% endif %}>{{ bilgi.1 }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div id="khs-detay-alanlar" class="d-none">
+          <div class="khs-detay-baslik"><i class="bi bi-rulers"></i> Çevre Ölçümleri (mezura ile)</div>
+          <div class="khs-form-grid">
+            <div class="khs-alan">
+              <label class="khs-label" for="khs-boyun">Boyun (cm)</label>
+              <input class="khs-input" type="number" inputmode="decimal" id="khs-boyun" name="boyun" min="20" max="80" step="0.1" placeholder="örn. 38">
+            </div>
+            <div class="khs-alan">
+              <label class="khs-label" for="khs-bel">Bel (cm)</label>
+              <input class="khs-input" type="number" inputmode="decimal" id="khs-bel" name="bel" min="40" max="200" step="0.1" placeholder="örn. 84">
+            </div>
+            <div class="khs-alan khs-tam" id="khs-kalca-alan">
+              <label class="khs-label" for="khs-kalca">Kalça (cm) <span class="khs-yardim">— kadınlar için</span></label>
+              <input class="khs-input" type="number" inputmode="decimal" id="khs-kalca" name="kalca" min="50" max="200" step="0.1" placeholder="örn. 96">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="khs-hesapla-btn">
+          <i class="bi bi-calculator me-1"></i> Kalorimi Hesapla
+        </button>
+      </form>
+
+      <div id="khs-hata" class="khs-hata {% if not hata %}d-none{% endif %}">{{ hata }}</div>
+      <div id="khs-sonuc" class="{% if not sonuc %}d-none{% endif %}" aria-live="polite">
+        {% if sonuc %}{% include 'partials/_kalori_sonuc.html' %}{% endif %}
+      </div>
+    </div>
+
+    <!-- SEO içeriği -->
+    <div class="khs-icerik">
+      <h2>Günlük Kalori İhtiyacı Nedir, Nasıl Hesaplanır?</h2>
+      <p>
+        Günlük kalori ihtiyacın (TDEE — Total Daily Energy Expenditure), vücudunun bir gün boyunca
+        harcadığı toplam enerjidir. Bu değer iki parçadan oluşur: dinlenme halinde harcanan
+        <b>bazal metabolizma hızı (BMR)</b> ve hareketle harcanan enerji. Hesaplayıcımız önce
+        bilimsel olarak en güvenilir kabul edilen <b>Mifflin-St Jeor</b> formülüyle BMR'ı bulur,
+        ardından aktivite düzeyine göre çarparak günlük kalori ihtiyacını verir.
+      </p>
+
+      <h2>Vücut Yağ Oranı: US Navy ve BMI Yöntemi</h2>
+      <p>
+        Kilo tek başına yağ ve kasın toplamıdır; asıl önemli olan vücut yağ oranıdır. Basit modda
+        yağ oranını vücut kitle indeksinden (Deurenberg) tahmin ederiz. Detaylı modda ise yalnızca
+        bir mezurayla yapılan, ordularda da kullanılan <b>US Navy yöntemini</b> uygularız; boyun,
+        bel ve (kadınlarda) kalça çevresine dayanır ve özel cihaz gerektirmeden yaklaşık %3-4 hata
+        payıyla sonuç verir.
+      </p>
+
+      <h2>Kilo Vermek veya Almak İçin Kaç Kalori?</h2>
+      <p>
+        Kilo vermek için günlük kalori ihtiyacının altında (kalori açığı), kilo almak için üstünde
+        (kalori fazlası) beslenmen gerekir. Sağlıklı bir hız haftada 0,25-0,5 kg'dır; bu da günde
+        250-500 kalorilik bir farka denk gelir. Hesaplayıcımız tüm bu senaryoları, her biri için
+        protein/karbonhidrat/yağ dağılımıyla birlikte tek tabloda gösterir.
+      </p>
+
+      <h2>Vücut Kitle İndeksi (VKİ) ve İdeal Kilo Hesaplama</h2>
+      <p>
+        Vücut kitle indeksi (VKİ), kilonun boyun karesine bölünmesiyle bulunan ve kilonun boya göre
+        sağlıklı olup olmadığını gösteren bir orandır. 18,5'in altı zayıf, 18,5-24,9 arası normal,
+        25-29,9 fazla kilolu, 30 ve üzeri obez kabul edilir. Hesaplayıcımız kalori sonucuyla birlikte
+        VKİ değerini, kategorisini ve boyuna uygun <b>ideal kilo aralığını</b> da gösterir; böylece
+        ayrı bir VKİ hesaplama aracına ihtiyaç duymazsın.
+      </p>
+
+      <h2>Günlük Su İhtiyacı Hesaplama</h2>
+      <p>
+        Vücudun günlük su ihtiyacı kabaca vücut ağırlığının her kilogramı için 35 ml'dir; örneğin
+        70 kilo biri için günde yaklaşık 2,5 litre. Egzersiz, sıcak hava ve yüksek proteinli beslenme
+        bu miktarı artırır. Araç, kilona göre kişisel günlük su ihtiyacını da hesaplayıp sonuç
+        ekranında gösterir.
+      </p>
+
+      <h2>Makro Hesaplama: Protein, Karbonhidrat, Yağ</h2>
+      <p>
+        Kalori kadar önemli olan, o kalorinin makro besinlere dağılımıdır. Dengeli bir dağılım kabaca
+        %30 protein, %45 karbonhidrat, %25 yağdır; kas kazanımı veya kilo verme döneminde protein
+        oranı yükseltilebilir. Hesaplayıcı, her kalori hedefi için <b>makro gramlarını</b> dengeli,
+        yüksek protein ve düşük karbonhidrat olmak üzere üç farklı seçenekle verir.
+      </p>
+
+      <h2>Sık Sorulan Sorular</h2>
+      <div class="khs-sss">
+        {% for s in sss %}
+        <details{% if forloop.first %} open{% endif %}>
+          <summary>{{ s.soru }}</summary>
+          <p>{{ s.cevap }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("khs-form");
+  var modInput = document.getElementById("khs-mod");
+  var detayAlanlar = document.getElementById("khs-detay-alanlar");
+  var kalcaAlan = document.getElementById("khs-kalca-alan");
+  var sonucKutu = document.getElementById("khs-sonuc");
+  var hataKutu = document.getElementById("khs-hata");
+  var hesaplaBtn = form.querySelector(".khs-hesapla-btn");
+  var tablar = document.querySelectorAll(".khs-tab");
+  var csrf = (form.querySelector("[name=csrfmiddlewaretoken]") || {}).value || "";
+  var hesaplandi = false;
+
+  function kadinMi() {
+    var k = document.getElementById("khs-c-k");
+    return k && k.checked;
+  }
+  function kalcaGorunur() {
+    // Kalca yalnizca Detayli + Kadin'da gerekli.
+    var goster = modInput.value === "detayli" && kadinMi();
+    kalcaAlan.classList.toggle("d-none", !goster);
+  }
+
+  tablar.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tablar.forEach(function (x) { x.classList.remove("aktif"); x.setAttribute("aria-selected", "false"); });
+      t.classList.add("aktif"); t.setAttribute("aria-selected", "true");
+      modInput.value = t.dataset.mod;
+      detayAlanlar.classList.toggle("d-none", t.dataset.mod !== "detayli");
+      kalcaGorunur();
+      if (hesaplandi) gonder();
+    });
+  });
+
+  document.querySelectorAll("input[name=cinsiyet]").forEach(function (r) {
+    r.addEventListener("change", function () { kalcaGorunur(); if (hesaplandi) gonder(); });
+  });
+
+  // --- Sonuc icindeki hedef secici + makro preset (sunucuya gitmeden, gomulu veriden) ---
+  var seciliHedef = "koru";
+  var aktifMakro = "dengeli";
+
+  function hedeflerVerisi() {
+    var el = document.getElementById("khs-hedefler-data");
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { return null; }
+  }
+  function heroGuncelle() {
+    var veri = hedeflerVerisi();
+    if (!veri) return;
+    var h = null;
+    for (var i = 0; i < veri.length; i++) { if (veri[i].anahtar === seciliHedef) { h = veri[i]; break; } }
+    if (!h) return;
+    var num = document.getElementById("khs-hero-num");
+    var label = document.getElementById("khs-hero-label");
+    var makro = document.getElementById("khs-hero-makro");
+    if (num) num.textContent = h.kalori;
+    if (label) {
+      label.textContent = h.anahtar === "koru"
+        ? "Kilonu korumak için günlük kalori ihtiyacın"
+        : h.etiket + (h.haftalik_kg ? " · haftada " + String(Math.abs(h.haftalik_kg)).replace(".", ",") + " kg" : "");
+    }
+    if (makro) {
+      var m = (h.makro_presetler && h.makro_presetler[aktifMakro]) || {};
+      makro.innerHTML =
+        '<span class="khs-m khs-mp">P ' + (m.protein || 0) + '</span>' +
+        '<span class="khs-m khs-mk">K ' + (m.karbonhidrat || 0) + '</span>' +
+        '<span class="khs-m khs-my">Y ' + (m.yag || 0) + '</span>' +
+        '<span class="khs-hero-gram">gram</span>';
+    }
+  }
+  // Delegasyon: sonuc her fetch'te yenilense de tek dinleyici yeter.
+  sonucKutu.addEventListener("click", function (e) {
+    var chip = e.target.closest(".khs-hedef-chip");
+    if (chip) {
+      seciliHedef = chip.dataset.anahtar;
+      sonucKutu.querySelectorAll(".khs-hedef-chip").forEach(function (c) {
+        var s = (c === chip);
+        c.classList.toggle("khs-secili", s);
+        c.setAttribute("aria-selected", s ? "true" : "false");
+      });
+      heroGuncelle();
+      return;
+    }
+    var mtab = e.target.closest(".khs-makro-tab");
+    if (mtab) {
+      aktifMakro = mtab.dataset.oran;
+      sonucKutu.querySelectorAll(".khs-makro-tab").forEach(function (c) {
+        c.classList.toggle("khs-secili", c === mtab);
+      });
+      heroGuncelle();
+    }
+  });
+
+  function hataGoster(mesaj) {
+    hataKutu.textContent = mesaj;
+    hataKutu.classList.remove("d-none");
+    sonucKutu.classList.add("d-none");
+  }
+
+  function gonder() {
+    hataKutu.classList.add("d-none");
+    var eskiHtml = hesaplaBtn.innerHTML;
+    hesaplaBtn.disabled = true;
+    hesaplaBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Hesaplanıyor';
+
+    fetch("{% url 'kalori_hesapla' %}", {
+      method: "POST",
+      headers: { "X-CSRFToken": csrf, "X-Requested-With": "XMLHttpRequest" },
+      body: new FormData(form),
+    }).then(function (r) {
+      return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+    }).then(function (res) {
+      if (!res.ok || res.data.error) {
+        hataGoster(res.data.error || "Hesaplama sırasında bir sorun oluştu.");
+        return;
+      }
+      sonucKutu.innerHTML = res.data.html;
+      // Yeni hesap: sunucu Koru/Dengeli vurgulu render eder; JS durumunu da esitle.
+      seciliHedef = "koru";
+      aktifMakro = "dengeli";
+      sonucKutu.classList.remove("d-none");
+      hesaplandi = true;
+      sonucKutu.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }).catch(function () {
+      hataGoster("Bağlantı hatası. Lütfen tekrar dene.");
+    }).finally(function () {
+      hesaplaBtn.disabled = false;
+      hesaplaBtn.innerHTML = eskiHtml;
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    gonder();
+  });
+
+  kalcaGorunur();
+})();
+</script>
+{% endblock %}

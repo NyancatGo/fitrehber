@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+.env
+.venv/
+
+# CI her deploy'da uretir ve sunucuya yukler; uretimde git'e girmez.
+DEPLOY_ID
+.env.*
+!.env.example
+*.sqlite3
+media/
+staticfiles/

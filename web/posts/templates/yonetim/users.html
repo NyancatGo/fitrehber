@@ -1,0 +1,88 @@
+{% extends "yonetim/base.html" %}
+
+{% load posts_image_tags %}
+
+{% block yonetim_content %}
+<div class="ym-topbar">
+    <h1 class="ym-title">Kullanicilar</h1>
+</div>
+
+<div class="ym-panel">
+    <form method="get" class="ym-filters">
+        <div>
+            <label class="form-label">Arama</label>
+            <input class="form-control" name="q" value="{{ q }}" placeholder="username veya e-posta">
+        </div>
+        <div>
+            <label class="form-label">Durum</label>
+            <select class="form-select" name="status">
+                <option value="hepsi" {% if status == 'hepsi' %}selected{% endif %}>Hepsi</option>
+                <option value="normal" {% if status == 'normal' %}selected{% endif %}>Normal</option>
+                <option value="banli" {% if status == 'banli' %}selected{% endif %}>Banli</option>
+                <option value="susturulmus" {% if status == 'susturulmus' %}selected{% endif %}>Susturulmus</option>
+                <option value="pasif" {% if status == 'pasif' %}selected{% endif %}>Pasif</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+    </form>
+</div>
+
+<div class="ym-panel">
+    <div class="ym-table-wrap">
+    <table class="ym-table">
+        <colgroup>
+            <col style="width: 56px;">
+            <col style="width: 190px;">
+            <col style="width: 260px;">
+            <col style="width: 100px;">
+            <col style="width: 80px;">
+            <col style="width: 80px;">
+            <col style="width: 130px;">
+            <col style="width: 112px;">
+        </colgroup>
+        <thead><tr><th></th><th>Kullanici</th><th>E-posta</th><th>Durum</th><th>Icerik</th><th>Yorum</th><th>Son aktivite</th><th class="ym-actions-cell"></th></tr></thead>
+        <tbody>
+        {% for item in users %}
+            <tr>
+                <td style="width: 48px;">
+                    {% with avatar=item|avatar_url %}
+                    {% if avatar %}
+                    <img src="{{ avatar }}" alt="{{ item.username }}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);">
+                    {% else %}
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6366f1 0%, #a78bfa 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.8rem; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);">
+                        {{ item.username|slice:":1"|upper }}
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+                </td>
+                <td class="ym-cell-truncate"><a href="{% url 'yonetim:user_detail' item.id %}">{{ item.username }}</a></td>
+                <td class="ym-cell-truncate">{{ item.email }}</td>
+                <td>
+                    {% if item.profil.is_banned %}<span class="ym-badge">Banli</span>
+                    {% elif not item.is_active %}<span class="ym-badge">Pasif</span>
+                    {% elif item.profil.timeout_until and item.profil.timeout_until > now %}<span class="ym-badge">Susturulmus</span>
+                    {% else %}<span class="ym-badge">Aktif</span>{% endif %}
+                </td>
+                <td>{{ item.icerik_sayisi }}</td>
+                <td>{{ item.yorum_sayisi }}</td>
+                <td>{{ item.son_aktivite|date:"d.m.Y H:i"|default:"-" }}</td>
+                <td class="ym-actions-cell">
+                    <div class="ym-actions">
+                        <a class="btn btn-sm btn-outline-primary ym-icon-btn" href="{% url 'yonetim:user_detail' item.id %}" title="Detay"><i class="bi bi-eye"></i></a>
+                        <form method="post" action="{% url 'yonetim:user_ban_toggle' item.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button class="btn btn-sm btn-outline-danger ym-icon-btn" type="submit" title="{% if item.profil.is_banned %}Banı kaldır{% else %}Banla{% endif %}"><i class="bi bi-slash-circle"></i></button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="7" class="ym-muted">Kayit bulunamadi.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% include "yonetim/pagination.html" with page_obj=users %}
+</div>
+{% endblock %}

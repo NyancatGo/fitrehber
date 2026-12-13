@@ -1,0 +1,15 @@
+{% extends "yonetim/base.html" %}
+
+{% block yonetim_content %}
+<div class="ym-topbar">
+    <h1 class="ym-title">{{ title }}</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ request.META.HTTP_REFERER|default:'/' }}">Geri</a>
+</div>
+<div class="ym-panel">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Kaydet</button>
+    </form>
+</div>
+{% endblock %}

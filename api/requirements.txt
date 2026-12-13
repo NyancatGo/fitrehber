@@ -1,0 +1,31 @@
+# FitRehber API runtime bagimliliklari.
+# Production: cPanel/Passenger (Python 3.11) + MariaDB.
+#
+# Upper bound'lar (<X+1) major surprise'lari engellemek icin; minor/patch
+# guncellemeleri serbest. Yeni major'a gecerken testleri tekrar kosturup
+# bu dosyayi guncelle.
+
+# Web framework
+Django>=5.2,<6.1
+
+# REST API katmani
+djangorestframework>=3.15,<4
+
+# CORS middleware (settings.INSTALLED_APPS + MIDDLEWARE'de aktif)
+django-cors-headers>=4.0,<5
+
+# JWT auth (REST_FRAMEWORK.DEFAULT_AUTHENTICATION_CLASSES'da kullaniliyor)
+djangorestframework-simplejwt>=5.3,<6
+
+# .env dosyalarini settings.py'da yukluyoruz
+python-dotenv>=1.0,<2
+
+# MariaDB/MySQL driver — Django'ya MySQLdb gibi tanitiliyor
+# (bkz. fitrehber_api/__init__.py: pymysql.install_as_MySQLdb())
+PyMySQL>=1.1,<2
+
+# Goruntu isleme (profil/icerik resim normalize, EXIF, thumbnail)
+Pillow>=10.0,<12
+
+# HTML parse (makale yazi_mobil_bloklar normalizer + dump scriptleri)
+beautifulsoup4>=4.12,<5

@@ -1,0 +1,32 @@
+# FitRehber WEB runtime bagimliliklari.
+# Production: cPanel/Passenger + MySQL.
+#
+# Upper bound'lar (<X+1) major surprise'lari engellemek icin; minor/patch
+# guncellemeleri serbest. Yeni major'a gecerken testleri tekrar kosturup
+# bu dosyayi guncelle. (CI ayni araligi kurar, boylece test ortami ile
+# prod arasinda major surum kaymasi olmaz.)
+
+Django>=5.2,<6.0
+PyMySQL>=1.1,<2
+Pillow>=10.0,<12
+# HTML parse — kullanici icerigi temizleme (posts/html_sanitizer.py) icin.
+# Bu olmadan posts/forms.py import edilirken ModuleNotFoundError olur ve
+# URLConf yuklenemedigi icin CI'da test + check + makemigrations adimlarinin
+# UCU birden basarisiz olur (deploy sessizce gerceklesmez).
+beautifulsoup4>=4.12,<5
+django-allauth>=65.0,<66
+requests>=2.31,<3
+requests-oauthlib>=2.0,<3
+# PyJWT GERI GELDI — allauth'in Google saglayicisi icin ZORUNLU.
+# allauth.socialaccount.providers.google -> views.py -> jwtkit.verify_and_decode()
+# -> allauth.core.internal.deferred.jwt. Bu "deferred" (gecikmeli) bir import:
+# site acilirken hata vermez, ancak ilk Google OAuth token dogrulamasi
+# yapildiginda PyJWT yuklu degilse ModuleNotFoundError olur ve Google ile
+# giris CALISMAZ. Bu yuzden PyJWT burada kalici olmali; sadece "hicbir yerde
+# import edilmiyor" diye bakmak yaniltici — allauth import zinciri uzerinden
+# dolayli olarak kullaniyor.
+PyJWT>=2.8,<3
+cryptography>=42.0,<47
+whitenoise>=6.6,<7
+python-dotenv>=1.0,<2
+resend>=2.0,<3

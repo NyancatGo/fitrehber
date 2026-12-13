@@ -1,0 +1,79 @@
+name: Ekran goruntuleri
+
+# README'deki ekran goruntulerini seed_demo verisiyle yeniden ceker.
+# Actions sekmesinden elle calistirilir; sonuc "ekran-goruntuleri" artifact'i olarak indirilir.
+on:
+  workflow_dispatch:
+    inputs:
+      dala_yaz:
+        description: Gorselleri ayrica ekran-goruntuleri dalina da yaz
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  DEBUG: 'True'
+  SECRET_KEY: ekran-goruntusu-icin-gecici-anahtar-0000000000
+  ALLOWED_HOSTS: localhost,127.0.0.1
+  DB_ENGINE: sqlite
+  DB_NAME: ${{ github.workspace }}/demo.sqlite3
+  FITREHBER_DEMO_SIFRE: fitrehber-demo
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Bagimliliklar
+        run: |
+          pip install -r web/requirements.txt -r api/requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Demo veritabani
+        working-directory: web
+        run: |
+          python manage.py migrate --noinput
+          python manage.py createcachetable
+          python manage.py seed_demo --password "$FITREHBER_DEMO_SIFRE"
+      - name: Sunucular
+        run: |
+          (cd web && nohup python manage.py runserver 0.0.0.0:8000 > ../web.log 2>&1 &)
+          (cd api && CORS_ALLOW_ALL_ORIGINS=True PUBLIC_SITE_BASE_URL=http://localhost:8000 nohup python manage.py runserver 0.0.0.0:8001 > ../api.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:8000/ >/dev/null && curl -sf http://localhost:8001/api/health/ >/dev/null && break; sleep 2; done
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Flutter web derlemesi
+        id: flutter
+        continue-on-error: true
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter build web --release --dart-define=API_BASE_URL=http://localhost:8001/api --dart-define=WEB_BASE_URL=http://localhost:8000
+          (cd build/web && nohup python -m http.server 8080 > ../../../mobil.log 2>&1 &)
+          sleep 2
+      - name: Ekran goruntulerini cek
+        env:
+          MOBIL_URL: ${{ steps.flutter.outcome == 'success' && 'http://localhost:8080' || '' }}
+        run: python docs/screenshots/cek.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ekran-goruntuleri
+          path: docs/screenshots/*.png
+      - name: Gorselleri ekran-goruntuleri dalina yaz
+        if: inputs.dala_yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git checkout -B ekran-goruntuleri
+          git add docs/screenshots/*.png
+          git commit -m "docs: ekran goruntulerini yenile"
+          git push -f origin ekran-goruntuleri
+      - name: Sunucu kayitlari (hata ayiklama)
+        if: always()
+        run: tail -n 40 web.log api.log mobil.log 2>/dev/null || true

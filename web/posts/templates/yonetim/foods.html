@@ -1,0 +1,53 @@
+{% extends "yonetim/base.html" %}
+
+{% block yonetim_content %}
+<div class="ym-topbar">
+    <h1 class="ym-title">Besin Merkezi</h1>
+</div>
+
+<div class="ym-panel">
+    <form method="get" class="ym-filters">
+        <div><label class="form-label">Arama</label><input class="form-control" name="q" value="{{ q }}" placeholder="besin, marka, barkod"></div>
+        <div>
+            <label class="form-label">Onay</label>
+            <select class="form-select" name="verified">
+                <option value="">Hepsi</option>
+                <option value="1" {% if verified == '1' %}selected{% endif %}>Onayli</option>
+                <option value="0" {% if verified == '0' %}selected{% endif %}>Onaysiz</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+    </form>
+</div>
+
+<div class="ym-panel">
+    <h2 class="h5">Yeni besin</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="ym-grid">{{ form.as_p }}</div>
+        <button class="btn btn-primary" type="submit">Olustur</button>
+    </form>
+</div>
+
+<div class="ym-panel">
+    <table class="ym-table">
+        <thead><tr><th>Ad</th><th>Marka</th><th>Barkod</th><th>Kalori</th><th>Makro</th><th>Onay</th><th></th></tr></thead>
+        <tbody>
+        {% for item in foods %}
+        <tr>
+            <td>{{ item.isim }}</td>
+            <td>{{ item.marka|default:"-" }}</td>
+            <td>{{ item.barkod|default:"-" }}</td>
+            <td>{{ item.kalori_100g }}</td>
+            <td>P {{ item.protein_100g }} / K {{ item.karbonhidrat_100g }} / Y {{ item.yag_100g }}</td>
+            <td>{{ item.is_verified|yesno:"Onayli,Onaysiz" }}</td>
+            <td><a class="btn btn-sm btn-outline-primary" href="{% url 'yonetim:food_edit' item.id %}"><i class="bi bi-pencil"></i></a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="ym-muted">Besin bulunamadi.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% include "yonetim/pagination.html" with page_obj=foods %}
+</div>
+{% endblock %}

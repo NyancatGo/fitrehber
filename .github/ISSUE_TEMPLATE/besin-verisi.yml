@@ -1,0 +1,22 @@
+name: Besin verisi düzeltmesi / Food data fix
+description: Yanlış veya eksik besin değeri, porsiyon ya da isim
+labels: [besin-verisi, good first issue]
+body:
+  - type: input
+    id: besin
+    attributes:
+      label: Besin adı
+      placeholder: "Örn: Mercimek çorbası"
+    validations:
+      required: true
+  - type: textarea
+    id: sorun
+    attributes:
+      label: Ne yanlış veya eksik?
+      placeholder: "Örn: 100 g için 250 kcal yazıyor, olması gereken ~55 kcal"
+    validations:
+      required: true
+  - type: input
+    id: kaynak
+    attributes:
+      label: Doğru değerin kaynağı (ambalaj, TürKomp, USDA bağlantısı...)

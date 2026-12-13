@@ -62,7 +62,7 @@ dependencies:
   flutter_html: ^3.0.0-beta.2
   # html 0.15.7, flutter_html 3.0.0'in kullandigi query_selector.matches
   # fonksiyonunu kaldirdi (derleme hatasi). flutter_html guncellenene kadar sabit.
-  html: '>=0.15.6 <0.15.7'
+  html: ^0.15.8
   flutter_markdown_plus: ^1.0.7
   image_picker: ^1.2.2
   mobile_scanner: ^7.2.0

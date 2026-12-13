@@ -12,7 +12,7 @@ Django>=5.2,<6.1
 djangorestframework>=3.15,<4
 
 # CORS middleware (settings.INSTALLED_APPS + MIDDLEWARE'de aktif)
-django-cors-headers>=4.0,<5
+django-cors-headers>=4.9.0,<5
 
 # JWT auth (REST_FRAMEWORK.DEFAULT_AUTHENTICATION_CLASSES'da kullaniliyor)
 djangorestframework-simplejwt>=5.3,<6

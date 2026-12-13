@@ -1,0 +1,28 @@
+{% extends "yasal/yasal_base.html" %}
+
+{% block yasal_baslik %}İletişim{% endblock %}
+
+{% block yasal_icerik %}
+<p>
+    FitRehber ile ilgili her türlü soru, görüş, öneri, içerik düzeltme talebi veya
+    iş birliği teklifi için bize aşağıdaki kanaldan ulaşabilirsiniz.
+</p>
+
+<div class="yasal-kutu">
+    <p class="mb-1"><strong>E-posta:</strong> <a href="mailto:fitrehber.iletisim@gmail.com">fitrehber.iletisim@gmail.com</a></p>
+    <p class="mb-0"><strong>Web:</strong> <a href="https://fitrehber.com.tr">fitrehber.com.tr</a></p>
+</div>
+
+<h2>Hangi Konularda Yazabilirsiniz?</h2>
+<ul>
+    <li><strong>İçerik düzeltme:</strong> Bir makalede hata veya güncelliğini yitirmiş bilgi fark ettiyseniz bildirin, en kısa sürede inceleyelim.</li>
+    <li><strong>Hesap ve teknik sorunlar:</strong> Giriş, kayıt, e-posta doğrulama gibi konularda yaşadığınız problemler.</li>
+    <li><strong>KVKK / kişisel veri talepleri:</strong> Kişisel verilerinizle ilgili bilgi, düzeltme veya silme talepleriniz için
+        (ayrıntılar için <a href="{% url 'kvkk' %}">KVKK Aydınlatma Metni</a> sayfasına bakın).</li>
+    <li><strong>Reklam ve iş birliği:</strong> Sponsorluk ve tanıtım teklifleri.</li>
+</ul>
+
+<p>
+    Mesajlarınıza genellikle 2-3 iş günü içinde dönüş yapıyoruz.
+</p>
+{% endblock %}

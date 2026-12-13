@@ -1,0 +1,1593 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Beslenme Takibi · FitRehber{% endblock %}
+{% block meta_description %}Günlük kalori, makro ve su takibini FitRehber ile yap.{% endblock %}
+{% block meta_robots %}noindex,nofollow{% endblock %}
+
+{% block extra_css %}
+<style>
+    html, body { overflow-x: hidden; }
+    /* Modal arka plan kaymasını Bootstrap'in .modal-open hali yönetir.
+       Eski position:fixed + top:-scrollY kilidi kapanınca sayfayı bir an
+       en üste atıp geri getiriyordu. */
+    .bsl-wrap { max-width: 880px; margin: 0 auto; overflow-x: hidden; overflow-x: clip; }
+    .bsl-wrap, .bsl-wrap * { box-sizing: border-box; }
+    .bsl-card {
+        background: #fff; border: 1px solid #e9edf3; border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        max-width: 100%; overflow: hidden;
+    }
+    /* --- Gün seçici --- */
+    .bsl-date-head {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center; gap: 10px;
+    }
+    .bsl-gun-row {
+        display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px;
+        align-items: stretch; gap: 8px; width: 100%; max-width: 100%;
+        overflow: hidden;
+    }
+    .bsl-gun-strip {
+        display: grid; grid-template-columns: repeat(var(--bsl-day-count, 7), minmax(0, 1fr));
+        align-items: stretch; gap: 8px; min-width: 0; width: 100%; max-width: 100%;
+        overflow: hidden;
+    }
+    .bsl-gun-chip {
+        min-width: 0; width: 100%; max-width: 100%; border: 1px solid #e9edf3; border-radius: 14px;
+        background: #fff; padding: 8px 2px; text-align: center; cursor: pointer;
+        transition: all .15s ease; user-select: none; min-height: 54px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .bsl-gun-chip:hover { border-color: #c7d2fe; }
+    .bsl-gun-chip .g-ad { font-size: 11px; font-weight: 700; color: #64748b; }
+    .bsl-gun-chip .g-no { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .bsl-gun-chip.secili {
+        background: linear-gradient(135deg, #22d3ee, #6366f1); border-color: transparent;
+    }
+    .bsl-gun-chip.secili .g-ad, .bsl-gun-chip.secili .g-no { color: #fff; }
+    .bsl-gun-chip.bugun:not(.secili) { border-color: #22d3ee; }
+    .bsl-gun-chip.disabled { opacity: .4; pointer-events: none; }
+    .bsl-nav-btn {
+        width: 100%; min-width: 0; border: 1px solid #e9edf3; border-radius: 14px; background: #fff;
+        color: #6366f1; font-size: 18px; cursor: pointer;
+    }
+    .bsl-nav-btn:hover { background: #f8fafc; }
+
+    /* --- Özet halka + barlar --- */
+    .bsl-ring-wrap { position: relative; width: 130px; height: 130px; flex: 0 0 auto; }
+    .bsl-ring-text {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+    }
+    .bsl-ring-buyuk { font-size: 26px; font-weight: 800; color: #0f172a; line-height: 1; }
+    .bsl-ring-kucuk { font-size: 11px; font-weight: 600; color: #64748b; margin-top: 2px; }
+    .bsl-ring-asim .bsl-ring-buyuk { color: #ef4444; }
+    .bsl-kalori-metrikler { gap: 10px; }
+    .bsl-makro-bar-bg { height: 8px; background: #eef2f7; border-radius: 5px; overflow: hidden; }
+    .bsl-makro-bar-fill { height: 100%; border-radius: 5px; transition: width .3s ease; }
+    .bsl-akilli-ozet {
+        display: flex; align-items: flex-start; gap: 12px;
+        padding: 13px 14px; border-radius: 16px; border: 1px solid #dbeafe;
+        background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    }
+    .bsl-akilli-ozet.bsl-iyi { border-color: #bbf7d0; background: linear-gradient(135deg, #f0fdf4, #f8fafc); }
+    .bsl-akilli-ozet.bsl-uyari { border-color: #fed7aa; background: linear-gradient(135deg, #fff7ed, #f8fafc); }
+    .bsl-akilli-ozet.bsl-kritik { border-color: #fecaca; background: linear-gradient(135deg, #fef2f2, #f8fafc); }
+    .bsl-akilli-icon {
+        width: 34px; height: 34px; border-radius: 11px; flex: 0 0 auto;
+        display: flex; align-items: center; justify-content: center; color: #fff;
+        background: #2563eb;
+    }
+    .bsl-akilli-ozet.bsl-iyi .bsl-akilli-icon { background: #16a34a; }
+    .bsl-akilli-ozet.bsl-uyari .bsl-akilli-icon { background: #f97316; }
+    .bsl-akilli-ozet.bsl-kritik .bsl-akilli-icon { background: #ef4444; }
+    .bsl-akilli-baslik { font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .bsl-akilli-metin { color: #475569; font-size: 13px; line-height: 1.35; margin-top: 2px; }
+    .bsl-akilli-mini { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .bsl-akilli-mini span {
+        border: 1px solid rgba(148, 163, 184, .28); background: rgba(255,255,255,.62);
+        border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 700; color: #475569;
+    }
+    .bsl-akilli-action {
+        border: 1px solid #c7d2fe; background: #fff; color: #4f46e5;
+        border-radius: 12px; padding: 8px 11px; margin-top: 10px;
+        font-size: 12px; font-weight: 800; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 6px;
+    }
+    .bsl-akilli-action:hover { background: #eef2ff; }
+
+    /* --- Öğün blokları --- */
+    .bsl-ogun-head { display: flex; align-items: center; justify-content: space-between; }
+    .bsl-ogun-baslik { min-width: 0; }
+    .bsl-ogun-meta {
+        color: #64748b; font-size: 12px; line-height: 1.25;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bsl-ogun-ikon {
+        width: 38px; height: 38px; border-radius: 11px; display: flex;
+        align-items: center; justify-content: center; font-size: 18px; color: #fff;
+    }
+    .bsl-ogun-bos { background: #fff; }
+    .bsl-ogun-bos .bsl-ogun-meta { color: #94a3b8; }
+    .bsl-ogun-kisa {
+        display: grid; grid-auto-flow: column; grid-auto-columns: minmax(138px, 1fr);
+        gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 2px;
+        scrollbar-width: thin;
+    }
+    .bsl-ogun-kisa-btn {
+        border: 1px solid #e9edf3; background: #fff; border-radius: 14px;
+        padding: 10px 11px; min-width: 0; cursor: pointer; text-align: left;
+        display: grid; gap: 3px; box-shadow: 0 4px 14px rgba(15, 23, 42, .035);
+    }
+    .bsl-ogun-kisa-btn:hover, .bsl-ogun-kisa-btn:focus-visible {
+        border-color: #c7d2fe; background: #f8faff; outline: none;
+    }
+    .bsl-ogun-kisa-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .bsl-ogun-kisa-dot { width: 9px; height: 9px; border-radius: 999px; flex: 0 0 auto; }
+    .bsl-ogun-kisa-ad {
+        font-size: 12px; font-weight: 800; color: #0f172a;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bsl-ogun-kisa-kcal { font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1.05; }
+    .bsl-ogun-kisa-alt {
+        font-size: 11px; font-weight: 700; color: #64748b;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bsl-ogun-vurgu { animation: bslPulseCard .8s ease; }
+    @keyframes bslPulseCard {
+        0% { box-shadow: 0 0 0 0 rgba(99,102,241,.28); border-color: #c7d2fe; }
+        100% { box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04); }
+    }
+    .bsl-kayit {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center; gap: 10px; padding: 10px 0;
+        border-top: 1px solid #f1f5f9;
+    }
+    .bsl-kayit .k-bilgi { min-width: 0; }
+    .bsl-kayit .k-ad {
+        font-weight: 600; color: #0f172a; font-size: 14px;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bsl-kayit .k-alt {
+        font-size: 12px; color: #94a3b8;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bsl-kayit .k-sag { display: flex; align-items: center; gap: 4px; min-width: max-content; }
+    .bsl-kayit .k-actions { display: flex; align-items: center; gap: 2px; }
+    .bsl-kayit .k-kcal { font-weight: 800; color: #f97316; font-size: 14px; white-space: nowrap; }
+    .bsl-mini-btn {
+        border: none; background: transparent; color: #94a3b8; font-size: 16px;
+        cursor: pointer; padding: 2px 6px; border-radius: 8px; min-width: 30px; min-height: 30px;
+    }
+    .bsl-mini-btn:hover { background: #f1f5f9; color: #0f172a; }
+    .bsl-ekle-btn {
+        border: 1px dashed #c7d2fe; background: #f8faff; color: #4f46e5; font-weight: 700;
+        border-radius: 12px; padding: 9px; width: 100%; cursor: pointer; font-size: 13px;
+    }
+    .bsl-ekle-btn:hover { background: #eef2ff; }
+
+    /* --- Su --- */
+    .bsl-su-btn {
+        border: 1px solid #bae6fd; background: #f0f9ff; color: #0284c7; font-weight: 700;
+        border-radius: 12px; padding: 8px 12px; cursor: pointer; font-size: 13px;
+    }
+    .bsl-su-btn:hover { background: #e0f2fe; }
+    .bsl-su-minus { margin-left: auto; color:#ef4444; border-color:#fecaca; background:#fef2f2; }
+
+    /* --- Arama sonuç + porsiyon --- */
+    .bsl-sonuc {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 10px 12px; border: 1px solid #eef2f7; border-radius: 12px; cursor: pointer;
+        margin-bottom: 6px;
+    }
+    .bsl-sonuc > div:first-child { min-width: 0; }
+    .bsl-sonuc .fw-semibold { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bsl-sonuc:hover { background: #f8fafc; border-color: #c7d2fe; }
+    .bsl-sonuc:focus-visible {
+        outline: 3px solid rgba(99, 102, 241, .22); outline-offset: 2px;
+        border-color: #818cf8;
+    }
+    .bsl-arama-durum {
+        border: 1px dashed #dbe4f0; border-radius: 14px; padding: 14px 12px;
+        background: #f8fafc; text-align: center; color: #64748b; font-size: 13px;
+    }
+    .bsl-arama-durum .bsl-arama-baslik { font-weight: 800; color: #334155; margin-bottom: 2px; }
+    .bsl-arama-durum.bsl-arama-hata { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
+    .bsl-arama-durum.bsl-arama-hata .bsl-arama-baslik { color: #991b1b; }
+    .bsl-son-besinler { border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; }
+    .bsl-son-baslik {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        font-size: 12px; font-weight: 800; color: #64748b; margin-bottom: 8px;
+    }
+    .bsl-son-temizle {
+        border: none; background: transparent; padding: 0; cursor: pointer;
+        font-size: 12px; font-weight: 800; color: #94a3b8;
+    }
+    .bsl-son-temizle:hover, .bsl-son-temizle:focus-visible {
+        color: #ef4444; outline: none; text-decoration: underline;
+    }
+    .bsl-son-list {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .bsl-son-btn {
+        border: 1px solid #e9edf3; background: #fff; border-radius: 13px;
+        padding: 9px 10px; text-align: left; cursor: pointer; min-width: 0;
+        display: grid; gap: 2px;
+    }
+    .bsl-son-btn:hover, .bsl-son-btn:focus-visible {
+        border-color: #c7d2fe; background: #f8faff; outline: none;
+    }
+    .bsl-son-ad {
+        font-size: 12px; font-weight: 800; color: #0f172a;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bsl-son-meta {
+        font-size: 11px; font-weight: 700; color: #64748b;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bsl-chip {
+        border: 1px solid #e2e8f0; background: #fff; border-radius: 999px; padding: 5px 12px;
+        font-size: 13px; font-weight: 700; color: #334155; cursor: pointer;
+    }
+    .bsl-chip.aktif { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    .bsl-step-btn {
+        width: 42px; height: 42px; border: 1px solid #e2e8f0; background: #fff;
+        border-radius: 12px; font-size: 20px; font-weight: 700; color: #4f46e5; cursor: pointer;
+        flex: 0 0 auto;
+    }
+    .bsl-duzenle-onizle-row { gap: 12px; align-items: flex-start; }
+    #bsl-duzenle-onizle { text-align: right; overflow-wrap: anywhere; }
+    .bsl-rozet-dogrulanmis { color: #16a34a; font-size: 12px; }
+    #bsl-secili-isim, #bsl-secili-makro {
+        max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #bsl-porsiyon-asama > .d-flex > div:first-child { min-width: 0; }
+    .bsl-toast-wrap {
+        position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom));
+        width: min(420px, calc(100vw - 24px)); transform: translateX(-50%);
+        z-index: 1100; display: grid; gap: 8px; pointer-events: none;
+    }
+    .bsl-toast {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 11px 12px; border-radius: 14px; color: #0f172a;
+        background: rgba(255,255,255,.96); border: 1px solid #e2e8f0;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, .16);
+        font-size: 13px; font-weight: 700; pointer-events: auto;
+    }
+    .bsl-toast i { font-size: 16px; margin-top: 1px; }
+    .bsl-toast.bsl-toast-iyi { border-color: #bbf7d0; }
+    .bsl-toast.bsl-toast-iyi i { color: #16a34a; }
+    .bsl-toast.bsl-toast-uyari { border-color: #fed7aa; }
+    .bsl-toast.bsl-toast-uyari i { color: #f97316; }
+    .bsl-toast.bsl-toast-hata { border-color: #fecaca; }
+    .bsl-toast.bsl-toast-hata i { color: #ef4444; }
+    .bsl-sil-uyari {
+        border: 1px solid #fecaca; background: #fef2f2; color: #991b1b;
+        border-radius: 14px; padding: 11px 12px; font-size: 13px; font-weight: 700;
+    }
+    .bsl-btn-busy { opacity: .78; pointer-events: none; }
+
+    /* --- Mobil optimizasyon (≤ 575.98px) --- */
+    @media (max-width: 575.98px) {
+        .container.py-4 { padding: 12px 10px 18px !important; }
+        .bsl-wrap { max-width: 100%; width: 100%; }
+        .bsl-card { border-radius: 14px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035); }
+        .bsl-wrap > .d-flex:first-child { padding: 0 2px; }
+        .bsl-wrap h1 { font-size: 1.14rem; }
+        .bsl-wrap .alert { flex-wrap: wrap; align-items: flex-start !important; border-radius: 14px !important; }
+        .bsl-wrap .alert .btn { width: 100%; margin-top: 4px; }
+        .bsl-date-head { gap: 8px; }
+        .bsl-gun-row { grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 4px; }
+        .bsl-gun-strip { gap: 4px; }
+        .bsl-gun-chip { padding: 6px 1px; border-radius: 11px; min-height: 50px; }
+        .bsl-gun-chip .g-no { font-size: 17px; }
+        .bsl-gun-chip .g-ad { font-size: 10px; }
+        .bsl-nav-btn { font-size: 15px; border-radius: 11px; padding: 0; }
+        #bsl-tarih-input { width: 144px !important; max-width: 44vw !important; font-size: 12px; padding-left: 10px; padding-right: 6px; }
+        .bsl-ring-wrap { width: 112px; height: 112px; margin: 0 auto 8px; }
+        .bsl-ring-wrap svg { width: 112px; height: 112px; }
+        .bsl-ring-buyuk { font-size: 23px; }
+        .bsl-ring-kucuk { font-size: 10px; }
+        .bsl-ozet-detay { min-width: 100% !important; width: 100%; }
+        .bsl-kalori-metrikler { flex-wrap: wrap; }
+        .bsl-kalori-metrikler span { flex: 1 1 auto; min-width: 118px; }
+        .bsl-kayit { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; }
+        .bsl-kayit .k-ad { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .bsl-kayit .k-sag { justify-content: space-between; min-width: 0; width: 100%; }
+        .bsl-kayit .k-actions { margin-left: auto; }
+        .bsl-mini-btn { background: #f8fafc; }
+        /* Mobilde yatay kaydirma yerine 2x2 grid: 4 ogun de kesintisiz gorunur */
+        .bsl-ogun-kisa {
+            grid-auto-flow: row;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            overflow-x: visible; margin: 0; padding: 0;
+        }
+        .bsl-ogun-kisa-btn { padding: 9px 10px; }
+        .bsl-su-btn { flex: 1 1 auto; text-align: center; }
+        .bsl-su-minus { margin-left: 0; }
+        #bsl-ekle-modal .modal-dialog, #bsl-duzenle-modal .modal-dialog, #bsl-sil-modal .modal-dialog {
+            margin: 0; min-height: 100dvh; align-items: flex-end;
+        }
+        #bsl-ekle-modal .modal-content, #bsl-duzenle-modal .modal-content, #bsl-sil-modal .modal-content {
+            border-radius: 22px 22px 0 0 !important;
+            max-height: 92dvh; overflow: hidden;
+        }
+        #bsl-ekle-modal .modal-body, #bsl-duzenle-modal .modal-body, #bsl-sil-modal .modal-body {
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px 16px;
+        }
+        #bsl-ekle-modal .modal-header, #bsl-ekle-modal .modal-footer,
+        #bsl-duzenle-modal .modal-header, #bsl-duzenle-modal .modal-footer,
+        #bsl-sil-modal .modal-header, #bsl-sil-modal .modal-footer { padding-left: 16px; padding-right: 16px; }
+        #bsl-ekle-modal .modal-footer, #bsl-duzenle-modal .modal-footer, #bsl-sil-modal .modal-footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+        #bsl-arama-sonuc { max-height: min(50dvh, 360px) !important; }
+        .bsl-sonuc { align-items: flex-start; padding: 11px 10px; }
+        .bsl-son-list { grid-template-columns: minmax(0, 1fr); }
+        .bsl-miktar-row { justify-content: center; }
+        #bsl-miktar-input { max-width: 108px !important; }
+        .bsl-step-btn { width: 38px; height: 38px; border-radius: 11px; }
+        #bsl-porsiyon-chipler .bsl-chip { flex: 1 1 calc(50% - 4px); text-align: center; padding-left: 8px; padding-right: 8px; }
+        #bsl-onizle-makro { text-align: right; }
+        #bsl-ekle-modal .modal-footer, #bsl-duzenle-modal .modal-footer, #bsl-sil-modal .modal-footer { gap: 8px; }
+        #bsl-ekle-modal .modal-footer .btn, #bsl-duzenle-modal .modal-footer .btn, #bsl-sil-modal .modal-footer .btn {
+            flex: 1 1 0; margin-bottom: 0 !important;
+            padding-left: 12px !important; padding-right: 12px !important;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .container.py-4 { padding-left: 8px !important; padding-right: 8px !important; }
+        .bsl-card { border-radius: 12px; }
+        .bsl-gun-row { grid-template-columns: 30px minmax(0, 1fr) 30px; }
+        .bsl-gun-chip .g-no { font-size: 16px; }
+        .bsl-gun-chip .g-ad { font-size: 9px; }
+        .bsl-ring-wrap { width: 104px; height: 104px; }
+        .bsl-ring-wrap svg { width: 104px; height: 104px; }
+        .bsl-kalori-metrikler span { min-width: 100%; }
+        .bsl-ogun-ikon { width: 34px; height: 34px; }
+        .bsl-kayit .k-kcal { font-size: 13px; }
+        #bsl-porsiyon-chipler .bsl-chip { flex-basis: 100%; }
+    }
+
+    /* --- base.html'deki global "main .btn, main button { height:52px; width:100%;
+       margin-bottom:12px; ... !important }" mobil kuralinin bu app-stili butonlara
+       sizmasini engelle. Tek-class + !important, type-selektorlu global'i specificity
+       ile yener. Genis "Besin Ekle" / modal "Ekle-Vazgec" butonlari tam genislik kalir. --- */
+    @media (max-width: 768px) {
+        .bsl-nav-btn, .bsl-su-btn, .bsl-step-btn, .bsl-mini-btn, .bsl-chip, .bsl-ekle-btn, .bsl-son-btn, .bsl-akilli-action,
+        .bsl-ogun-kisa-btn, .bsl-son-temizle,
+        #bsl-geri-btn, #bsl-custom-geri-btn,
+        #bsl-ekle-modal .btn-close, #bsl-duzenle-modal .btn-close, #bsl-sil-modal .btn-close {
+            height: auto !important; margin-bottom: 0 !important;
+        }
+        .bsl-son-temizle { width: auto !important; display: inline-flex !important; }
+        /* Ogun kisayol kartlari: global flex-merkez sizintisini geri al (sol hizali, icerik sigsin) */
+        .bsl-ogun-kisa-btn { display: grid !important; justify-content: start !important; align-items: stretch !important; text-align: left !important; }
+        .bsl-nav-btn  { width: 100% !important; }   /* grid 42px track'i doldurur, dikeyde esner */
+        .bsl-su-btn   { width: auto !important; flex: 1 1 auto; }   /* tek satirda yan yana */
+        .bsl-ekle-btn { width: 100% !important; display: flex !important; align-items: center; justify-content: center; font-size: 13px !important; }
+        .bsl-son-btn  { width: 100% !important; display: grid !important; justify-content: start !important; align-items: stretch !important; text-align: left !important; font-size: 13px !important; }
+        .bsl-akilli-action { width: auto !important; display: inline-flex !important; font-size: 12px !important; }
+        .bsl-mini-btn { width: auto !important; }
+        .bsl-chip     { width: auto !important; }
+        #bsl-geri-btn, #bsl-custom-geri-btn {
+            width: auto !important; min-width: auto !important;
+            display: inline-flex !important; align-items: center; justify-content: center;
+            padding: 4px 0 !important; font-size: 13px !important;
+        }
+        #bsl-ekle-modal .btn-close, #bsl-duzenle-modal .btn-close, #bsl-sil-modal .btn-close {
+            width: 1em !important; min-width: auto !important; padding: .25em .25em !important;
+        }
+        .bsl-step-btn { width: 42px !important; height: 42px !important; }
+    }
+    @media (max-width: 575.98px) {
+        .bsl-step-btn { width: 38px !important; height: 38px !important; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="bsl-wrap">
+
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h1 class="h4 fw-bold mb-0"><i class="bi bi-egg-fried text-primary me-2"></i>Beslenme Takibi</h1>
+    </div>
+
+    {% if profil_eksik %}
+    <div class="alert alert-warning d-flex align-items-center gap-2 rounded-4 border-0" role="alert">
+      <i class="bi bi-info-circle-fill"></i>
+      <div class="flex-grow-1">
+        Daha doğru kalori ve makro hedefleri için boy, kilo ve cinsiyet bilgilerini ekle.
+      </div>
+      <a href="{% url 'profil_duzenle' %}" class="btn btn-sm btn-warning fw-bold rounded-pill">Profili Tamamla</a>
+    </div>
+    {% endif %}
+
+    <!-- Gün seçici -->
+    <div class="bsl-card p-3 mb-3">
+      <div class="bsl-date-head mb-2">
+        <span id="bsl-ay-etiket" class="fw-bold text-dark small"></span>
+        <input type="date" id="bsl-tarih-input" class="form-control form-control-sm" style="max-width: 160px;">
+      </div>
+      <div class="bsl-gun-row">
+        <button class="bsl-nav-btn" id="bsl-prev" aria-label="Önceki gün"><i class="bi bi-chevron-left"></i></button>
+        <div class="bsl-gun-strip" id="bsl-gun-strip"></div>
+        <button class="bsl-nav-btn" id="bsl-next" aria-label="Sonraki gün"><i class="bi bi-chevron-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Günlük özet -->
+    <div class="bsl-card p-3 p-md-4 mb-3">
+      <div class="d-flex align-items-center gap-3 gap-md-4 flex-wrap justify-content-center justify-content-md-start">
+        <div class="bsl-ring-wrap" id="bsl-ring-wrap">
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle cx="65" cy="65" r="56" fill="none" stroke="#eef2f7" stroke-width="11"/>
+            <circle id="bsl-ring-fg" cx="65" cy="65" r="56" fill="none" stroke="#6366f1"
+                    stroke-width="11" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86"
+                    transform="rotate(-90 65 65)"/>
+          </svg>
+          <div class="bsl-ring-text" id="bsl-ring-text">
+            <span class="bsl-ring-buyuk" id="bsl-kalan-kalori">0</span>
+            <span class="bsl-ring-kucuk" id="bsl-kalan-etiket">Kalan Kalori</span>
+          </div>
+        </div>
+        <div class="flex-grow-1 bsl-ozet-detay" style="min-width: 240px;">
+          <div class="d-flex justify-content-between small text-muted mb-3 bsl-kalori-metrikler">
+            <span><i class="bi bi-fire text-warning"></i> Alınan: <b id="bsl-alinan" class="text-dark">0</b> kcal</span>
+            <span><i class="bi bi-flag-fill text-success"></i> Hedef: <b id="bsl-hedef" class="text-dark">0</b> kcal</span>
+          </div>
+          <div id="bsl-makrolar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="bsl-akilli-ozet" class="bsl-akilli-ozet mb-3" aria-live="polite"></div>
+
+    <div id="bsl-ogun-kisa" class="bsl-ogun-kisa mb-3" aria-label="Öğün kısayolları"></div>
+
+    <!-- Öğünler -->
+    <div id="bsl-ogunler"></div>
+
+    <!-- Su takibi -->
+    <div class="bsl-card p-3 p-md-4 mb-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="h6 fw-bold mb-0"><i class="bi bi-droplet-fill text-info me-2"></i>Su Takibi</h2>
+        <span class="small text-muted"><b id="bsl-su-mevcut" class="text-dark">0</b> / <span id="bsl-su-hedef">0</span> ml</span>
+      </div>
+      <div class="bsl-makro-bar-bg mb-3" style="height: 10px;">
+        <div id="bsl-su-bar" class="bsl-makro-bar-fill" style="width:0%; background:#38bdf8;"></div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="bsl-su-btn" data-ml="200">+200 ml</button>
+        <button class="bsl-su-btn" data-ml="330">+330 ml</button>
+        <button class="bsl-su-btn" data-ml="500">+500 ml</button>
+        <button class="bsl-su-btn bsl-su-minus" data-ml="-200">−200 ml</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="bsl-toast-wrap" id="bsl-toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Besin ekleme modalı -->
+<div class="modal fade" id="bsl-ekle-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="bsl-modal-baslik">Besin Ekle</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Arama aşaması -->
+        <div id="bsl-arama-asama">
+          <div class="input-group mb-3">
+            <span class="input-group-text bg-light border-0"><i class="bi bi-search"></i></span>
+            <input type="text" id="bsl-arama-input" class="form-control border-0 bg-light" placeholder="Besin ara (ör. tavuk, yumurta)..." autocomplete="off">
+          </div>
+          <div id="bsl-son-besinler" class="bsl-son-besinler mb-3 d-none">
+            <div class="bsl-son-baslik">
+              <span><i class="bi bi-clock-history me-1"></i>Son kullanılanlar</span>
+              <button type="button" id="bsl-son-temizle" class="bsl-son-temizle">Temizle</button>
+            </div>
+            <div id="bsl-son-list" class="bsl-son-list"></div>
+          </div>
+          <div id="bsl-arama-sonuc" aria-live="polite" aria-busy="false" style="max-height: 320px; overflow-y: auto;"></div>
+          <button class="bsl-ekle-btn mt-2" id="bsl-custom-btn"><i class="bi bi-plus-lg"></i> Listede yok — kendim gireyim</button>
+        </div>
+
+        <!-- Porsiyon aşaması (besin seçilince) -->
+        <div id="bsl-porsiyon-asama" class="d-none">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <div>
+              <div class="fw-bold" id="bsl-secili-isim">—</div>
+              <div class="small text-muted" id="bsl-secili-makro">—</div>
+            </div>
+            <button class="btn btn-sm btn-link text-decoration-none" id="bsl-geri-btn"><i class="bi bi-arrow-left"></i> Geri</button>
+          </div>
+          <label class="small text-muted mt-2" id="bsl-miktar-label">Miktar (gram)</label>
+          <div class="d-flex align-items-center gap-2 my-2 bsl-miktar-row">
+            <button class="bsl-step-btn" id="bsl-eksi">−</button>
+            <input type="number" id="bsl-miktar-input" class="form-control text-center fw-bold fs-5" value="100" min="1" step="1" style="max-width:120px;">
+            <button class="bsl-step-btn" id="bsl-arti">+</button>
+          </div>
+          <div class="d-flex gap-2 flex-wrap mb-3" id="bsl-porsiyon-chipler"></div>
+          <div class="bsl-card p-3 mb-3" style="background:#f8fafc;">
+            <div class="d-flex justify-content-between small">
+              <span class="text-muted">Kalori</span><b id="bsl-onizle-kcal">0 kcal</b>
+            </div>
+            <div class="d-flex justify-content-between small mt-1">
+              <span class="text-muted">P / K / Y</span><b id="bsl-onizle-makro">0 / 0 / 0 g</b>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom besin aşaması -->
+        <div id="bsl-custom-asama" class="d-none">
+          <div class="mb-2">
+            <label class="small text-muted">Besin / Öğün adı</label>
+            <input type="text" id="bsl-custom-isim" class="form-control" placeholder="ör. Ev yapımı çorba">
+          </div>
+          <div class="row g-2">
+            <div class="col-6"><label class="small text-muted">Kalori (kcal)</label><input type="number" id="bsl-custom-kcal" class="form-control" min="0" value="0"></div>
+            <div class="col-6"><label class="small text-muted">Protein (g)</label><input type="number" id="bsl-custom-protein" class="form-control" min="0" step="0.1" value="0"></div>
+            <div class="col-6"><label class="small text-muted">Karbonhidrat (g)</label><input type="number" id="bsl-custom-karb" class="form-control" min="0" step="0.1" value="0"></div>
+            <div class="col-6"><label class="small text-muted">Yağ (g)</label><input type="number" id="bsl-custom-yag" class="form-control" min="0" step="0.1" value="0"></div>
+          </div>
+          <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" id="bsl-custom-katki">
+            <label class="form-check-label small fw-semibold" for="bsl-custom-katki">
+              Bu değerler 100 g içindir, veritabanına öner
+            </label>
+            <div class="form-text small">Öğüne hemen eklenir; öneri editör onayından sonra genel aramaya açılır.</div>
+          </div>
+          <button class="btn btn-sm btn-link text-decoration-none mt-2 px-0" id="bsl-custom-geri-btn"><i class="bi bi-arrow-left"></i> Aramaya dön</button>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Vazgeç</button>
+        <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold d-none" id="bsl-onayla-btn">Ekle</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Öğün kaydı düzenleme modalı -->
+<div class="modal fade" id="bsl-duzenle-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Kaydı Düzenle</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+      </div>
+      <div class="modal-body">
+        <div class="bsl-card p-3 mb-3" style="background:#f8fafc;">
+          <div class="fw-bold" id="bsl-duzenle-isim">—</div>
+          <div class="small text-muted" id="bsl-duzenle-mevcut">—</div>
+        </div>
+        <label class="small text-muted" id="bsl-duzenle-miktar-label">Yeni miktar (gram)</label>
+        <div class="d-flex align-items-center gap-2 my-2 bsl-miktar-row">
+          <button class="bsl-step-btn" id="bsl-duzenle-eksi" type="button">−</button>
+          <input type="number" id="bsl-duzenle-miktar" class="form-control text-center fw-bold fs-5" value="100" min="1" step="1" inputmode="decimal" style="max-width:120px;">
+          <button class="bsl-step-btn" id="bsl-duzenle-arti" type="button">+</button>
+        </div>
+        <div class="d-flex gap-2 flex-wrap mb-3" id="bsl-duzenle-hizli">
+          <button class="bsl-chip" type="button" data-g="50">50g</button>
+          <button class="bsl-chip" type="button" data-g="100">100g</button>
+          <button class="bsl-chip" type="button" data-g="150">150g</button>
+          <button class="bsl-chip" type="button" data-g="200">200g</button>
+        </div>
+        <div class="bsl-card p-3" style="background:#f8fafc;">
+          <div class="d-flex justify-content-between small bsl-duzenle-onizle-row">
+            <span class="text-muted">Tahmini yeni değer</span>
+            <b id="bsl-duzenle-onizle">0 kcal · P0 K0 Y0</b>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Vazgeç</button>
+        <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold" id="bsl-duzenle-kaydet">Kaydet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Öğün kaydı silme onayı -->
+<div class="modal fade" id="bsl-sil-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Kaydı Sil</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+      </div>
+      <div class="modal-body">
+        <div class="bsl-card p-3 mb-3" style="background:#f8fafc;">
+          <div class="fw-bold" id="bsl-sil-isim">—</div>
+          <div class="small text-muted" id="bsl-sil-detay">—</div>
+        </div>
+        <div class="bsl-sil-uyari">
+          Bu kayıt öğünden kaldırılacak ve günlük toplamların yeniden hesaplanacak.
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Vazgeç</button>
+        <button type="button" class="btn btn-danger rounded-pill px-4 fw-bold" id="bsl-sil-onay">Sil</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ veri|json_script:"bsl-veri-json" }}
+{{ hedefler|json_script:"bsl-hedefler-json" }}
+{{ bugun|json_script:"bsl-bugun-json" }}
+{{ son_besinler|json_script:"bsl-son-besinler-json" }}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  "use strict";
+  const csrfToken = "{{ csrf_token }}";
+  const URLS = {
+    gun: "{% url 'beslenme_gun' %}",
+    ara: "{% url 'besin_ara' %}",
+    katki: "{% url 'besin_katki' %}",
+    ekle: "{% url 'ogun_ekle' %}",
+    kopyala: "{% url 'ogunleri_kopyala' %}",
+    su: "{% url 'su_ekle' %}",
+    ogunBase: "/beslenme/ogun/",
+  };
+
+  // --- Durum ---
+  let veri = JSON.parse(document.getElementById("bsl-veri-json").textContent);
+  const hedefler = JSON.parse(document.getElementById("bsl-hedefler-json").textContent);
+  const bugunStr = JSON.parse(document.getElementById("bsl-bugun-json").textContent);
+  let sonBesinler = JSON.parse(document.getElementById("bsl-son-besinler-json").textContent);
+  const SON_BESIN_LIMIT = 6;
+  // "Son kullanilanlar" temizleme tercihi (kullanici Temizle'ye basinca gizlenenler).
+  // Gizlenenleri sayfalar/oturumlar arasi hatirla; tekrar kullanilan besin geri gelir.
+  const SON_GIZLI_KEY = "bsl_son_gizli_v1";
+  function sonGizliSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(SON_GIZLI_KEY) || "[]")); }
+    catch (e) { return new Set(); }
+  }
+  function sonGizliKaydet(set) {
+    try { localStorage.setItem(SON_GIZLI_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
+  }
+  sonBesinler = sonBesinler.filter(function (b) { return !sonGizliSet().has(sonBesinKey(b)); }).slice(0, SON_BESIN_LIMIT);
+  let seciliTarih = veri.tarih;
+  let stripMerkez = seciliTarih; // gün şeridinin orta noktası
+
+  const OGUN_META = {
+    sabah:        { etiket: "Kahvaltı",     ikon: "bi-cup-hot-fill",   renk: "#f59e0b" },
+    ogle:         { etiket: "Öğle Yemeği",  ikon: "bi-egg-fried",      renk: "#22c55e" },
+    aksam:        { etiket: "Akşam Yemeği", ikon: "bi-moon-stars-fill",renk: "#6366f1" },
+    atistirmalik: { etiket: "Atıştırmalık", ikon: "bi-cookie",         renk: "#ec4899" },
+  };
+  const AY_ADLARI = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  const GUN_ADLARI = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"]; // getDay(): 0=Paz
+
+  // --- Yardımcılar ---
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function toStr(d) { return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function parseD(s) { const p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function gunOffsetleri() {
+    if (window.matchMedia("(max-width: 360px)").matches) return [-1, 0, 1];
+    if (window.matchMedia("(max-width: 575.98px)").matches) return [-2, -1, 0, 1, 2];
+    return [-3, -2, -1, 0, 1, 2, 3];
+  }
+
+  function api(url, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ "X-CSRFToken": csrfToken, "X-Requested-With": "XMLHttpRequest" }, opts.headers || {});
+    return fetch(url, opts).then(function (r) {
+      return r.json().catch(function () {
+        throw new Error(r.ok ? "Sunucu yanıtı okunamadı." : "Oturum süresi dolmuş olabilir.");
+      }).then(function (data) {
+        if (!r.ok) throw new Error((data && data.error) || "Sunucu hatası");
+        return data;
+      });
+    });
+  }
+  function form(obj) {
+    const fd = new FormData();
+    Object.keys(obj).forEach(function (k) { if (obj[k] !== null && obj[k] !== undefined) fd.append(k, obj[k]); });
+    return fd;
+  }
+  function bildir(mesaj, tip) {
+    tip = tip || "bilgi";
+    const wrap = document.getElementById("bsl-toast-wrap");
+    if (!wrap) return;
+    const ikon = tip === "iyi" ? "bi-check2-circle" : (tip === "hata" ? "bi-exclamation-triangle" : "bi-info-circle");
+    const toast = document.createElement("div");
+    toast.className = "bsl-toast bsl-toast-" + tip;
+    toast.innerHTML = '<i class="bi ' + ikon + '"></i><div>' + escapeHtml(mesaj || "İşlem tamamlandı.") + '</div>';
+    wrap.appendChild(toast);
+    setTimeout(function () {
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(8px)";
+      toast.style.transition = "opacity .18s ease, transform .18s ease";
+      setTimeout(function () { toast.remove(); }, 220);
+    }, tip === "hata" ? 4200 : 2600);
+  }
+  function hataBildir(err) {
+    bildir((err && err.message) || "Beklenmeyen bir hata oluştu.", "hata");
+  }
+  function setBusy(btn, busy, metin) {
+    if (!btn) return;
+    if (busy) {
+      if (!btn.dataset.bslEskiHtml) btn.dataset.bslEskiHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.classList.add("bsl-btn-busy");
+      if (metin) btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>' + metin;
+    } else {
+      btn.disabled = false;
+      btn.classList.remove("bsl-btn-busy");
+      if (btn.dataset.bslEskiHtml) {
+        btn.innerHTML = btn.dataset.bslEskiHtml;
+        delete btn.dataset.bslEskiHtml;
+      }
+    }
+  }
+
+  // --- Render: Gün şeridi ---
+  function renderGunStrip() {
+    const merkez = parseD(stripMerkez);
+    const bugun = parseD(bugunStr);
+    document.getElementById("bsl-ay-etiket").textContent = AY_ADLARI[merkez.getMonth()] + " " + merkez.getFullYear();
+    const strip = document.getElementById("bsl-gun-strip");
+    const offsetler = gunOffsetleri();
+    strip.style.setProperty("--bsl-day-count", offsetler.length);
+    strip.innerHTML = "";
+    offsetler.forEach(function (i) {
+      const d = new Date(merkez); d.setDate(merkez.getDate() + i);
+      const ds = toStr(d);
+      const ileride = d > bugun;
+      const chip = document.createElement("div");
+      chip.className = "bsl-gun-chip" + (ds === seciliTarih ? " secili" : "") +
+                       (ds === bugunStr ? " bugun" : "") + (ileride ? " disabled" : "");
+      chip.innerHTML = '<div class="g-ad">' + GUN_ADLARI[d.getDay()] + '</div><div class="g-no">' + d.getDate() + '</div>';
+      if (!ileride) chip.addEventListener("click", function () { gunDegistir(ds); });
+      strip.appendChild(chip);
+    });
+    document.getElementById("bsl-tarih-input").value = seciliTarih;
+    document.getElementById("bsl-tarih-input").max = bugunStr;
+  }
+
+  // --- Render: Özet halka + makrolar ---
+  function renderOzet() {
+    const alinan = veri.toplam.kalori;
+    const hedef = hedefler.kalori;
+    const fark = hedef - alinan;
+    const asim = fark < 0;
+    const oran = hedef > 0 ? alinan / hedef : 0;
+
+    document.getElementById("bsl-alinan").textContent = alinan;
+    document.getElementById("bsl-hedef").textContent = hedef;
+    document.getElementById("bsl-kalan-kalori").textContent = Math.abs(fark);
+    document.getElementById("bsl-kalan-etiket").textContent = asim ? "Kalori Aşıldı" : "Kalan Kalori";
+    document.getElementById("bsl-ring-text").classList.toggle("bsl-ring-asim", asim);
+
+    const C = 351.86; // 2*pi*56
+    const ring = document.getElementById("bsl-ring-fg");
+    ring.setAttribute("stroke-dashoffset", C * (1 - clamp(oran, 0, 1)));
+    ring.setAttribute("stroke", asim ? "#ef4444" : "#6366f1");
+
+    const makrolar = [
+      { ad: "Protein", deger: veri.toplam.protein, hedef: hedefler.protein, renk: "#3b82f6" },
+      { ad: "Karb",    deger: veri.toplam.karbonhidrat, hedef: hedefler.karbonhidrat, renk: "#f59e0b" },
+      { ad: "Yağ",     deger: veri.toplam.yag, hedef: hedefler.yag, renk: "#ef4444" },
+    ];
+    const box = document.getElementById("bsl-makrolar");
+    box.innerHTML = makrolar.map(function (m) {
+      const asimM = m.hedef > 0 && m.deger > m.hedef;
+      const yuzde = m.hedef > 0 ? clamp(m.deger / m.hedef, 0, 1) * 100 : 0;
+      const renk = asimM ? "#ef4444" : m.renk;
+      return '<div class="mb-2">' +
+        '<div class="d-flex justify-content-between mb-1"><span class="small fw-semibold text-secondary">' + m.ad + '</span>' +
+        '<span class="small ' + (asimM ? 'text-danger fw-bold' : 'text-muted') + '">' + Math.round(m.deger) + '/' + Math.round(m.hedef) + 'g</span></div>' +
+        '<div class="bsl-makro-bar-bg"><div class="bsl-makro-bar-fill" style="width:' + yuzde + '%;background:' + renk + ';"></div></div>' +
+        '</div>';
+    }).join("");
+  }
+
+  function renderAkilliOzet() {
+    const el = document.getElementById("bsl-akilli-ozet");
+    const ogunSayisi = ogunKayitSayisi();
+    const alinan = Number(veri.toplam.kalori) || 0;
+    const hedef = Number(hedefler.kalori) || 0;
+    const protein = Number(veri.toplam.protein) || 0;
+    const proteinHedef = Number(hedefler.protein) || 0;
+    const su = Number(veri.su_ml) || 0;
+    const suHedef = Number(hedefler.su) || 0;
+    const kaloriOran = hedef > 0 ? alinan / hedef : 0;
+    const proteinOran = proteinHedef > 0 ? protein / proteinHedef : 0;
+    const suOran = suHedef > 0 ? su / suHedef : 0;
+    const kalanKalori = hedef > 0 ? hedef - alinan : 0;
+
+    let durum = "bilgi";
+    let ikon = "bi-compass";
+    let baslik = "Bugünün dengesi";
+    let metin = "Kalori, makro ve su durumunu buradan tek bakışta takip edebilirsin.";
+
+    if (alinan === 0 && su === 0) {
+      durum = "uyari";
+      ikon = "bi-sunrise";
+      baslik = "Güne başlangıç bekliyor";
+      metin = "İlk öğünü eklediğinde kalan kalori ve makro yönlendirmesi daha anlamlı hale gelecek.";
+    } else if (kaloriOran > 1.08) {
+      durum = "kritik";
+      ikon = "bi-exclamation-triangle";
+      baslik = "Kalori hedefi aşıldı";
+      metin = "Bugünün devamında daha hafif ve protein ağırlıklı seçimler dengeyi toparlar.";
+    } else if (proteinHedef > 0 && proteinOran < 0.45 && kaloriOran > 0.35) {
+      durum = "uyari";
+      ikon = "bi-lightning-charge";
+      baslik = "Protein geride kalıyor";
+      metin = "Bir sonraki öğünde yağ oranı düşük, protein odaklı bir seçenek iyi gider.";
+    } else if (suHedef > 0 && suOran < 0.35 && (alinan > 0 || kaloriOran > 0.25)) {
+      durum = "uyari";
+      ikon = "bi-droplet";
+      baslik = "Su takibi geride";
+      metin = "Bir bardak su eklemek gün sonu hedefini yakalamayı kolaylaştırır.";
+    } else if (kaloriOran >= 0.75 && kaloriOran <= 1.02 && proteinOran >= 0.65) {
+      durum = "iyi";
+      ikon = "bi-check2-circle";
+      baslik = "Denge iyi görünüyor";
+      metin = "Kalori ve protein çizgisi yerinde. Kalan öğünlerde bu ritmi koruyabilirsin.";
+    } else if (kalanKalori > 0) {
+      durum = "bilgi";
+      ikon = "bi-activity";
+      baslik = Math.round(kalanKalori) + " kcal alan var";
+      metin = "Kalan alanı protein ve lif tarafı güçlü bir öğünle değerlendirmek mantıklı olur.";
+    }
+
+    el.className = "bsl-akilli-ozet mb-3 bsl-" + durum;
+    const kopyalanabilir = ogunSayisi === 0 && Number(veri.onceki_gun_ogun_sayisi || 0) > 0;
+    const aksiyon = kopyalanabilir
+      ? '<button class="bsl-akilli-action" type="button" data-onceki-gun-kopyala><i class="bi bi-copy"></i>Önceki günü kopyala</button>'
+      : '';
+    el.innerHTML =
+      '<div class="bsl-akilli-icon"><i class="bi ' + ikon + '"></i></div>' +
+      '<div class="flex-grow-1 min-w-0">' +
+        '<div class="bsl-akilli-baslik">' + baslik + '</div>' +
+        '<div class="bsl-akilli-metin">' + metin + '</div>' +
+        '<div class="bsl-akilli-mini">' +
+          '<span>' + (kalanKalori >= 0 ? Math.round(kalanKalori) + ' kcal kaldı' : Math.abs(Math.round(kalanKalori)) + ' kcal fazla') + '</span>' +
+          '<span>Protein ' + Math.round(protein) + '/' + Math.round(proteinHedef) + 'g</span>' +
+          '<span>Su %' + Math.round(clamp(suOran, 0, 1) * 100) + '</span>' +
+        '</div>' +
+        aksiyon +
+      '</div>';
+  }
+
+  function ogunKayitSayisi() {
+    return Object.keys(OGUN_META).reduce(function (s, tip) {
+      return s + ((veri.ogunler[tip] || []).length);
+    }, 0);
+  }
+
+  function ogunToplam(kayitlar) {
+    return kayitlar.reduce(function (s, k) {
+      s.kalori += Number(k.kalori) || 0;
+      s.protein += Number(k.protein) || 0;
+      s.karbonhidrat += Number(k.karbonhidrat) || 0;
+      s.yag += Number(k.yag) || 0;
+      return s;
+    }, { kalori: 0, protein: 0, karbonhidrat: 0, yag: 0 });
+  }
+
+  function renderOgunKisa() {
+    const box = document.getElementById("bsl-ogun-kisa");
+    box.innerHTML = Object.keys(OGUN_META).map(function (tip) {
+      const meta = OGUN_META[tip];
+      const kayitlar = veri.ogunler[tip] || [];
+      const toplam = ogunToplam(kayitlar);
+      const alt = kayitlar.length
+        ? kayitlar.length + " kayıt · " + formatMakro(toplam.protein, toplam.karbonhidrat, toplam.yag)
+        : "Besin ekle";
+      return '<button class="bsl-ogun-kisa-btn" type="button" data-ogun-git="' + tip + '" data-ogun-bos="' + (kayitlar.length ? '0' : '1') + '">' +
+        '<span class="bsl-ogun-kisa-top"><span class="bsl-ogun-kisa-dot" style="background:' + meta.renk + '"></span>' +
+        '<span class="bsl-ogun-kisa-ad">' + meta.etiket + '</span></span>' +
+        '<span class="bsl-ogun-kisa-kcal">' + Math.round(toplam.kalori) + ' kcal</span>' +
+        '<span class="bsl-ogun-kisa-alt">' + alt + '</span>' +
+        '</button>';
+    }).join("");
+  }
+
+  // --- Render: Öğünler ---
+  function renderOgunler() {
+    const wrap = document.getElementById("bsl-ogunler");
+    wrap.innerHTML = "";
+    Object.keys(OGUN_META).forEach(function (tip) {
+      const meta = OGUN_META[tip];
+      const kayitlar = veri.ogunler[tip] || [];
+      const toplam = ogunToplam(kayitlar);
+
+      const card = document.createElement("div");
+      card.id = "bsl-ogun-" + tip;
+      card.className = "bsl-card bsl-ogun-card p-3 mb-3" + (kayitlar.length ? "" : " bsl-ogun-bos");
+      let html = '<div class="bsl-ogun-head mb-2">' +
+        '<div class="d-flex align-items-center gap-2">' +
+        '<div class="bsl-ogun-ikon" style="background:' + meta.renk + '"><i class="bi ' + meta.ikon + '"></i></div>' +
+        '<div class="bsl-ogun-baslik"><div class="fw-bold">' + meta.etiket + '</div>' +
+        '<div class="bsl-ogun-meta">' + (kayitlar.length
+          ? Math.round(toplam.kalori) + ' kcal · ' + formatMakro(toplam.protein, toplam.karbonhidrat, toplam.yag)
+          : 'Henüz kayıt yok') + '</div></div>' +
+        '</div></div>';
+
+      kayitlar.forEach(function (k) {
+        html += '<div class="bsl-kayit">' +
+          '<div class="k-bilgi"><div class="k-ad">' + escapeHtml(k.besin_isim) +
+          (k.verified ? ' <i class="bi bi-patch-check-fill bsl-rozet-dogrulanmis" title="Doğrulanmış besin"></i>' : '') +
+          '</div><div class="k-alt">' + formatMiktarBirim(k) + ' · ' + formatMakro(k.protein, k.karbonhidrat, k.yag) + '</div></div>' +
+          '<div class="k-sag"><div class="k-kcal">' + k.kalori + ' kcal</div>' +
+          '<div class="k-actions">' +
+          '<button class="bsl-mini-btn" type="button" data-duzenle="' + k.id + '" aria-label="Kaydı düzenle"><i class="bi bi-pencil"></i></button>' +
+          '<button class="bsl-mini-btn" type="button" data-sil="' + k.id + '" aria-label="Kaydı sil"><i class="bi bi-trash"></i></button>' +
+          '</div></div>' +
+          '</div>';
+      });
+
+      html += '<button class="bsl-ekle-btn mt-2" type="button" data-ekle="' + tip + '"><i class="bi bi-plus-lg"></i> Besin Ekle</button>';
+      card.innerHTML = html;
+      wrap.appendChild(card);
+    });
+  }
+
+  // --- Render: Su ---
+  function renderSu() {
+    const mevcut = veri.su_ml;
+    const hedef = hedefler.su;
+    document.getElementById("bsl-su-mevcut").textContent = mevcut;
+    document.getElementById("bsl-su-hedef").textContent = hedef;
+    document.getElementById("bsl-su-bar").style.width = (hedef > 0 ? clamp(mevcut / hedef, 0, 1) * 100 : 0) + "%";
+  }
+
+  function renderAll() { renderGunStrip(); renderOzet(); renderAkilliOzet(); renderOgunKisa(); renderOgunler(); renderSu(); }
+
+  function setVeri(yeni) { veri = yeni; seciliTarih = yeni.tarih; renderAll(); }
+
+  function formatMiktar(m) { return (m % 1 === 0) ? m : m.toFixed(1); }
+
+  // Kaydın miktarını KENDİ birimiyle yazar: "4 Dilim", "2 Porsiyon", "150 g".
+  // Eskiden birim sabit "g" basılıyordu; kullanıcı "Dilim" seçse bile listede
+  // "4 g" görünüyordu. Birim zaten sunucudan geliyordu, kullanılmıyordu.
+  // Birim veritabanından gelen bir metin olduğu için escape ediliyor.
+  function formatMiktarBirim(k) {
+    const birim = (k.miktar_birimi || "g").trim() || "g";
+    return escapeHtml(formatMiktar(k.miktar) + " " + birim);
+  }
+
+  // Makro üçlüsünü okunur biçimde yazar: "P 12 · K 30 · Y 5 g".
+  // Eskiden "P12 K30 Y5" şeklinde bitişikti ve birim yoktu.
+  function formatMakro(protein, karbonhidrat, yag) {
+    return "P " + Math.round(protein) +
+      " · K " + Math.round(karbonhidrat) +
+      " · Y " + Math.round(yag) + " g";
+  }
+
+  function escapeHtml(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  function escapeAttr(s) { return String(s).replace(/"/g, "&quot;"); }
+  function kayitBul(id) {
+    let bulunan = null;
+    Object.keys(OGUN_META).some(function (tip) {
+      const liste = veri.ogunler[tip] || [];
+      bulunan = liste.find(function (k) { return String(k.id) === String(id); }) || null;
+      return !!bulunan;
+    });
+    return bulunan;
+  }
+
+  // --- Gün değiştir ---
+  function gunDegistir(ds) {
+    if (ds === seciliTarih) return;
+    seciliTarih = ds; stripMerkez = ds;
+    api(URLS.gun + "?tarih=" + ds).then(setVeri).catch(hataBildir);
+  }
+
+  document.getElementById("bsl-prev").addEventListener("click", function () {
+    const d = parseD(stripMerkez); d.setDate(d.getDate() - 1); gunDegistir(toStr(d));
+  });
+  document.getElementById("bsl-next").addEventListener("click", function () {
+    const d = parseD(stripMerkez); d.setDate(d.getDate() + 1);
+    if (toStr(d) <= bugunStr) gunDegistir(toStr(d));
+  });
+  document.getElementById("bsl-tarih-input").addEventListener("change", function (e) {
+    if (e.target.value && e.target.value <= bugunStr) gunDegistir(e.target.value);
+  });
+  let sonGunSayisi = gunOffsetleri().length;
+  window.addEventListener("resize", function () {
+    const yeniGunSayisi = gunOffsetleri().length;
+    if (yeniGunSayisi !== sonGunSayisi) {
+      sonGunSayisi = yeniGunSayisi;
+      renderGunStrip();
+    }
+  });
+
+  // --- Su ekle ---
+  document.querySelectorAll(".bsl-su-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setBusy(btn, true);
+      api(URLS.su, { method: "POST", body: form({ tarih: seciliTarih, ml: btn.dataset.ml }) })
+        .then(function (yeni) {
+          setVeri(yeni);
+          bildir(Number(btn.dataset.ml) > 0 ? "Su takibi güncellendi." : "Su miktarı azaltıldı.", "iyi");
+        })
+        .catch(hataBildir)
+        .finally(function () { setBusy(btn, false); });
+    });
+  });
+
+  // --- Öğün sil / düzenle (delegasyon) ---
+  document.getElementById("bsl-ogunler").addEventListener("click", function (e) {
+    const silBtn = e.target.closest("[data-sil]");
+    const ekleBtn = e.target.closest("[data-ekle]");
+    const duzBtn = e.target.closest("[data-duzenle]");
+    if (silBtn) {
+      silAc(silBtn.dataset.sil);
+    } else if (ekleBtn) {
+      modalAc(ekleBtn.dataset.ekle);
+    } else if (duzBtn) {
+      duzenleAc(duzBtn.dataset.duzenle);
+    }
+  });
+
+  document.getElementById("bsl-ogun-kisa").addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-ogun-git]");
+    if (!btn) return;
+    const tip = btn.dataset.ogunGit;
+    if (btn.dataset.ogunBos === "1") {
+      modalAc(tip);
+      return;
+    }
+    const card = document.getElementById("bsl-ogun-" + tip);
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    card.classList.remove("bsl-ogun-vurgu");
+    void card.offsetWidth;
+    card.classList.add("bsl-ogun-vurgu");
+  });
+
+  document.getElementById("bsl-akilli-ozet").addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-onceki-gun-kopyala]");
+    if (!btn) return;
+    setBusy(btn, true, "Kopyalanıyor");
+    api(URLS.kopyala, { method: "POST", body: form({ tarih: seciliTarih }) })
+      .then(function (yeni) {
+        setVeri(yeni);
+        bildir((yeni.kopyalanan || 0) + " öğün kaydı kopyalandı.", "iyi");
+      })
+      .catch(hataBildir)
+      .finally(function () { setBusy(btn, false); });
+  });
+
+  // ========================= MODAL =========================
+  const modalEl = document.getElementById("bsl-ekle-modal");
+  const modal = new bootstrap.Modal(modalEl);
+  const araInput = document.getElementById("bsl-arama-input");
+  const sonucBox = document.getElementById("bsl-arama-sonuc");
+  const sonBesinlerBox = document.getElementById("bsl-son-besinler");
+  const sonBesinlerList = document.getElementById("bsl-son-list");
+  const onaylaBtn = document.getElementById("bsl-onayla-btn");
+  const duzenleModalEl = document.getElementById("bsl-duzenle-modal");
+  const duzenleModal = new bootstrap.Modal(duzenleModalEl);
+  const duzenleMiktarInput = document.getElementById("bsl-duzenle-miktar");
+  const duzenleKaydetBtn = document.getElementById("bsl-duzenle-kaydet");
+  const silModalEl = document.getElementById("bsl-sil-modal");
+  const silModal = new bootstrap.Modal(silModalEl);
+  const silOnayBtn = document.getElementById("bsl-sil-onay");
+  let aktifOgun = null;
+  let seciliBesin = null;   // {id, isim, kalori_100g, ...}
+  let duzenlenenKayit = null;
+  let silinecekKayit = null;
+  let mod = "ara";          // ara | porsiyon | custom
+  let seciliPorsiyon = null;
+  // Duzenle modalinda ekle modaliyla ayni porsiyon seceneklerini sunmak icin
+  let duzenleSeciliPorsiyon = null;
+  let duzenlePorsiyonlar = [];
+  // --- Duzenle modal yardimcilari (ekle modaliyla parite) ---
+  function duzenlePorsiyonSecimi(p) {
+    return { id: String(p.id), isim: String(p.isim || ""), gram_esdegeri: parseFloat(p.gram_esdegeri) || 0 };
+  }
+  function duzenleChipleriOlustur() {
+    const box = document.getElementById("bsl-duzenle-hizli");
+    if (!duzenlenenKayit) { box.innerHTML = ""; return; }
+    // Verified ve porsiyonlari olan besinlerde ekle modaliyla birebir ayni chipler
+    if (duzenlePorsiyonlar.length > 0) {
+      let html = '<button class="bsl-chip' + (duzenleSeciliPorsiyon ? '' : ' aktif') + '" type="button" data-unit="g" data-g="100">100g</button>';
+      html += duzenlePorsiyonlar.map(function (p) {
+        const aktif = duzenleSeciliPorsiyon && String(duzenleSeciliPorsiyon.id) === String(p.id);
+        return '<button class="bsl-chip' + (aktif ? ' aktif' : '') + '" type="button" data-unit="porsiyon" data-porsiyon-id="' + escapeAttr(p.id) + '" data-g="' + escapeAttr(p.gram_esdegeri) + '" data-isim="' + escapeAttr(p.isim || '') + '">1 ' + escapeHtml(p.isim || '') + ' (' + formatMiktar(Number(p.gram_esdegeri) || 0) + 'g)</button>';
+      }).join("");
+      box.innerHTML = html;
+    } else {
+      // Custom veya porsiyonsuz besin: gram kisayollari (eski 50/100/150/200 korunur)
+      box.innerHTML =
+        '<button class="bsl-chip" type="button" data-g="50">50g</button>' +
+        '<button class="bsl-chip" type="button" data-g="100">100g</button>' +
+        '<button class="bsl-chip" type="button" data-g="150">150g</button>' +
+        '<button class="bsl-chip" type="button" data-g="200">200g</button>';
+    }
+  }
+  function duzenleEtiketGuncelle() {
+    const label = duzenleSeciliPorsiyon ? duzenleSeciliPorsiyon.isim : "gram";
+    document.getElementById("bsl-duzenle-miktar-label").textContent = "Yeni miktar (" + label + ")";
+  }
+
+  function duzenleAc(id) {
+    const kayit = kayitBul(id);
+    if (!kayit) { bildir("Kayıt bulunamadı.", "hata"); return; }
+    duzenlenenKayit = kayit;
+    // Kaydin porsiyonlari sunucudan geliyor (_gun_verisi porsiyon_map). Yoksa bos.
+    duzenlePorsiyonlar = Array.isArray(kayit.porsiyonlar) ? kayit.porsiyonlar.slice().sort(function (a,b){
+      const siraA = Number.isFinite(Number(a.sira)) ? Number(a.sira) : 100;
+      const siraB = Number.isFinite(Number(b.sira)) ? Number(b.sira) : 100;
+      if (siraA !== siraB) return siraA - siraB;
+      return (Number(a.id)||0) - (Number(b.id)||0);
+    }) : [];
+    duzenleSeciliPorsiyon = (kayit.porsiyon && kayit.porsiyon.id) ? duzenlePorsiyonSecimi(kayit.porsiyon) : null;
+    document.getElementById("bsl-duzenle-isim").textContent = kayit.besin_isim;
+    document.getElementById("bsl-duzenle-mevcut").textContent =
+      formatMiktarBirim(kayit) + " · " + Math.round(Number(kayit.kalori) || 0) + " kcal";
+    duzenleEtiketGuncelle();
+    duzenleMiktarInput.value = formatMiktar(Number(kayit.miktar) || 100);
+    duzenleChipleriOlustur();
+    duzenleOnizleGuncelle();
+    duzenleModal.show();
+    setTimeout(function () { duzenleMiktarInput.focus(); duzenleMiktarInput.select(); }, 250);
+  }
+
+  function duzenleAdim(delta) {
+    duzenleMiktarInput.value = clamp((parseFloat(String(duzenleMiktarInput.value).replace(",", ".")) || 0) + delta, 1, 10000);
+    duzenleOnizleGuncelle();
+  }
+
+  function duzenleOnizleGuncelle() {
+    if (!duzenlenenKayit) return;
+    const yeniMiktar = parseFloat(String(duzenleMiktarInput.value).replace(",", ".")) || 0;
+    // Agirlik tabanli preview: porsiyon degisirse de dogru oran (ekle modalindeki gercek hesaba yakin).
+    let eskiGram = Number(duzenlenenKayit.miktar) || 0;
+    if (duzenlenenKayit.porsiyon && duzenlenenKayit.porsiyon.gram_esdegeri) {
+      eskiGram = eskiGram * (parseFloat(duzenlenenKayit.porsiyon.gram_esdegeri) || 1);
+    }
+    let yeniGram = yeniMiktar;
+    if (duzenleSeciliPorsiyon) {
+      yeniGram = yeniMiktar * (parseFloat(duzenleSeciliPorsiyon.gram_esdegeri) || 1);
+    }
+    const oran = eskiGram > 0 ? yeniGram / eskiGram : 1;
+    const kcal = Math.round((Number(duzenlenenKayit.kalori) || 0) * oran);
+    const p = Math.round((Number(duzenlenenKayit.protein) || 0) * oran);
+    const k = Math.round((Number(duzenlenenKayit.karbonhidrat) || 0) * oran);
+    const y = Math.round((Number(duzenlenenKayit.yag) || 0) * oran);
+    document.getElementById("bsl-duzenle-onizle").textContent =
+      kcal + " kcal · " + formatMakro(p, k, y);
+    // Aktif chip isaretle: unit chiplerde unit eslesmesi, gram kisayollarda miktar eslesmesi
+    const yeniMiktarStr = String(yeniMiktar);
+    document.querySelectorAll("#bsl-duzenle-hizli .bsl-chip").forEach(function (c) {
+      if (c.dataset.unit === "porsiyon") {
+        c.classList.toggle("aktif", duzenleSeciliPorsiyon && String(c.dataset.porsiyonId) === String(duzenleSeciliPorsiyon.id));
+      } else if (c.dataset.unit === "g") {
+        c.classList.toggle("aktif", !duzenleSeciliPorsiyon);
+      } else {
+        c.classList.toggle("aktif", c.dataset.g === yeniMiktarStr);
+      }
+    });
+  }
+
+  document.getElementById("bsl-duzenle-eksi").addEventListener("click", function () { duzenleAdim(duzenleSeciliPorsiyon ? -1 : -25); });
+  document.getElementById("bsl-duzenle-arti").addEventListener("click", function () { duzenleAdim(duzenleSeciliPorsiyon ? 1 : 25); });
+  duzenleMiktarInput.addEventListener("input", duzenleOnizleGuncelle);
+  document.getElementById("bsl-duzenle-hizli").addEventListener("click", function (e) {
+    const c = e.target.closest(".bsl-chip");
+    if (!c) return;
+    if (c.dataset.unit === "porsiyon") {
+      duzenleSeciliPorsiyon = { id: c.dataset.porsiyonId, isim: c.dataset.isim, gram_esdegeri: parseFloat(c.dataset.g) || 0 };
+      duzenleMiktarInput.value = "1";
+      duzenleEtiketGuncelle();
+      duzenleChipleriOlustur();
+      duzenleOnizleGuncelle();
+      return;
+    }
+    if (c.dataset.unit === "g") {
+      duzenleSeciliPorsiyon = null;
+      duzenleMiktarInput.value = "100";
+      duzenleEtiketGuncelle();
+      duzenleChipleriOlustur();
+      duzenleOnizleGuncelle();
+      return;
+    }
+    duzenleMiktarInput.value = c.dataset.g;
+    duzenleOnizleGuncelle();
+  });
+  duzenleKaydetBtn.addEventListener("click", function () {
+    if (!duzenlenenKayit) return;
+    const sayi = parseFloat(String(duzenleMiktarInput.value).replace(",", "."));
+    if (!(sayi > 0)) { bildir("Geçerli bir miktar gir.", "uyari"); return; }
+    setBusy(duzenleKaydetBtn, true, "Kaydediliyor");
+    const payload = { miktar: sayi };
+    // Sadece verified besinlerde ve porsiyon secenegi olanlarda porsiyon_id gonder (API paritesi).
+    if (duzenlenenKayit.verified && duzenlePorsiyonlar.length > 0) {
+      payload.porsiyon_id = duzenleSeciliPorsiyon ? duzenleSeciliPorsiyon.id : 'g';
+    }
+    api(URLS.ogunBase + duzenlenenKayit.id + "/guncelle/", { method: "POST", body: form(payload) })
+      .then(function (yeni) { setVeri(yeni); duzenleModal.hide(); bildir("Kayıt güncellendi.", "iyi"); })
+      .catch(hataBildir)
+      .finally(function () { setBusy(duzenleKaydetBtn, false); });
+  });
+  duzenleModalEl.addEventListener("hidden.bs.modal", function () { duzenlenenKayit = null; duzenleSeciliPorsiyon = null; duzenlePorsiyonlar = []; });
+
+  function silAc(id) {
+    const kayit = kayitBul(id);
+    if (!kayit) { bildir("Kayıt bulunamadı.", "hata"); return; }
+    silinecekKayit = kayit;
+    document.getElementById("bsl-sil-isim").textContent = kayit.besin_isim;
+    document.getElementById("bsl-sil-detay").textContent =
+      formatMiktarBirim(kayit) + " · " + Math.round(Number(kayit.kalori) || 0) + " kcal";
+    silModal.show();
+  }
+
+  silOnayBtn.addEventListener("click", function () {
+    if (!silinecekKayit) return;
+    setBusy(silOnayBtn, true, "Siliniyor");
+    api(URLS.ogunBase + silinecekKayit.id + "/sil/", { method: "POST", body: form({}) })
+      .then(function (yeni) { setVeri(yeni); silModal.hide(); bildir("Kayıt silindi.", "iyi"); })
+      .catch(hataBildir)
+      .finally(function () { setBusy(silOnayBtn, false); });
+  });
+  silModalEl.addEventListener("hidden.bs.modal", function () { silinecekKayit = null; });
+
+  function modalAc(ogun) {
+    aktifOgun = ogun;
+    document.getElementById("bsl-modal-baslik").textContent = OGUN_META[ogun].etiket + " · Besin Ekle";
+    asamaGoster("ara");
+    araInput.value = "";
+    aramaSeri += 1;
+    renderSonBesinler();
+    aramaDurumu("baslangic", "Besin ara", "En az 2 harf yazarak veri tabanında ara veya listede yoksa kendin ekle.");
+    modal.show();
+    setTimeout(function () { araInput.focus(); }, 250);
+  }
+
+  function asamaGoster(yeni) {
+    mod = yeni;
+    document.getElementById("bsl-arama-asama").classList.toggle("d-none", yeni !== "ara");
+    document.getElementById("bsl-porsiyon-asama").classList.toggle("d-none", yeni !== "porsiyon");
+    document.getElementById("bsl-custom-asama").classList.toggle("d-none", yeni !== "custom");
+    onaylaBtn.classList.toggle("d-none", yeni === "ara");
+    onaylaBtn.textContent = "Ekle";
+  }
+
+  // Arama (debounce)
+  let araTimer = null;
+  let aramaSeri = 0;
+  function renderSonBesinler() {
+    if (!sonBesinler.length) {
+      sonBesinlerBox.classList.add("d-none");
+      sonBesinlerList.innerHTML = "";
+      return;
+    }
+    sonBesinlerBox.classList.remove("d-none");
+    sonBesinlerList.innerHTML = sonBesinler.map(function (b, i) {
+      const meta = sonBesinMiktarMetni(b) + " · " + Math.round(Number(b.kalori) || 0) + " kcal";
+      return '<button class="bsl-son-btn" type="button" data-son-index="' + i + '">' +
+        '<span class="bsl-son-ad">' + escapeHtml(b.isim) + (b.verified ? ' <i class="bi bi-patch-check-fill bsl-rozet-dogrulanmis"></i>' : '') + '</span>' +
+        '<span class="bsl-son-meta">' + meta + '</span>' +
+        '</button>';
+    }).join("");
+  }
+  function sonBesinKey(item) {
+    return item && item.verified && item.besin_id
+      ? "besin:" + item.besin_id
+      : "custom:" + String((item && item.isim) || "").trim().toLowerCase();
+  }
+  function sonBesinMiktarMetni(item) {
+    const miktar = formatMiktar(Number(item && item.miktar) || 0);
+    if (item && item.porsiyon_id && item.porsiyon_isim) {
+      return miktar + " " + item.porsiyon_isim;
+    }
+    return miktar + "g";
+  }
+  function sonBesineTasi(item) {
+    if (!item || !item.isim) return;
+    const key = sonBesinKey(item);
+    // Daha once temizlenmis bir besin yeniden kullanildiysa gizli listesinden cikar.
+    const gizli = sonGizliSet();
+    if (gizli.has(key)) { gizli.delete(key); sonGizliKaydet(gizli); }
+    sonBesinler = [item].concat(sonBesinler.filter(function (b) { return sonBesinKey(b) !== key; })).slice(0, SON_BESIN_LIMIT);
+    renderSonBesinler();
+  }
+  function seciliBesinSonItem(miktar) {
+    let f;
+    if (seciliPorsiyon) {
+      f = (miktar * seciliPorsiyon.gram_esdegeri) / 100;
+    } else {
+      f = miktar / 100;
+    }
+    const item = {
+      besin_id: seciliBesin.id,
+      isim: seciliBesin.isim,
+      marka: seciliBesin.marka || "",
+      miktar: miktar,
+      kalori: Math.round(seciliBesin.kalori_100g * f),
+      protein: Number((seciliBesin.protein_100g * f).toFixed(1)),
+      karbonhidrat: Number((seciliBesin.karbonhidrat_100g * f).toFixed(1)),
+      yag: Number((seciliBesin.yag_100g * f).toFixed(1)),
+      verified: true,
+      kalori_100g: seciliBesin.kalori_100g,
+      protein_100g: seciliBesin.protein_100g,
+      karbonhidrat_100g: seciliBesin.karbonhidrat_100g,
+      yag_100g: seciliBesin.yag_100g,
+    };
+    if (seciliPorsiyon) {
+      item.porsiyon_id = seciliPorsiyon.id;
+      item.porsiyon_isim = seciliPorsiyon.isim;
+      item.porsiyon_gram_esdegeri = seciliPorsiyon.gram_esdegeri;
+    }
+    return item;
+  }
+  function customSonItem(payload) {
+    return {
+      isim: payload.besin_isim,
+      miktar: Number(payload.miktar) || 1,
+      kalori: Number(payload.kalori) || 0,
+      protein: Number(payload.protein) || 0,
+      karbonhidrat: Number(payload.karbonhidrat) || 0,
+      yag: Number(payload.yag) || 0,
+      verified: false,
+    };
+  }
+  function hizliBesinEkle(item, btn) {
+    if (!aktifOgun) return;
+    let payload;
+    if (item.verified && item.besin_id) {
+      payload = { tarih: seciliTarih, ogun_tipi: aktifOgun, besin_id: item.besin_id, miktar: item.miktar };
+      if (item.porsiyon_id) payload.porsiyon_id = item.porsiyon_id;
+    } else {
+      payload = {
+          tarih: seciliTarih, ogun_tipi: aktifOgun,
+          besin_isim: item.isim, miktar: item.miktar || 1,
+          kalori: item.kalori || 0,
+          protein: item.protein || 0,
+          karbonhidrat: item.karbonhidrat || 0,
+          yag: item.yag || 0,
+        };
+    }
+    setBusy(btn, true, "Ekleniyor");
+    api(URLS.ekle, { method: "POST", body: form(payload) })
+      .then(function (yeni) { setVeri(yeni); sonBesineTasi(item); modal.hide(); bildir(item.isim + " öğüne eklendi.", "iyi"); })
+      .catch(hataBildir)
+      .finally(function () { setBusy(btn, false); });
+  }
+  function aramaDurumu(tip, baslik, metin) {
+    const hata = tip === "hata";
+    const yukleniyor = tip === "yukleniyor";
+    sonucBox.setAttribute("aria-busy", yukleniyor ? "true" : "false");
+    sonucBox.innerHTML = '<div class="bsl-arama-durum' + (hata ? ' bsl-arama-hata' : '') + '">' +
+      (yukleniyor ? '<div class="spinner-border spinner-border-sm text-primary mb-2" aria-hidden="true"></div>' : '') +
+      '<div class="bsl-arama-baslik">' + escapeHtml(baslik) + '</div>' +
+      '<div>' + escapeHtml(metin) + '</div>' +
+      '</div>';
+  }
+  function sonucHtml(b) {
+    return '<div class="bsl-sonuc" role="button" tabindex="0" data-besin=\'' + JSON.stringify(b).replace(/'/g, "&#39;") + '\'>' +
+      '<div><div class="fw-semibold">' + escapeHtml(b.isim) + (b.verified ? ' <i class="bi bi-patch-check-fill bsl-rozet-dogrulanmis"></i>' : '') + '</div>' +
+      (b.marka ? '<div class="small text-muted">' + escapeHtml(b.marka) + '</div>' : '') + '</div>' +
+      '<div class="small text-muted text-end">' + b.kalori_100g + ' kcal<br>/100g</div></div>';
+  }
+  araInput.addEventListener("input", function () {
+    clearTimeout(araTimer);
+    const q = araInput.value.trim();
+    aramaSeri += 1;
+    const seri = aramaSeri;
+    if (q.length < 2) {
+      renderSonBesinler();  // baslangic: son kullanilanlari geri goster
+      aramaDurumu("baslangic", q ? "Bir harf daha yaz" : "Besin ara", "Sonuçları görmek için en az 2 harf gerekli.");
+      return;
+    }
+    sonBesinlerBox.classList.add("d-none");  // ararken son kullanilanlar tamamen kalksin, yerine sonuclar otursun
+    aramaDurumu("yukleniyor", "Aranıyor", '"' + q + '" için besinler getiriliyor.');
+    araTimer = setTimeout(function () {
+      api(URLS.ara + "?q=" + encodeURIComponent(q)).then(function (data) {
+        if (seri !== aramaSeri) return;
+        sonucBox.setAttribute("aria-busy", "false");
+        if (!data.sonuclar.length) {
+          aramaDurumu("bos", "Sonuç yok", "Aşağıdaki butonla bu besini kendin ekleyebilirsin.");
+          return;
+        }
+        sonucBox.innerHTML = data.sonuclar.map(sonucHtml).join("");
+      }).catch(function (e) {
+        if (seri !== aramaSeri) return;
+        aramaDurumu("hata", "Arama tamamlanamadı", e.message);
+      });
+    }, 250);
+  });
+
+  sonBesinlerList.addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-son-index]");
+    if (!btn) return;
+    const item = sonBesinler[Number(btn.dataset.sonIndex)];
+    if (item) hizliBesinEkle(item, btn);
+  });
+
+  const sonTemizleBtn = document.getElementById("bsl-son-temizle");
+  if (sonTemizleBtn) {
+    sonTemizleBtn.addEventListener("click", function () {
+      const gizli = sonGizliSet();
+      sonBesinler.forEach(function (b) { gizli.add(sonBesinKey(b)); });
+      sonGizliKaydet(gizli);
+      sonBesinler = [];
+      renderSonBesinler();
+    });
+  }
+
+  sonucBox.addEventListener("click", function (e) {
+    const el = e.target.closest("[data-besin]");
+    if (!el) return;
+    seciliBesin = JSON.parse(el.dataset.besin);
+    porsiyonAc();
+  });
+  sonucBox.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const el = e.target.closest("[data-besin]");
+    if (!el) return;
+    e.preventDefault();
+    seciliBesin = JSON.parse(el.dataset.besin);
+    porsiyonAc();
+  });
+
+  function siraliPorsiyonlar(besin) {
+    return ((besin && besin.porsiyonlar) || []).slice().sort(function (a, b) {
+      const siraA = Number.isFinite(Number(a.sira)) ? Number(a.sira) : 100;
+      const siraB = Number.isFinite(Number(b.sira)) ? Number(b.sira) : 100;
+      if (siraA !== siraB) return siraA - siraB;
+      return (Number(a.id) || 0) - (Number(b.id) || 0);
+    });
+  }
+  function porsiyonSecimi(p) {
+    return {
+      id: String(p.id),
+      isim: String(p.isim || ""),
+      gram_esdegeri: parseFloat(p.gram_esdegeri) || 0
+    };
+  }
+  function porsiyonAc() {
+    asamaGoster("porsiyon");
+    document.getElementById("bsl-secili-isim").textContent = seciliBesin.isim;
+    document.getElementById("bsl-secili-makro").textContent =
+      seciliBesin.kalori_100g + " kcal · " +
+      formatMakro(seciliBesin.protein_100g, seciliBesin.karbonhidrat_100g, seciliBesin.yag_100g) +
+      " /100g";
+
+    const porsiyonlar = siraliPorsiyonlar(seciliBesin);
+    const varsayilan = porsiyonlar.find(function (p) { return p.varsayilan === true; });
+    seciliPorsiyon = varsayilan ? porsiyonSecimi(varsayilan) : null;
+    document.getElementById("bsl-miktar-input").value = seciliPorsiyon ? 1 : 100;
+    document.getElementById("bsl-miktar-label").textContent = seciliPorsiyon ? "Miktar (" + seciliPorsiyon.isim + ")" : "Miktar (gram)";
+
+    const chipBox = document.getElementById("bsl-porsiyon-chipler");
+    let chipsHtml = '<button class="bsl-chip' + (seciliPorsiyon ? '' : ' aktif') + '" data-unit="g" data-g="100">100g</button>';
+    if (porsiyonlar.length > 0) {
+      chipsHtml += porsiyonlar.map(function (p) {
+        const aktif = seciliPorsiyon && String(seciliPorsiyon.id) === String(p.id);
+        const gram = Number(p.gram_esdegeri) || 0;
+        return '<button class="bsl-chip' + (aktif ? ' aktif' : '') + '" data-unit="porsiyon" data-porsiyon-id="' + escapeAttr(p.id) + '" data-g="' + escapeAttr(gram) + '" data-isim="' + escapeAttr(p.isim || '') + '">1 ' + escapeHtml(p.isim || '') + ' (' + formatMiktar(gram) + 'g)</button>';
+      }).join("");
+    }
+    chipBox.innerHTML = chipsHtml;
+    onizleGuncelle();
+  }
+
+  document.getElementById("bsl-porsiyon-chipler").addEventListener("click", function (e) {
+    const c = e.target.closest(".bsl-chip"); if (!c) return;
+    document.querySelectorAll("#bsl-porsiyon-chipler .bsl-chip").forEach(function (btn) {
+      btn.classList.remove("aktif");
+    });
+    c.classList.add("aktif");
+    
+    if (c.dataset.unit === "g") {
+      seciliPorsiyon = null;
+      document.getElementById("bsl-miktar-input").value = 100;
+      document.getElementById("bsl-miktar-label").textContent = "Miktar (gram)";
+    } else {
+      seciliPorsiyon = {
+        id: c.dataset.porsiyonId,
+        isim: c.dataset.isim,
+        gram_esdegeri: parseFloat(c.dataset.g)
+      };
+      document.getElementById("bsl-miktar-input").value = 1;
+      document.getElementById("bsl-miktar-label").textContent = "Miktar (" + seciliPorsiyon.isim + ")";
+    }
+    onizleGuncelle();
+  });
+  document.getElementById("bsl-eksi").addEventListener("click", function () { adim(seciliPorsiyon ? -1 : -25); });
+  document.getElementById("bsl-arti").addEventListener("click", function () { adim(seciliPorsiyon ? 1 : 25); });
+  document.getElementById("bsl-miktar-input").addEventListener("input", onizleGuncelle);
+  function adim(d) {
+    const inp = document.getElementById("bsl-miktar-input");
+    inp.value = clamp((parseFloat(inp.value) || 0) + d, 1, 10000);
+    onizleGuncelle();
+  }
+  function onizleGuncelle() {
+    const m = parseFloat(document.getElementById("bsl-miktar-input").value) || 0;
+    let f;
+    if (seciliPorsiyon) {
+      f = (m * seciliPorsiyon.gram_esdegeri) / 100;
+    } else {
+      f = m / 100;
+    }
+    document.getElementById("bsl-onizle-kcal").textContent = Math.round(seciliBesin.kalori_100g * f) + " kcal";
+    document.getElementById("bsl-onizle-makro").textContent =
+      (seciliBesin.protein_100g * f).toFixed(1) + " / " + (seciliBesin.karbonhidrat_100g * f).toFixed(1) + " / " + (seciliBesin.yag_100g * f).toFixed(1) + " g";
+  }
+
+  document.getElementById("bsl-geri-btn").addEventListener("click", function () { asamaGoster("ara"); });
+  document.getElementById("bsl-custom-btn").addEventListener("click", function () {
+    asamaGoster("custom");
+    document.getElementById("bsl-custom-isim").value = araInput.value.trim();
+    document.getElementById("bsl-custom-katki").checked = false;
+  });
+  document.getElementById("bsl-custom-geri-btn").addEventListener("click", function () { asamaGoster("ara"); });
+
+  // Onayla
+  onaylaBtn.addEventListener("click", function () {
+    let payload;
+    let sonItem = null;
+    let katkiPayload = null;
+    if (mod === "porsiyon") {
+      const m = parseFloat(document.getElementById("bsl-miktar-input").value);
+      if (!(m > 0)) { bildir("Geçerli bir miktar gir.", "uyari"); return; }
+      payload = { tarih: seciliTarih, ogun_tipi: aktifOgun, besin_id: seciliBesin.id, miktar: m };
+      if (seciliPorsiyon) {
+        payload.porsiyon_id = seciliPorsiyon.id;
+      }
+      sonItem = seciliBesinSonItem(m);
+    } else if (mod === "custom") {
+      const isim = document.getElementById("bsl-custom-isim").value.trim();
+      if (!isim) { bildir("Besin adı gir.", "uyari"); return; }
+      payload = {
+        tarih: seciliTarih, ogun_tipi: aktifOgun, besin_isim: isim, miktar: 1,
+        kalori: document.getElementById("bsl-custom-kcal").value || 0,
+        protein: document.getElementById("bsl-custom-protein").value || 0,
+        karbonhidrat: document.getElementById("bsl-custom-karb").value || 0,
+        yag: document.getElementById("bsl-custom-yag").value || 0,
+      };
+      if (document.getElementById("bsl-custom-katki").checked) {
+        katkiPayload = {
+          isim: isim,
+          kalori_100g: payload.kalori,
+          protein_100g: payload.protein,
+          karbonhidrat_100g: payload.karbonhidrat,
+          yag_100g: payload.yag,
+        };
+      }
+      sonItem = customSonItem(payload);
+    } else { return; }
+
+    setBusy(onaylaBtn, true, "Ekleniyor");
+    api(URLS.ekle, { method: "POST", body: form(payload) })
+      .then(function (yeni) {
+        setVeri(yeni);
+        sonBesineTasi(sonItem);
+        modal.hide();
+        bildir("Besin öğüne eklendi.", "iyi");
+        if (katkiPayload) {
+          api(URLS.katki, { method: "POST", body: form(katkiPayload) })
+            .then(function () { bildir("Besin önerin inceleme kuyruğuna alındı.", "iyi"); })
+            .catch(function () { bildir("Öğün eklendi ama öneri kuyruğuna gönderilemedi.", "uyari"); });
+        }
+      })
+      .catch(hataBildir)
+      .finally(function () { setBusy(onaylaBtn, false); });
+  });
+
+  // İlk render
+  renderAll();
+})();
+</script>
+{% endblock %}

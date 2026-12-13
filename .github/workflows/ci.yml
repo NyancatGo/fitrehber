@@ -1,0 +1,148 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Testler SQLite (in-memory) kullanir; gercek veritabani veya sir gerekmez.
+  SECRET_KEY: ci-only-placeholder-key-not-used-in-production-0000000000
+
+jobs:
+  changes:
+    name: Degisen klasorler
+    runs-on: ubuntu-latest
+    outputs:
+      web: ${{ steps.filter.outputs.web }}
+      api: ${{ steps.filter.outputs.api }}
+      mobile: ${{ steps.filter.outputs.mobile }}
+      demo: ${{ steps.filter.outputs.demo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            web:
+              - 'web/**'
+              - '.github/workflows/ci.yml'
+            api:
+              - 'api/**'
+              - '.github/workflows/ci.yml'
+            mobile:
+              - 'mobile/**'
+              - '.github/workflows/ci.yml'
+            demo:
+              - 'web/**'
+              - 'api/**'
+              - 'docker-compose.yml'
+              - '.github/workflows/ci.yml'
+
+  web:
+    name: Web (Django)
+    needs: changes
+    if: needs.changes.outputs.web == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: web/requirements.txt
+      - name: Bagimliliklari kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Testler
+        run: python manage.py test --settings=core.test_settings --verbosity=2
+      - name: Production guvenlik kontrolu
+        env:
+          DEBUG: 'False'
+        run: python manage.py check --deploy --fail-level WARNING
+      - name: Eksik migration kontrolu
+        env:
+          DEBUG: 'False'
+        run: python manage.py makemigrations --check --dry-run
+
+  api:
+    name: API (Django REST Framework)
+    needs: changes
+    if: needs.changes.outputs.api == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: api/requirements.txt
+      - name: Bagimliliklari kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Testler
+        run: python manage.py test --settings=fitrehber_api.test_settings --verbosity=2
+      - name: Production guvenlik kontrolu
+        env:
+          DEBUG: 'False'
+        run: python manage.py check --deploy --fail-level WARNING
+
+  mobile:
+    name: Mobil (Flutter)
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Paketleri al
+        run: flutter pub get
+      # Yeni Flutter surumlerinin "deprecated" bilgi notlari (info) CI'i
+      # kirmaz; uyari (warning) ve hata (error) kirar.
+      - name: Statik analiz
+        run: flutter analyze --no-fatal-infos
+      - name: Testler
+        run: flutter test
+
+  demo:
+    name: Docker demo (docker compose up)
+    needs: changes
+    if: needs.changes.outputs.demo == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Demo'yu ayaga kaldir
+        run: docker compose up -d --build --wait --wait-timeout 300
+      - name: Web, API ve demo girisini dene
+        run: |
+          for i in $(seq 1 30); do curl -sf http://localhost:8001/api/health/ && break; sleep 2; done
+          curl -sf http://localhost:8000/ -o /dev/null
+          curl -sf http://localhost:8001/api/kategoriler/ | grep -q Antrenman
+          curl -sf -X POST -H 'Content-Type: application/json' \
+            -d '{"username":"demo_uye","password":"fitrehber-demo"}' \
+            http://localhost:8001/api/auth/login/ | grep -q access
+      - name: Kayitlar
+        if: failure()
+        run: docker compose logs --tail 80

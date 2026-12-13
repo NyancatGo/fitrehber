@@ -1,0 +1,32 @@
+name: Hata bildirimi / Bug report
+description: Bir şey beklendiği gibi çalışmıyor
+labels: [bug]
+body:
+  - type: dropdown
+    id: bilesen
+    attributes:
+      label: Bileşen
+      options: [web, api, mobile, bilmiyorum]
+    validations:
+      required: true
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Nasıl tekrar edilir?
+      placeholder: "1. ... sayfasına git\n2. ... tıkla\n3. Hata görünür"
+    validations:
+      required: true
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Ne bekliyordun, ne oldu?
+    validations:
+      required: true
+  - type: input
+    id: ortam
+    attributes:
+      label: Ortam
+      placeholder: "Tarayıcı / Android sürümü / uygulama sürümü"
+  - type: markdown
+    attributes:
+      value: "Güvenlik açığı bildirmek için bu formu KULLANMA; SECURITY.md'ye bak. Ekran görüntüsünde kişisel bilgilerini gizle."

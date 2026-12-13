@@ -1,0 +1,42 @@
+{% extends "yasal/yasal_base.html" %}
+
+{% block yasal_baslik %}Veri Kaynaklari{% endblock %}
+{% block yasal_tarih %}18 Haziran 2026{% endblock %}
+
+{% block yasal_icerik %}
+<p>
+    FitRehber besin veritabani; FitRehber tarafindan duzenlenen canonical kayitlar,
+    editor onaylari, porsiyon kurallari ve acik veri kaynaklarindan gelen ham
+    kayitlarin kalite kontrolunden gecirilmis hallerinden olusur.
+</p>
+
+<h2>Open Food Facts</h2>
+<p>
+    Paketli urun, marka ve barkod verileri icin Open Food Facts kayitlari
+    staging ve kalite kontrol surecinden gecirilerek kullanilabilir.
+    Canli barkod sorgularinda once FitRehber veritabani kontrol edilir; yeni
+    kayitlar dogrudan dogrulanmis sayilmaz, kalite ve editor denetiminden gecer.
+    Open Food Facts acik veri sunar; ilgili kullanim ve lisans kosullari icin
+    <a href="https://openfoodfacts.github.io/openfoodfacts-server/api/" rel="nofollow noopener" target="_blank">Open Food Facts API dokumantasyonuna</a>
+    bakabilirsiniz.
+</p>
+
+<h2>USDA FoodData Central</h2>
+<p>
+    Temel besin ve mikrobesin genisletmeleri icin USDA FoodData Central
+    oncelikli resmi kaynaktir. Toplu importlar once staging alanina alinir,
+    ardindan kalite kontrol ve kaynak uyumlulugu surecinden sonra yayinlanir.
+    USDA API ve veri bilgileri icin
+    <a href="https://fdc.nal.usda.gov/api-guide" rel="nofollow noopener" target="_blank">FoodData Central API dokumantasyonuna</a>
+    bakabilirsiniz.
+</p>
+
+<h2>TurKomp</h2>
+<p>
+    Turkiye'ye ozgu gida kompozisyon verileri icin TurKomp takip edilir.
+    TurKomp verilerinin ticari kullanim kosullari ayrica degerlendirilecegi
+    icin, lisans/izin netlesmeden otomatik canli import yapilmaz. Resmi kaynak
+    icin <a href="https://www.turkomp.gov.tr/" rel="nofollow noopener" target="_blank">TurKomp</a>
+    sayfasina bakabilirsiniz.
+</p>
+{% endblock %}

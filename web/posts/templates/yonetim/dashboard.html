@@ -1,0 +1,80 @@
+{% extends "yonetim/base.html" %}
+
+{% block yonetim_content %}
+<div class="ym-topbar">
+    <h1 class="ym-title">Yonetim Dashboard</h1>
+</div>
+
+<div class="ym-grid mb-4">
+    <div class="ym-metric" style="border-left: 4px solid #6366f1;">
+        <span>Kullanici</span>
+        <strong>{{ metrics.toplam_kullanici }}</strong>
+    </div>
+    <div class="ym-metric" style="border-left: 4px solid #10b981;">
+        <span>Bugun aktif</span>
+        <strong>{{ metrics.bugun_aktif }}</strong>
+    </div>
+    <div class="ym-metric" style="border-left: 4px solid #ef4444;">
+        <span>Banli</span>
+        <strong>{{ metrics.banli_sayisi }}</strong>
+    </div>
+    <div class="ym-metric" style="border-left: 4px solid #f59e0b;">
+        <span>Susturulmus</span>
+        <strong>{{ metrics.susturulmus_sayisi }}</strong>
+    </div>
+    <div class="ym-metric" style="border-left: 4px solid #06b6d4;">
+        <span>Icerik</span>
+        <strong>{{ metrics.icerik_sayisi }}</strong>
+    </div>
+    <div class="ym-metric" style="border-left: 4px solid #8b5cf6;">
+        <span>Incelemede</span>
+        <strong>{{ metrics.inceleme_icerik }}</strong>
+    </div>
+    <div class="ym-metric" style="border-left: 4px solid #ec4899;">
+        <span>Yorum</span>
+        <strong>{{ metrics.yorum_sayisi }}</strong>
+    </div>
+    <div class="ym-metric" style="border-left: 4px solid #3b82f6;">
+        <span>IP ban</span>
+        <strong>{{ metrics.ip_ban }}</strong>
+    </div>
+</div>
+
+<div class="ym-panel">
+    <h2 class="h5 mb-3">Son admin aksiyonlari</h2>
+    <table class="ym-table">
+        <thead><tr><th>Tarih</th><th>Admin</th><th>Aksiyon</th><th>Hedef</th></tr></thead>
+        <tbody>
+        {% for item in son_aksiyonlar %}
+            <tr>
+                <td>{{ item.tarih|date:"d.m.Y H:i" }}</td>
+                <td>{{ item.actor.username|default:"-" }}</td>
+                <td><span class="ym-badge">{{ item.action }}</span></td>
+                <td>{{ item.target_label|default:item.target_model }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="ym-muted">Henuz audit kaydi yok.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="ym-panel">
+    <h2 class="h5 mb-3">Son guvenlik ihlalleri</h2>
+    <table class="ym-table">
+        <thead><tr><th>Tarih</th><th>Kullanici</th><th>IP</th><th>Yol</th></tr></thead>
+        <tbody>
+        {% for item in son_ihlaller %}
+            <tr>
+                <td>{{ item.tarih|date:"d.m.Y H:i" }}</td>
+                <td>{{ item.user.username|default:"Anonim" }}</td>
+                <td>{{ item.ip_adresi }}</td>
+                <td>{{ item.yol }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="ym-muted">Ihlal kaydi yok.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% if page_obj.has_other_pages %}
+<nav class="mt-3" aria-label="Sayfalama">
+    <div class="ym-actions">
+        {% if page_obj.has_previous %}
+        <a class="btn btn-sm btn-outline-secondary" href="?sayfa={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.durum %}&durum={{ request.GET.durum }}{% endif %}{% if request.GET.tur %}&tur={{ request.GET.tur }}{% endif %}{% if request.GET.kategori %}&kategori={{ request.GET.kategori }}{% endif %}{% if request.GET.verified %}&verified={{ request.GET.verified }}{% endif %}">Onceki</a>
+        {% endif %}
+        <span class="btn btn-sm btn-light disabled">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a class="btn btn-sm btn-outline-secondary" href="?sayfa={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.durum %}&durum={{ request.GET.durum }}{% endif %}{% if request.GET.tur %}&tur={{ request.GET.tur }}{% endif %}{% if request.GET.kategori %}&kategori={{ request.GET.kategori }}{% endif %}{% if request.GET.verified %}&verified={{ request.GET.verified }}{% endif %}">Sonraki</a>
+        {% endif %}
+    </div>
+</nav>
+{% endif %}

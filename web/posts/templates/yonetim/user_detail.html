@@ -1,0 +1,311 @@
+{% extends "yonetim/base.html" %}
+
+{% load posts_image_tags %}
+
+{% block yonetim_content %}
+<!-- DOSSIER PROFILE HEADER -->
+<div class="ym-dossier-card">
+    <div class="ym-dossier-left">
+        <div class="ym-dossier-avatar-wrapper">
+            <div class="ym-dossier-avatar-glow"></div>
+            {% with avatar=target_user|avatar_url %}
+            {% if avatar %}
+            <img src="{{ avatar }}" alt="{{ target_user.username }}" class="ym-dossier-avatar-img">
+            {% else %}
+            <div class="ym-dossier-avatar-img" style="background: linear-gradient(135deg, #6366f1 0%, #a78bfa 100%); display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 1.8rem; border: 2px solid #ffffff;">
+                {{ target_user.username|slice:":1"|upper }}
+            </div>
+            {% endif %}
+            {% endwith %}
+        </div>
+        <div class="ym-dossier-info">
+            <h1>{{ target_user.username }}</h1>
+            <div class="ym-dossier-meta">
+                <span><i class="bi bi-envelope-fill" style="color: #6366f1;"></i> {{ target_user.email }}</span>
+                <span>•</span>
+                <span><i class="bi bi-calendar-check-fill" style="color: #10b981;"></i> Kayıt: {{ target_user.date_joined|date:"d.m.Y H:i" }}</span>
+                {% if target_user.is_superuser %}
+                <span>•</span>
+                <span class="badge bg-danger" style="font-weight: 700; letter-spacing: 0.5px;">SUPERUSER</span>
+                {% elif target_user.is_staff %}
+                <span>•</span>
+                <span class="badge bg-warning text-dark" style="font-weight: 700; letter-spacing: 0.5px;">STAFF</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        {% if target_user.profil.is_banned %}
+            <span class="ym-dossier-badge banli"><i class="bi bi-slash-circle-fill"></i> BANLI</span>
+        {% elif target_user.profil.timeout_until and target_user.profil.timeout_until > now %}
+            <span class="ym-dossier-badge susturulmus"><i class="bi bi-chat-left-mute-fill"></i> SUSTURULMUŞ</span>
+        {% elif not target_user.is_active %}
+            <span class="ym-dossier-badge banli" style="background: rgba(156, 163, 175, 0.15); color: #d1d5db; border: 1px solid rgba(156, 163, 175, 0.3);"><i class="bi bi-x-circle-fill"></i> PASİF</span>
+        {% else %}
+            <span class="ym-dossier-badge active"><i class="bi bi-check-circle-fill"></i> AKTİF</span>
+        {% endif %}
+        
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'yonetim:users' %}"><i class="bi bi-arrow-left"></i> Listeye Dön</a>
+    </div>
+</div>
+
+<!-- OPERATIONS CONSOLE GRID -->
+<div class="ym-console-grid">
+    <!-- Profil Aktiflik Kontrolü -->
+    <div class="ym-console-card">
+        <div>
+            <h3><i class="bi bi-toggle2-on"></i> Profil Durumu</h3>
+            <div class="ym-console-status mt-3">
+                {% if target_user.is_active %}
+                    <span class="ym-console-indicator success"></span> Aktif
+                {% else %}
+                    <span class="ym-console-indicator danger"></span> Devre Dışı (Pasif)
+                {% endif %}
+            </div>
+            <p class="ym-muted mt-2" style="font-size: 0.8rem; line-height: 1.4;">Profil pasifleştirildiğinde kullanıcı siteye giriş yapamaz.</p>
+        </div>
+        <form method="post" action="{% url 'yonetim:user_active_toggle' target_user.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <input type="hidden" name="active" value="{% if target_user.is_active %}0{% else %}1{% endif %}">
+            <button class="btn w-100 {% if target_user.is_active %}btn-outline-secondary{% else %}btn-primary{% endif %}" type="submit">
+                {% if target_user.is_active %}
+                    <i class="bi bi-x-circle-fill"></i> Devre Dışı Bırak
+                {% else %}
+                    <i class="bi bi-check-circle-fill"></i> Aktifleştir
+                {% endif %}
+            </button>
+        </form>
+    </div>
+
+    <!-- Ban Kontrolü -->
+    <div class="ym-console-card">
+        <div>
+            <h3><i class="bi bi-slash-circle"></i> Erişim Engeli (Ban)</h3>
+            <div class="ym-console-status mt-3">
+                {% if target_user.profil.is_banned %}
+                    <span class="ym-console-indicator danger"></span> Engelli
+                {% else %}
+                    <span class="ym-console-indicator success"></span> Temiz
+                {% endif %}
+            </div>
+            <p class="ym-muted mt-2" style="font-size: 0.8rem; line-height: 1.4;">Banlanan kullanıcılar hiçbir platform özelliğine erişemez.</p>
+        </div>
+        <form method="post" action="{% url 'yonetim:user_ban_toggle' target_user.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button class="btn w-100 {% if target_user.profil.is_banned %}btn-primary{% else %}btn-outline-danger{% endif %}" type="submit">
+                {% if target_user.profil.is_banned %}
+                    <i class="bi bi-unlock-fill"></i> Banı Kaldır
+                {% else %}
+                    <i class="bi bi-lock-fill"></i> Kullanıcıyı Banla
+                {% endif %}
+            </button>
+        </form>
+    </div>
+
+    <!-- Susturma (Timeout) Kontrolü -->
+    <div class="ym-console-card">
+        <div>
+            <h3><i class="bi bi-chat-left-mute-fill"></i> Susturma (Timeout)</h3>
+            <div class="ym-console-status mt-3">
+                {% if target_user.profil.timeout_until and target_user.profil.timeout_until > now %}
+                    <span class="ym-console-indicator warning"></span> {{ target_user.profil.timeout_until|date:"d.m.Y H:i" }} 'ye kadar
+                {% else %}
+                    <span class="ym-console-indicator success"></span> Konuşabilir
+                {% endif %}
+            </div>
+            <p class="ym-muted mt-2" style="font-size: 0.8rem; line-height: 1.4;">Susturulan kullanıcı içerik paylaşamaz ve yorum yazamaz.</p>
+        </div>
+        <form method="post" action="{% url 'yonetim:user_timeout' target_user.id %}" style="display: flex; flex-direction: column; gap: 8px;">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <div style="display: flex; gap: 8px; width: 100%;">
+                <select class="form-select" name="duration" style="flex: 1;">
+                    <option value="1">1 gün</option>
+                    <option value="3">3 gün</option>
+                    <option value="7">7 gün</option>
+                    <option value="30">30 gün</option>
+                    {% if target_user.profil.timeout_until and target_user.profil.timeout_until > now %}
+                    <option value="remove">Susturmayı kaldır</option>
+                    {% endif %}
+                </select>
+                <button class="btn btn-outline-warning" type="submit">Uygula</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Kritik Silme İşlemi -->
+    <div class="ym-console-card" style="border-color: rgba(239, 68, 68, 0.15);">
+        <div>
+            <h3 style="color: #fca5a5;"><i class="bi bi-exclamation-triangle-fill" style="color: #ef4444;"></i> Kritik Bölge</h3>
+            <div class="ym-console-status mt-3">
+                <span class="ym-console-indicator warning" style="background: #ef4444; box-shadow: 0 0 8px #ef4444;"></span> Geri Alınamaz
+            </div>
+            <p class="ym-muted mt-2" style="font-size: 0.8rem; line-height: 1.4;">Kullanıcı silindiğinde tüm yorum, içerik ve kayıtları kalıcı olarak veritabanından silinir.</p>
+        </div>
+        {% if perms.posts.hard_delete_yonetim_records or request.user.is_superuser %}
+        <form method="post" action="{% url 'yonetim:user_delete' target_user.id %}" onsubmit="return confirm('Bu kullanıcıyı ve tüm içeriklerini/yorumlarını kalıcı olarak silmek istediğinize emin misiniz? Bu işlem geri alınamaz!');">
+            {% csrf_token %}
+            <button class="btn btn-danger w-100" type="submit"><i class="bi bi-trash-fill"></i> Kullanıcıyı Sil</button>
+        </form>
+        {% else %}
+        <button class="btn btn-outline-secondary w-100" disabled style="opacity: 0.5; cursor: not-allowed;"><i class="bi bi-shield-slash-fill"></i> Silme Yetkisi Yok</button>
+        {% endif %}
+    </div>
+</div>
+
+<!-- USER METRICS GRID -->
+<div class="stats-grid">
+    <div class="stat-tile">
+        <div class="stat-tile-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+        <div class="stat-tile-value">{{ toplam_icerik }}</div>
+        <div class="stat-tile-label">İçerik</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-tile-icon"><i class="bi bi-chat-dots-fill"></i></div>
+        <div class="stat-tile-value">{{ toplam_yorum }}</div>
+        <div class="stat-tile-label">Yorum</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-tile-icon"><i class="bi bi-bookmark-fill"></i></div>
+        <div class="stat-tile-value">{{ toplam_kayit }}</div>
+        <div class="stat-tile-label">Kaydedilen</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-tile-icon"><i class="bi bi-heart-fill"></i></div>
+        <div class="stat-tile-value">{{ toplam_begeni_yapilan }}</div>
+        <div class="stat-tile-label">Beğeni Yaptığı</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-tile-icon"><i class="bi bi-hearts"></i></div>
+        <div class="stat-tile-value">{{ alinan_begeni }}</div>
+        <div class="stat-tile-label">Aldığı Beğeni</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-tile-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+        <div class="stat-tile-value">{{ gunluk_ortalama }}<span style="font-size: 0.65rem; color: #9ca3af; font-weight: 600;"> dk</span></div>
+        <div class="stat-tile-label">Gün. Ortalama</div>
+    </div>
+</div>
+
+<!-- ACTIVITY HEATMAP -->
+<div class="ym-panel">
+    <h2 class="h5 mb-3" style="display: flex; align-items: center; gap: 8px;"><i class="bi bi-grid-3x3-gap-fill" style="color: #6366f1;"></i> Aktivite Haritası <span class="ym-muted" style="font-size: 0.8rem; font-weight: normal;">(Son 30 Gün)</span></h2>
+    <div class="heatmap-container">
+        <div class="heatmap-grid">
+            {% for gun in gunluk_veriler %}
+            <div class="heatmap-cell {% if gun.sure == 0 %}level-0{% elif gun.sure <= 10 %}level-1{% elif gun.sure <= 30 %}level-2{% elif gun.sure <= 60 %}level-3{% else %}level-4{% endif %}"
+                 data-tip="{{ gun.tarih }} — {{ gun.sure }} dakika"></div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="heatmap-legend">
+        <span>Az</span>
+        <div class="heatmap-legend-colors">
+            <div class="legend-sq" style="background: rgba(255, 255, 255, 0.04);"></div>
+            <div class="legend-sq" style="background: rgba(99, 102, 241, 0.25);"></div>
+            <div class="legend-sq" style="background: rgba(99, 102, 241, 0.45);"></div>
+            <div class="legend-sq" style="background: rgba(99, 102, 241, 0.7);"></div>
+            <div class="legend-sq" style="background: #6366f1;"></div>
+        </div>
+        <span>Çok</span>
+    </div>
+</div>
+
+<!-- TIMELINE & USER CONTENT -->
+<div class="ym-panel">
+    <h2 class="h5 mb-3" style="display: flex; align-items: center; gap: 8px;"><i class="bi bi-activity" style="color: #6366f1;"></i> Son Aktiviteler</h2>
+    <div class="timeline-list">
+        {% for akt in son_aktiviteler %}
+        <div class="timeline-card">
+            <div class="timeline-main">
+                <div class="timeline-item-icon {{ akt.tur }}">
+                    {% if akt.tur == 'icerik' %}<i class="bi bi-file-earmark-plus-fill"></i>
+                    {% elif akt.tur == 'yorum' %}<i class="bi bi-chat-dots-fill"></i>
+                    {% elif akt.tur == 'begeni' %}<i class="bi bi-heart-fill"></i>
+                    {% elif akt.tur == 'kayit' %}<i class="bi bi-bookmark-fill"></i>
+                    {% elif akt.tur == 'rozet' %}<i class="bi bi-trophy-fill"></i>
+                    {% endif %}
+                </div>
+                <div class="timeline-body">
+                    <span class="timeline-desc">{{ akt.detay }}</span>
+                    {% if akt.icerik %}
+                    <a href="{{ akt.icerik.get_absolute_url }}{% if akt.yorum %}#comment-{{ akt.yorum.id }}{% endif %}" class="timeline-target text-decoration-none" style="color: #818cf8; font-weight: 500;">
+                        {{ akt.icerik.baslik|truncatewords:8 }}
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <span class="timeline-date">{{ akt.tarih|date:"d.m.Y H:i" }}</span>
+        </div>
+        {% empty %}
+        <div class="ym-muted">Henüz aktivite kaydı bulunmuyor.</div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="ym-grid">
+    <!-- Son İçerikler -->
+    <div class="ym-panel">
+        <h2 class="h5 mb-3" style="display: flex; align-items: center; gap: 8px;"><i class="bi bi-file-earmark-text-fill" style="color: #6366f1;"></i> Son İçerikler</h2>
+        <table class="ym-table">
+            <tbody>
+            {% for item in contents %}
+            <tr>
+                <td>{{ item.baslik }}</td>
+                <td><span class="ym-badge">{{ item.durum }}</span></td>
+                <td class="text-end ym-muted">{{ item.tarih|date:"d.m.Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td class="ym-muted">İçerik yok.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Son Yorumlar -->
+    <div class="ym-panel">
+        <h2 class="h5 mb-3" style="display: flex; align-items: center; gap: 8px;"><i class="bi bi-chat-left-text-fill" style="color: #6366f1;"></i> Son Yorumlar</h2>
+        <table class="ym-table">
+            <tbody>
+            {% for item in comments %}
+            <tr>
+                <td>{{ item.mesaj|truncatechars:80 }}</td>
+                <td><span class="ym-badge">{{ item.durum }}</span></td>
+                <td class="text-end ym-muted">{{ item.tarih|date:"d.m.Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td class="ym-muted">Yorum yok.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- AUDIT LOGS -->
+<div class="ym-panel">
+    <h2 class="h5 mb-3" style="display: flex; align-items: center; gap: 8px;"><i class="bi bi-shield-shaded" style="color: #6366f1;"></i> Audit Geçmişi</h2>
+    <table class="ym-table">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Admin</th>
+                <th>Aksiyon</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in actions %}
+            <tr>
+                <td>{{ item.tarih|date:"d.m.Y H:i" }}</td>
+                <td><strong style="color: #fff;">{{ item.actor.username|default:"-" }}</strong></td>
+                <td><span class="ym-badge" style="background: rgba(16, 185, 129, 0.1); color: #34d399; border-color: rgba(16, 185, 129, 0.2);">{{ item.action }}</span></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="3" class="ym-muted">Bu kullanıcı için audit kaydı yok.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

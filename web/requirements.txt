@@ -25,7 +25,7 @@ requests-oauthlib>=2.0,<3
 # giris CALISMAZ. Bu yuzden PyJWT burada kalici olmali; sadece "hicbir yerde
 # import edilmiyor" diye bakmak yaniltici — allauth import zinciri uzerinden
 # dolayli olarak kullaniyor.
-PyJWT>=2.8,<3
+PyJWT>=2.15.1,<3
 cryptography>=42.0,<47
 whitenoise>=6.6,<7
 python-dotenv>=1.0,<2

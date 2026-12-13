@@ -6,7 +6,7 @@
 # bu dosyayi guncelle.
 
 # Web framework
-Django>=5.2,<6.1
+Django>=6.1.4,<6.2
 
 # REST API katmani
 djangorestframework>=3.15,<4

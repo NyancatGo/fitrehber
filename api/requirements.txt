@@ -18,7 +18,7 @@ django-cors-headers>=4.0,<5
 djangorestframework-simplejwt>=5.3,<6
 
 # .env dosyalarini settings.py'da yukluyoruz
-python-dotenv>=1.0,<2
+python-dotenv>=1.2.4,<2
 
 # MariaDB/MySQL driver — Django'ya MySQLdb gibi tanitiliyor
 # (bkz. fitrehber_api/__init__.py: pymysql.install_as_MySQLdb())

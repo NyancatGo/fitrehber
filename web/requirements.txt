@@ -7,7 +7,7 @@
 # prod arasinda major surum kaymasi olmaz.)
 
 Django>=5.2,<6.0
-PyMySQL>=1.1,<2
+PyMySQL>=1.2.4,<2
 Pillow>=10.0,<12
 # HTML parse — kullanici icerigi temizleme (posts/html_sanitizer.py) icin.
 # Bu olmadan posts/forms.py import edilirken ModuleNotFoundError olur ve

@@ -13,7 +13,7 @@ Pillow>=10.0,<12
 # Bu olmadan posts/forms.py import edilirken ModuleNotFoundError olur ve
 # URLConf yuklenemedigi icin CI'da test + check + makemigrations adimlarinin
 # UCU birden basarisiz olur (deploy sessizce gerceklesmez).
-beautifulsoup4>=4.12,<5
+beautifulsoup4>=4.15.0,<5
 django-allauth>=65.0,<66
 requests>=2.31,<3
 requests-oauthlib>=2.0,<3

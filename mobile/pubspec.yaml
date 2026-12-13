@@ -58,7 +58,7 @@ dependencies:
   # ile bu riski tamamen ortadan kaldiriyoruz.
   cupertino_icons: ^1.0.8
 
-  flutter_secure_storage: ^10.1.0
+  flutter_secure_storage: ^11.2.0
   flutter_html: ^3.0.0-beta.2
   # html 0.15.7, flutter_html 3.0.0'in kullandigi query_selector.matches
   # fonksiyonunu kaldirdi (derleme hatasi). flutter_html guncellenene kadar sabit.

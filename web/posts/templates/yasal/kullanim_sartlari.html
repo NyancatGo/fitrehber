@@ -1,0 +1,66 @@
+{% extends "yasal/yasal_base.html" %}
+
+{% block yasal_baslik %}Kullanım Şartları{% endblock %}
+
+{% block yasal_icerik %}
+<p>
+    Bu Kullanım Şartları, <strong>fitrehber.com.tr</strong> ("FitRehber", "Site") web sitesini ve
+    bağlantılı hizmetleri kullanımınızı düzenler. Siteyi kullanarak bu şartları kabul etmiş sayılırsınız.
+</p>
+
+<h2>1. Hizmetin Kapsamı</h2>
+<p>
+    FitRehber; fitness, beslenme ve sağlıklı yaşam konularında bilgilendirici içerikler, bir topluluk
+    forumu ve kişisel takip araçları sunar. Hizmet "olduğu gibi" sunulur; kesintisiz veya hatasız
+    çalışacağı garanti edilmez.
+</p>
+
+<h2>2. Tıbbi Sorumluluk Reddi</h2>
+<div class="yasal-kutu">
+    <p class="mb-0">
+        <strong>FitRehber'deki hiçbir içerik tıbbi tavsiye değildir.</strong> Sitedeki makaleler,
+        forum yanıtları ve hesaplama araçları yalnızca genel bilgilendirme amaçlıdır; hekim, diyetisyen
+        veya başka bir sağlık profesyonelinin değerlendirmesinin yerini tutmaz. Beslenme, egzersiz veya
+        supplement kullanımıyla ilgili kararlar almadan önce mutlaka bir sağlık profesyoneline danışın.
+        Sitedeki bilgilere dayanarak alınan kararlardan doğabilecek sonuçlardan FitRehber sorumlu tutulamaz.
+    </p>
+</div>
+
+<h2>3. Üyelik ve Hesap Güvenliği</h2>
+<ul>
+    <li>Üyelik için doğru ve güncel bilgiler vermeniz gerekir.</li>
+    <li>Hesabınızın ve şifrenizin güvenliğinden siz sorumlusunuz.</li>
+    <li>Bir kişi yalnızca kendi adına hesap açabilir; başkası adına veya otomatik araçlarla hesap açmak yasaktır.</li>
+</ul>
+
+<h2>4. Topluluk Kuralları ve İçerik</h2>
+<ul>
+    <li>Paylaştığınız içeriklerden (soru, yorum, görsel vb.) hukuki olarak siz sorumlusunuz.</li>
+    <li>Hakaret, nefret söylemi, spam, yanıltıcı sağlık iddiaları, telif ihlali içeren veya hukuka aykırı içerik paylaşılamaz. Ayrıntılar için <a href="{% url 'kurallar' %}">Topluluk Kuralları</a> sayfasına bakın.</li>
+    <li>FitRehber, kurallara aykırı içerikleri kaldırma ve ilgili hesapları geçici veya kalıcı olarak kısıtlama hakkını saklı tutar.</li>
+    <li>Site üzerinde paylaştığınız içeriklerin sitede yayımlanması, çoğaltılması ve tanıtımı için FitRehber'e münhasır olmayan bir kullanım hakkı vermiş olursunuz.</li>
+</ul>
+
+<h2>5. Fikri Mülkiyet</h2>
+<p>
+    Sitedeki özgün makaleler, tasarım ve yazılım FitRehber'e aittir. Kaynak gösterilmeden kopyalanamaz,
+    çoğaltılamaz veya ticari amaçla kullanılamaz.
+</p>
+
+<h2>6. Reklamlar ve Bağlantılar</h2>
+<p>
+    Sitede üçüncü taraf reklamları ve dış bağlantılar yer alabilir. Bağlantı verilen sitelerin
+    içeriklerinden ve uygulamalarından FitRehber sorumlu değildir.
+</p>
+
+<h2>7. Değişiklikler</h2>
+<p>
+    FitRehber bu şartları gerektiğinde güncelleyebilir. Güncel sürüm her zaman bu sayfada yayımlanır;
+    önemli değişikliklerde "Son güncelleme" tarihi yenilenir.
+</p>
+
+<h2>8. İletişim</h2>
+<p>
+    Bu şartlarla ilgili sorularınız için <a href="{% url 'iletisim' %}">iletişim sayfamızdan</a> bize ulaşabilirsiniz.
+</p>
+{% endblock %}

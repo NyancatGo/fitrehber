@@ -1,0 +1,1890 @@
+[
+  {
+    "id": "sa-ev-0001",
+    "isim": "Mercimek Çorbası (ev yapımı)",
+    "isim_ingilizce": "Turkish red lentil soup, homemade",
+    "brand": "",
+    "kalori100g": 60,
+    "protein100g": 3.82,
+    "karbonhidrat100g": 10.2,
+    "yag100g": 0.69,
+    "sodyum100g": 244,
+    "potasyum100g": 203,
+    "kolesterol100g": 0,
+    "lif100g": 3.7,
+    "seker100g": 1.72,
+    "doymus_yag100g": 0.098,
+    "isVerified": false,
+    "_kategori": "corba",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "mercimek çorbası",
+      "kırmızı mercimek çorbası",
+      "ezo çorba",
+      "lentil soup"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Kase",
+        "gram": 250,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 90,
+        "varsayilan": false
+      },
+      {
+        "isim": "Küçük kase",
+        "gram": 180,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "USDA FNDDS 2021-2023 - Soup, lentil (2707462)",
+        "url": "https://fdc.nal.usda.gov/food-details/2707462/nutrients",
+        "kalori": 60
+      },
+      {
+        "ad": "FatSecret Türkiye - Mercimek Çorbası",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/mercimek-%C3%87orbas%C4%B1",
+        "kalori": 75
+      },
+      {
+        "ad": "Diyetkolik - Mercimek Çorbası",
+        "url": "https://www.diyetkolik.com/kac-kalori/mercimek-corbasi",
+        "kalori": 46
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 62.3,
+      "fark_kcal": 2.3,
+      "fark_oran": 0.038,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Üç kaynak 46-75 kcal aralığında; medyan (FNDDS) alındı. Tereyağı/un ile yapılan koyu ev versiyonları daha yüksek olabilir."
+  },
+  {
+    "id": "sa-ev-0002",
+    "isim": "Ezogelin Çorbası",
+    "isim_ingilizce": "Ezogelin soup (red lentil, bulgur and rice soup)",
+    "brand": "",
+    "kalori100g": 45,
+    "protein100g": 1.887,
+    "karbonhidrat100g": 5.948,
+    "yag100g": 1.173,
+    "sodyum100g": 37.7,
+    "potasyum100g": 97.9,
+    "kolesterol100g": 2.274,
+    "lif100g": 2.019,
+    "seker100g": null,
+    "doymus_yag100g": 0.632,
+    "isVerified": false,
+    "_kategori": "corba",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "ezogelin çorbası",
+      "ezogelin",
+      "ezo gelin çorbası"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Kase",
+        "gram": 250,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 90,
+        "varsayilan": false
+      },
+      {
+        "isim": "Porsiyon",
+        "gram": 210,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Ezogelin Çorbası",
+        "url": "https://www.diyetkolik.com/kac-kalori/ezogelin-corbasi",
+        "kalori": 45
+      },
+      {
+        "ad": "FatSecret Türkiye - Ezogelin Çorbası",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/ezogelin-%C3%87orbas%C4%B1",
+        "kalori": 52
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 41.9,
+      "fark_kcal": 3.1,
+      "fark_oran": 0.069,
+      "gecti": true
+    },
+    "_guven": "dusuk",
+    "_not": "Enerjide iki kaynak %15 içinde uyuşuyor ancak makro dağılımı çelişkili (FatSecret yağ 0.16 g, karbonhidrat 9.35 g). Fiziksel olarak daha tutarlı olan Diyetkolik seti seçildi. Çapraz doğrulama önerilir."
+  },
+  {
+    "id": "sa-ev-0003",
+    "isim": "Yayla Çorbası",
+    "isim_ingilizce": "Yayla corbasi (Turkish yogurt and rice soup)",
+    "brand": "",
+    "kalori100g": 47,
+    "protein100g": 1.46,
+    "karbonhidrat100g": 6.472,
+    "yag100g": 1.609,
+    "sodyum100g": 45.805,
+    "potasyum100g": 38.317,
+    "kolesterol100g": 16.411,
+    "lif100g": 0.125,
+    "seker100g": null,
+    "doymus_yag100g": 0.334,
+    "isVerified": false,
+    "_kategori": "corba",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "yayla çorbası",
+      "yoğurt çorbası",
+      "yayla corbasi"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Kase",
+        "gram": 250,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 90,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Yayla Çorbası",
+        "url": "https://www.diyetkolik.com/kac-kalori/yayla-corbasi",
+        "kalori": 47
+      },
+      {
+        "ad": "ye-mek.net tarif analizi (691.7 kcal / ~1.4 kg pişmiş) - türetilmiş",
+        "url": "https://ye-mek.net/kalori/yayla-corbasi",
+        "kalori": 51
+      },
+      {
+        "ad": "FatSecret Türkiye - Yayla Çorbası",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/yayla-%C3%87orbas%C4%B1",
+        "kalori": 65
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 46.2,
+      "fark_kcal": 0.8,
+      "fark_oran": 0.017,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Üç kaynaktan ikisi 47-51 kcal'de kümeleniyor, FatSecret 65 kcal ile aykırı. Yoğurdun yağ oranı ve tereyağlı sosa göre gerçek değer 47-65 arasında değişir."
+  },
+  {
+    "id": "sa-ev-0004",
+    "isim": "Tarhana Çorbası",
+    "isim_ingilizce": "Tarhana soup",
+    "brand": "",
+    "kalori100g": 60,
+    "protein100g": 2.299,
+    "karbonhidrat100g": 4.988,
+    "yag100g": 3.29,
+    "sodyum100g": 197.071,
+    "potasyum100g": 142.103,
+    "kolesterol100g": 10.834,
+    "lif100g": 0.56,
+    "seker100g": null,
+    "doymus_yag100g": 1.953,
+    "isVerified": false,
+    "_kategori": "corba",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "tarhana çorbası",
+      "tarhana",
+      "tarhana corbasi"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Kase",
+        "gram": 250,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 90,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Tarhana Çorbası",
+        "url": "https://www.diyetkolik.com/kac-kalori/tarhana-corbasi",
+        "kalori": 60
+      },
+      {
+        "ad": "ye-mek.net tarif analizi (467 kcal / ~1.1 kg pişmiş) - türetilmiş",
+        "url": "https://ye-mek.net/kalori/tarhana-corbasi",
+        "kalori": 43
+      },
+      {
+        "ad": "FatSecret Türkiye - Tarhana Çorbası",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/tarhana-%C3%87orbas%C4%B1",
+        "kalori": 82
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 58.8,
+      "fark_kcal": 1.2,
+      "fark_oran": 0.02,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "FatSecret karbonhidratı (14.76 g) diğer iki kaynağın ~3 katı; ye-mek.net tarif analizi Diyetkolik'i (yaklaşık 4-5 g KH) destekledi, bu yüzden medyan set alındı."
+  },
+  {
+    "id": "sa-ev-0005",
+    "isim": "Domates Çorbası (ev yapımı)",
+    "isim_ingilizce": "Turkish tomato soup, homemade",
+    "brand": "",
+    "kalori100g": 32,
+    "protein100g": 0.907,
+    "karbonhidrat100g": 4.354,
+    "yag100g": 1.105,
+    "sodyum100g": 154.664,
+    "potasyum100g": 121.611,
+    "kolesterol100g": 0.095,
+    "lif100g": 0.544,
+    "seker100g": null,
+    "doymus_yag100g": 0.167,
+    "isVerified": false,
+    "_kategori": "corba",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "domates çorbası",
+      "domates corbasi",
+      "tomato soup"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Kase",
+        "gram": 250,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 90,
+        "varsayilan": false
+      },
+      {
+        "isim": "Porsiyon",
+        "gram": 210,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Domates Çorbası",
+        "url": "https://www.diyetkolik.com/kac-kalori/domates-corbasi",
+        "kalori": 32
+      },
+      {
+        "ad": "USDA FNDDS - Soup, tomato, canned, prepared (2709759)",
+        "url": "https://fdc.nal.usda.gov/food-details/2709759/nutrients",
+        "kalori": 34
+      },
+      {
+        "ad": "FatSecret Türkiye - Domates Çorbası",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/domates-%C3%87orbas%C4%B1",
+        "kalori": 42
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 31.0,
+      "fark_kcal": 1.0,
+      "fark_oran": 0.031,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Sade domates çorbası değerleri. Un-tereyağı-süt ile yapılan kremalı ev versiyonu ~55 kcal/100 g olabilir (FatSecret 'Krem Halinde Domates Çorbası')."
+  },
+  {
+    "id": "sa-ev-0006",
+    "isim": "Karnıyarık",
+    "isim_ingilizce": "Karniyarik (Turkish stuffed eggplant with minced meat)",
+    "brand": "",
+    "kalori100g": 96,
+    "protein100g": 7.11,
+    "karbonhidrat100g": 4.67,
+    "yag100g": 5.53,
+    "sodyum100g": 176,
+    "potasyum100g": 224,
+    "kolesterol100g": 54,
+    "lif100g": 1.5,
+    "seker100g": 2.89,
+    "doymus_yag100g": 1.915,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "karnıyarık",
+      "karniyarik",
+      "kıymalı patlıcan"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Adet",
+        "gram": 175,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon",
+        "gram": 345,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "USDA FNDDS - Eggplant and meat casserole (2710144)",
+        "url": "https://fdc.nal.usda.gov/food-details/2710144/nutrients",
+        "kalori": 96
+      },
+      {
+        "ad": "FatSecret Türkiye - Karnıyarık",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/karn%C4%B1yar%C4%B1k",
+        "kalori": 135
+      },
+      {
+        "ad": "Diyetkolik - Karnıyarık",
+        "url": "https://www.diyetkolik.com/kac-kalori/karniyarik",
+        "kalori": 55
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 96.9,
+      "fark_kcal": 0.9,
+      "fark_oran": 0.009,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Geniş aralık: fırında/az yağlı 55 kcal, kızartılmış klasik 135 kcal. Medyan (FNDDS) alındı. Patlıcan kızartılırsa değer belirgin yükselir."
+  },
+  {
+    "id": "sa-ev-0007",
+    "isim": "İmam Bayıldı",
+    "isim_ingilizce": "Imam bayildi (olive oil braised stuffed eggplant)",
+    "brand": "",
+    "kalori100g": 97,
+    "protein100g": 4.67,
+    "karbonhidrat100g": 4.62,
+    "yag100g": 6.92,
+    "sodyum100g": null,
+    "potasyum100g": null,
+    "kolesterol100g": null,
+    "lif100g": null,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "imam bayıldı",
+      "imambayıldı",
+      "zeytinyağlı patlıcan"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Adet",
+        "gram": 160,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon",
+        "gram": 220,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "FatSecret Türkiye - İmam Bayıldı",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/%C4%B0mam-bay%C4%B1ld%C4%B1",
+        "kalori": 97
+      },
+      {
+        "ad": "USDA FNDDS - Eggplant with cheese and tomato sauce (2710051), analog",
+        "url": "https://fdc.nal.usda.gov/food-details/2710051/nutrients",
+        "kalori": 90
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 99.4,
+      "fark_kcal": 2.4,
+      "fark_oran": 0.025,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Diyetkolik'te kayıt yok. FNDDS analoğu (peynirli patlıcan-domates) enerjide %8 içinde doğruluyor; mikrobesinler bulunamadı, null bırakıldı."
+  },
+  {
+    "id": "sa-ev-0008",
+    "isim": "Patlıcan Musakka",
+    "isim_ingilizce": "Turkish musakka (eggplant with minced meat)",
+    "brand": "",
+    "kalori100g": 117,
+    "protein100g": 4.84,
+    "karbonhidrat100g": 7.15,
+    "yag100g": 7.65,
+    "sodyum100g": null,
+    "potasyum100g": null,
+    "kolesterol100g": null,
+    "lif100g": null,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "musakka",
+      "patlıcan musakka",
+      "kıymalı musakka",
+      "moussaka"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 210,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yemek kaşığı",
+        "gram": 30,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "FatSecret Türkiye - Patlıcan Musakka",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/patl%C4%B1can-musakka",
+        "kalori": 117
+      },
+      {
+        "ad": "USDA FNDDS - Eggplant and meat casserole (2710144)",
+        "url": "https://fdc.nal.usda.gov/food-details/2710144/nutrients",
+        "kalori": 96
+      },
+      {
+        "ad": "Diyetkolik - Patlıcan Musakka",
+        "url": "https://www.diyetkolik.com/kac-kalori/patlican-musakka",
+        "kalori": 62
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 116.8,
+      "fark_kcal": 0.2,
+      "fark_oran": 0.002,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "FatSecret 117/120 ve FNDDS 96 %20 içinde; Diyetkolik 62 aykırı (bu kaynak yağlı yemeklerde sistematik olarak düşük)."
+  },
+  {
+    "id": "sa-ev-0009",
+    "isim": "Kuru Fasulye (etli, ev yapımı)",
+    "isim_ingilizce": "Turkish white bean stew with meat",
+    "brand": "",
+    "kalori100g": 141,
+    "protein100g": 9.064,
+    "karbonhidrat100g": 13.259,
+    "yag100g": 5.776,
+    "sodyum100g": 91.195,
+    "potasyum100g": 469.085,
+    "kolesterol100g": 9.58,
+    "lif100g": 4.835,
+    "seker100g": null,
+    "doymus_yag100g": 1.131,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "kuru fasulye",
+      "etli kuru fasulye",
+      "fasulye yemeği"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 250,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 90,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Etli Kuru Fasulye",
+        "url": "https://www.diyetkolik.com/kac-kalori/etli-kuru-fasulye",
+        "kalori": 141
+      },
+      {
+        "ad": "USDA FNDDS - Beans and tomatoes, fat added (2707394)",
+        "url": "https://fdc.nal.usda.gov/food-details/2707394/nutrients",
+        "kalori": 142
+      },
+      {
+        "ad": "FatSecret Türkiye - Etli Kuru Fasulye",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/etli-kuru-fasulye",
+        "kalori": 131
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 141.3,
+      "fark_kcal": 0.3,
+      "fark_oran": 0.002,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_not": "Üç bağımsız kaynak %8 içinde (131/141/142). Ayrıca Diyetkolik KH+lif (13.26+4.84=18.1) FNDDS toplam KH'si (17.84) ile örtüşüyor."
+  },
+  {
+    "id": "sa-ev-0010",
+    "isim": "Etli Nohut",
+    "isim_ingilizce": "Turkish chickpea stew with meat",
+    "brand": "",
+    "kalori100g": 158,
+    "protein100g": 12.889,
+    "karbonhidrat100g": 6.338,
+    "yag100g": 9.071,
+    "sodyum100g": 30.6,
+    "potasyum100g": 264.566,
+    "kolesterol100g": 31.034,
+    "lif100g": 3.516,
+    "seker100g": null,
+    "doymus_yag100g": 3.141,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "etli nohut",
+      "nohut yemeği",
+      "nohutlu et"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 180,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 90,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Etli Nohut Yemeği",
+        "url": "https://www.diyetkolik.com/kac-kalori/nohut-yemegi-etli",
+        "kalori": 158
+      },
+      {
+        "ad": "FatSecret Türkiye - Nohut Yemeği",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/nohut-yeme%C4%9Fi",
+        "kalori": 169
+      },
+      {
+        "ad": "FatSecret Türkiye - Etli Nohut",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/etli-nohut",
+        "kalori": 174
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 158.5,
+      "fark_kcal": 0.5,
+      "fark_oran": 0.003,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Üç kayıt 158-174 kcal (%10 içinde). Diyetkolik seti mikrobesin içerdiği için seçildi."
+  },
+  {
+    "id": "sa-ev-0011",
+    "isim": "Sebze Türlü",
+    "isim_ingilizce": "Turkish mixed vegetable stew (turlu)",
+    "brand": "",
+    "kalori100g": 97,
+    "protein100g": 1.44,
+    "karbonhidrat100g": 15.11,
+    "yag100g": 3.64,
+    "sodyum100g": 181,
+    "potasyum100g": 309,
+    "kolesterol100g": 3,
+    "lif100g": 2.0,
+    "seker100g": 3.04,
+    "doymus_yag100g": 0.937,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "türlü",
+      "sebze türlü",
+      "turlu",
+      "sebze yemeği"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 275,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 90,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "USDA FNDDS - Vegetables, stew type, cooked, fat added (2710029)",
+        "url": "https://fdc.nal.usda.gov/food-details/2710029/nutrients",
+        "kalori": 97
+      },
+      {
+        "ad": "FatSecret Türkiye - Türlü",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/t%C3%BCrl%C3%BC",
+        "kalori": 112
+      },
+      {
+        "ad": "Diyetkolik - Türlü",
+        "url": "https://www.diyetkolik.com/kac-kalori/turlu",
+        "kalori": 52
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 99.0,
+      "fark_kcal": 2.0,
+      "fark_oran": 0.021,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Zeytinyağı miktarına göre 52-112 kcal aralığı; medyan (FNDDS) alındı. Etli türlü ~131 kcal/100 g."
+  },
+  {
+    "id": "sa-ev-0012",
+    "isim": "Etli Biber Dolması",
+    "isim_ingilizce": "Stuffed peppers with rice and minced meat",
+    "brand": "",
+    "kalori100g": 178,
+    "protein100g": 7.83,
+    "karbonhidrat100g": 9.93,
+    "yag100g": 11.66,
+    "sodyum100g": 320,
+    "potasyum100g": 174,
+    "kolesterol100g": 49,
+    "lif100g": 0.7,
+    "seker100g": 2.22,
+    "doymus_yag100g": 3.493,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "biber dolması",
+      "etli biber dolması",
+      "dolma",
+      "kıymalı biber dolması"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Adet",
+        "gram": 130,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon",
+        "gram": 260,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "USDA FNDDS - Stuffed pepper, with rice and meat (2709073)",
+        "url": "https://fdc.nal.usda.gov/food-details/2709073/nutrients",
+        "kalori": 178
+      },
+      {
+        "ad": "FatSecret Türkiye - Etli Biber Dolması",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/etli-biber-dolmas%C4%B1",
+        "kalori": 181
+      },
+      {
+        "ad": "Diyetkolik - Etli Biber Dolması",
+        "url": "https://www.diyetkolik.com/kac-kalori/etli-biber-dolmasi",
+        "kalori": 95
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 176.0,
+      "fark_kcal": 2.0,
+      "fark_oran": 0.011,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "FNDDS ve FatSecret %2 içinde uyuşuyor (178/181); Diyetkolik 95 kcal ile aykırı. ABD tarifleri daha yağlı kıyma kullandığı için Türk ev versiyonu bir miktar düşük olabilir."
+  },
+  {
+    "id": "sa-ev-0013",
+    "isim": "Zeytinyağlı Yaprak Sarma",
+    "isim_ingilizce": "Stuffed grape leaves with rice in olive oil",
+    "brand": "",
+    "kalori100g": 187,
+    "protein100g": 3.0,
+    "karbonhidrat100g": 24.09,
+    "yag100g": 7.74,
+    "sodyum100g": 404,
+    "potasyum100g": 106,
+    "kolesterol100g": 0,
+    "lif100g": 4.28,
+    "seker100g": null,
+    "doymus_yag100g": 0.821,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "yaprak sarma",
+      "zeytinyağlı yaprak sarma",
+      "yaprak dolma",
+      "sarma"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Adet",
+        "gram": 25,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon (6 adet)",
+        "gram": 150,
+        "varsayilan": false
+      },
+      {
+        "isim": "Tabak (10 adet)",
+        "gram": 250,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "TÜBİTAK TurKomp - Yaprak sarma, zeytinyağlı, Bursa (575)",
+        "url": "https://turkomp.tarimorman.gov.tr/food-yaprak-sarma-zeytinyagli-bursa-575",
+        "kalori": 183
+      },
+      {
+        "ad": "TÜBİTAK TurKomp - Yaprak sarma, zeytinyağlı, İzmir (571)",
+        "url": "https://turkomp.tarimorman.gov.tr/food-yaprak-sarma-zeytinyagli-izmir-571",
+        "kalori": 184
+      },
+      {
+        "ad": "TÜBİTAK TurKomp - Yaprak sarma, zeytinyağlı, Tokat (572)",
+        "url": "https://turkomp.tarimorman.gov.tr/food-yaprak-sarma-zeytinyagli-tokat-572",
+        "kalori": 193
+      },
+      {
+        "ad": "USDA FNDDS - Grape leaves stuffed with rice (2709064)",
+        "url": "https://fdc.nal.usda.gov/food-details/2709064/nutrients",
+        "kalori": 168
+      },
+      {
+        "ad": "FatSecret Türkiye - Zeytinyağlı Yaprak Sarma",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/zeytinya%C4%9Fl%C4%B1-yaprak-sarma",
+        "kalori": 180
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 178.0,
+      "fark_kcal": 9.0,
+      "fark_oran": 0.048,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_not": "TurKomp'un üç yöresel laboratuvar analizinin ortalaması; FNDDS (168) ve FatSecret (180) doğruluyor. Sodyum yöreye göre 158-697 mg arasında değişiyor, ortalama verildi. Diyetkolik'in 96 kcal değeri açıkça hatalı (zeytinyağlı bir yemek için 1.3 g yağ)."
+  },
+  {
+    "id": "sa-ev-0014",
+    "isim": "Tavuk Sote",
+    "isim_ingilizce": "Turkish chicken saute with vegetables",
+    "brand": "",
+    "kalori100g": 120,
+    "protein100g": 11.98,
+    "karbonhidrat100g": 2.48,
+    "yag100g": 7.06,
+    "sodyum100g": 397,
+    "potasyum100g": 189,
+    "kolesterol100g": 49,
+    "lif100g": 0.4,
+    "seker100g": 0.97,
+    "doymus_yag100g": 1.522,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "tavuk sote",
+      "tavuk sotesi",
+      "sebzeli tavuk"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 170,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 90,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "USDA FNDDS - Stewed chicken with tomato-based sauce (2706424)",
+        "url": "https://fdc.nal.usda.gov/food-details/2706424/nutrients",
+        "kalori": 120
+      },
+      {
+        "ad": "FatSecret Türkiye - Tavuk Sote",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/tavuk-sote",
+        "kalori": 101
+      },
+      {
+        "ad": "Diyetkolik - Tavuk Sote",
+        "url": "https://www.diyetkolik.com/kac-kalori/tavuk-sote",
+        "kalori": 169
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 121.4,
+      "fark_kcal": 1.4,
+      "fark_oran": 0.012,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "101-169 kcal aralığı; medyan konumundaki FNDDS seti alındı. Kullanılan yağ miktarı ve tavuk parçası (but/göğüs) değeri belirgin değiştirir."
+  },
+  {
+    "id": "sa-ev-0015",
+    "isim": "İzmir Köfte",
+    "isim_ingilizce": "Izmir kofte (meatballs with potato in tomato sauce)",
+    "brand": "",
+    "kalori100g": 190,
+    "protein100g": 15.74,
+    "karbonhidrat100g": 12.58,
+    "yag100g": 8.14,
+    "sodyum100g": null,
+    "potasyum100g": null,
+    "kolesterol100g": null,
+    "lif100g": null,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "izmir köfte",
+      "izmir köftesi",
+      "patatesli köfte"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 250,
+        "varsayilan": true
+      },
+      {
+        "isim": "Köfte (adet)",
+        "gram": 40,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "FatSecret Türkiye - İzmir Köfte",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/%C4%B0zmir-k%C3%B6fte",
+        "kalori": 190
+      },
+      {
+        "ad": "FatSecret Türkiye - Sulu Köfte",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/sulu-k%C3%B6fte",
+        "kalori": 183
+      },
+      {
+        "ad": "USDA FNDDS - Meat loaf made with beef, with tomato-based sauce (2706500)",
+        "url": "https://fdc.nal.usda.gov/food-details/2706500/nutrients",
+        "kalori": 159
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 186.5,
+      "fark_kcal": 3.5,
+      "fark_oran": 0.018,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "159-190 kcal aralığı. Diyetkolik'in türetilmiş 97 kcal değeri aykırı bulunduğu için dışlandı. Mikrobesinler bulunamadı."
+  },
+  {
+    "id": "sa-ev-0016",
+    "isim": "Bulgur Pilavı",
+    "isim_ingilizce": "Turkish bulgur pilaf",
+    "brand": "",
+    "kalori100g": 121,
+    "protein100g": 2.9,
+    "karbonhidrat100g": 17.31,
+    "yag100g": 5.07,
+    "sodyum100g": 243,
+    "potasyum100g": 65,
+    "kolesterol100g": 9,
+    "lif100g": 4.2,
+    "seker100g": 0.12,
+    "doymus_yag100g": 2.13,
+    "isVerified": false,
+    "_kategori": "pilav_makarna",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "bulgur pilavı",
+      "bulgur pilav",
+      "bulgur"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 150,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yemek kaşığı",
+        "gram": 25,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "USDA FNDDS - Bulgur, fat added (2708439)",
+        "url": "https://fdc.nal.usda.gov/food-details/2708439/nutrients",
+        "kalori": 121
+      },
+      {
+        "ad": "FatSecret Türkiye - Bulgur Pilavı",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/bulgur-pilav%C4%B1",
+        "kalori": 130
+      },
+      {
+        "ad": "Diyetkolik - Bulgur Pilavı",
+        "url": "https://www.diyetkolik.com/kac-kalori/bulgur-pilavi",
+        "kalori": 114
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 126.5,
+      "fark_kcal": 5.5,
+      "fark_oran": 0.045,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_not": "Üç bağımsız kaynak %13 içinde (114/121/130). Pişmiş bulgur değerleridir, çiğ bulgur ~350 kcal/100 g."
+  },
+  {
+    "id": "sa-ev-0017",
+    "isim": "Tereyağlı Pirinç Pilavı",
+    "isim_ingilizce": "Turkish rice pilaf with butter",
+    "brand": "",
+    "kalori100g": 167,
+    "protein100g": 2.438,
+    "karbonhidrat100g": 27.335,
+    "yag100g": 5.088,
+    "sodyum100g": 192.498,
+    "potasyum100g": 37.132,
+    "kolesterol100g": 14.049,
+    "lif100g": 0.488,
+    "seker100g": null,
+    "doymus_yag100g": 3.006,
+    "isVerified": false,
+    "_kategori": "pilav_makarna",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "pirinç pilavı",
+      "tereyağlı pilav",
+      "sade pilav",
+      "pilav"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 170,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yemek kaşığı",
+        "gram": 25,
+        "varsayilan": false
+      },
+      {
+        "isim": "Küçük porsiyon",
+        "gram": 100,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Tereyağlı Pirinç Pilavı",
+        "url": "https://www.diyetkolik.com/kac-kalori/tereyagli-pirinc-pilavi",
+        "kalori": 167
+      },
+      {
+        "ad": "FatSecret Türkiye - Tereyağlı Pirinç Pilavı",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/tereya%C4%9Fl%C4%B1-pirin%C3%A7-pilav%C4%B1",
+        "kalori": 167
+      },
+      {
+        "ad": "USDA FNDDS - Rice pilaf (2709077)",
+        "url": "https://fdc.nal.usda.gov/food-details/2709077/nutrients",
+        "kalori": 137
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 164.9,
+      "fark_kcal": 2.1,
+      "fark_oran": 0.013,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_not": "İki bağımsız Türk veri tabanı aynı enerjide (167 kcal) buluşuyor; FNDDS'in daha az yağlı pilavı 137 kcal. Pişmiş pilav değeridir (çiğ pirinç ~360 kcal/100 g)."
+  },
+  {
+    "id": "sa-ev-0018",
+    "isim": "Yoğurtlu Mantı (ev)",
+    "isim_ingilizce": "Turkish manti with yogurt sauce",
+    "brand": "",
+    "kalori100g": 154,
+    "protein100g": 9.37,
+    "karbonhidrat100g": 18.23,
+    "yag100g": 4.58,
+    "sodyum100g": null,
+    "potasyum100g": null,
+    "kolesterol100g": null,
+    "lif100g": null,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "pilav_makarna",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "mantı",
+      "yoğurtlu mantı",
+      "kayseri mantısı",
+      "ev mantısı"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 190,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kase",
+        "gram": 250,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "FatSecret Türkiye - Yoğurtlu Mantı",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/yo%C4%9Furtlu-mant%C4%B1",
+        "kalori": 154
+      },
+      {
+        "ad": "Diyetkolik - Mantı",
+        "url": "https://www.diyetkolik.com/kac-kalori/manti",
+        "kalori": 170
+      },
+      {
+        "ad": "FatSecret Türkiye - Mantı",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/mant%C4%B1",
+        "kalori": 180
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 151.6,
+      "fark_kcal": 2.4,
+      "fark_oran": 0.016,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Yoğurtlu servis edilen pişmiş mantı. Sos'suz mantı 170-190 kcal/100 g. TurKomp'taki Kayseri/Safranbolu mantısı ÇİĞ olduğu için kullanılmadı."
+  },
+  {
+    "id": "sa-ev-0019",
+    "isim": "Kısır",
+    "isim_ingilizce": "Kisir (Turkish bulgur salad)",
+    "brand": "",
+    "kalori100g": 162,
+    "protein100g": 4.176,
+    "karbonhidrat100g": 28.812,
+    "yag100g": 3.411,
+    "sodyum100g": 187.36,
+    "potasyum100g": 240.574,
+    "kolesterol100g": 0,
+    "lif100g": 3.944,
+    "seker100g": null,
+    "doymus_yag100g": 0.434,
+    "isVerified": false,
+    "_kategori": "pilav_makarna",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "kısır",
+      "kisir",
+      "bulgur salatası"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 100,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yemek kaşığı",
+        "gram": 30,
+        "varsayilan": false
+      },
+      {
+        "isim": "Kase",
+        "gram": 150,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Kısır",
+        "url": "https://www.diyetkolik.com/kac-kalori/kisir",
+        "kalori": 162
+      },
+      {
+        "ad": "FatSecret Türkiye - Kısır",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/k%C4%B1s%C4%B1r",
+        "kalori": 179
+      },
+      {
+        "ad": "USDA FNDDS - Tabbouleh (2709131)",
+        "url": "https://fdc.nal.usda.gov/food-details/2709131/nutrients",
+        "kalori": 127
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 162.7,
+      "fark_kcal": 0.7,
+      "fark_oran": 0.004,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Tabbouleh maydanoz ağırlıklı olduğu için düşük çıkıyor; iki Türk kaynağı 162-179 kcal ile uyumlu. Medyan alındı."
+  },
+  {
+    "id": "sa-ev-0020",
+    "isim": "Su Böreği (peynirli)",
+    "isim_ingilizce": "Su boregi (Turkish layered cheese pastry)",
+    "brand": "",
+    "kalori100g": 229,
+    "protein100g": 7.184,
+    "karbonhidrat100g": 25.033,
+    "yag100g": 10.993,
+    "sodyum100g": 705.448,
+    "potasyum100g": 115.225,
+    "kolesterol100g": 44.514,
+    "lif100g": 1.463,
+    "seker100g": null,
+    "doymus_yag100g": 2.916,
+    "isVerified": false,
+    "_kategori": "hamur_isi",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "su böreği",
+      "peynirli su böreği",
+      "su boregi"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "İnce dilim",
+        "gram": 80,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon",
+        "gram": 200,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Su Böreği",
+        "url": "https://www.diyetkolik.com/kac-kalori/su-boregi",
+        "kalori": 229
+      },
+      {
+        "ad": "FatSecret Türkiye - Su Böreği",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/su-b%C3%B6re%C4%9Fi",
+        "kalori": 250
+      },
+      {
+        "ad": "USDA FNDDS - Cheese pastry puffs (2708055), analog",
+        "url": "https://fdc.nal.usda.gov/food-details/2708055/nutrients",
+        "kalori": 265
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 227.8,
+      "fark_kcal": 1.2,
+      "fark_oran": 0.005,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Pişmiş börek değeri. Üç kaynak 229-265 kcal aralığında (%15). TurKomp'taki 'Börek, peynirli, dondurulmuş' çiğ olduğu için kullanılmadı."
+  },
+  {
+    "id": "sa-ev-0021",
+    "isim": "Sigara Böreği (peynirli)",
+    "isim_ingilizce": "Sigara boregi (fried cheese rolls)",
+    "brand": "",
+    "kalori100g": 311,
+    "protein100g": 9.469,
+    "karbonhidrat100g": 33.98,
+    "yag100g": 15.137,
+    "sodyum100g": 1094.33,
+    "potasyum100g": 131.921,
+    "kolesterol100g": 12.262,
+    "lif100g": 2.095,
+    "seker100g": null,
+    "doymus_yag100g": 4.485,
+    "isVerified": false,
+    "_kategori": "hamur_isi",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "sigara böreği",
+      "peynirli sigara böreği",
+      "sigara boregi"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Adet (orta boy)",
+        "gram": 20,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon (3 adet)",
+        "gram": 60,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Sigara Böreği",
+        "url": "https://www.diyetkolik.com/kac-kalori/sigara-boregi",
+        "kalori": 311
+      },
+      {
+        "ad": "FatSecret Türkiye - Sigara Böreği",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/sigara-b%C3%B6re%C4%9Fi",
+        "kalori": 391
+      },
+      {
+        "ad": "USDA FNDDS - Cheese pastry puffs (2708055), analog",
+        "url": "https://fdc.nal.usda.gov/food-details/2708055/nutrients",
+        "kalori": 265
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 310.0,
+      "fark_kcal": 1.0,
+      "fark_oran": 0.003,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Kızartılmış hâli. Kaynaklar 265-391 kcal ile geniş aralıkta (kızartma yağı emilimi belirleyici); medyan alındı. Fırında yapılırsa belirgin düşer."
+  },
+  {
+    "id": "sa-ev-0022",
+    "isim": "Lahmacun",
+    "isim_ingilizce": "Lahmacun (Turkish minced meat flatbread)",
+    "brand": "",
+    "kalori100g": 148,
+    "protein100g": 6.496,
+    "karbonhidrat100g": 21.514,
+    "yag100g": 3.703,
+    "sodyum100g": 178.801,
+    "potasyum100g": 197.522,
+    "kolesterol100g": 9.691,
+    "lif100g": 1.911,
+    "seker100g": null,
+    "doymus_yag100g": 1.182,
+    "isVerified": false,
+    "_kategori": "hamur_isi",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "lahmacun",
+      "lahmacun ekmek"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Adet",
+        "gram": 130,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yarım adet",
+        "gram": 65,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Lahmacun",
+        "url": "https://www.diyetkolik.com/kac-kalori/lahmacun",
+        "kalori": 148
+      },
+      {
+        "ad": "FatSecret Türkiye - Lahmacun",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/lahmacun",
+        "kalori": 150
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 145.4,
+      "fark_kcal": 2.6,
+      "fark_oran": 0.018,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_not": "İki bağımsız Türk veri tabanı enerjide %1.4, makrolarda %10 içinde uyuşuyor."
+  },
+  {
+    "id": "sa-ev-0023",
+    "isim": "Peynirli Gözleme",
+    "isim_ingilizce": "Gozleme with cheese (Turkish stuffed flatbread)",
+    "brand": "",
+    "kalori100g": 249,
+    "protein100g": 9.982,
+    "karbonhidrat100g": 49.113,
+    "yag100g": 3.421,
+    "sodyum100g": 95.314,
+    "potasyum100g": 37.047,
+    "kolesterol100g": 8.511,
+    "lif100g": 0.195,
+    "seker100g": null,
+    "doymus_yag100g": 2.006,
+    "isVerified": false,
+    "_kategori": "hamur_isi",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "gözleme",
+      "peynirli gözleme",
+      "lor peynirli gözleme",
+      "gozleme"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Adet",
+        "gram": 200,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yarım adet",
+        "gram": 100,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Lor Peynirli Gözleme",
+        "url": "https://www.diyetkolik.com/kac-kalori/lor-peynirli-gozleme",
+        "kalori": 249
+      },
+      {
+        "ad": "FatSecret Türkiye - Lor Peynirli Gözleme",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/lor-peynirli-g%C3%B6zleme",
+        "kalori": 252
+      },
+      {
+        "ad": "FatSecret Türkiye - Peynirli Gözleme",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/peynirli-g%C3%B6zleme",
+        "kalori": 265
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 267.2,
+      "fark_kcal": 18.2,
+      "fark_oran": 0.073,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_not": "İki bağımsız veri tabanındaki üç kayıt %6 içinde. İnce yufka nedeniyle karbonhidrat yüksek, yağ görece düşük; sacda tereyağı ile pişirilirse yağ artar."
+  },
+  {
+    "id": "sa-ev-0024",
+    "isim": "Adana Kebap",
+    "isim_ingilizce": "Adana kebab (spicy minced meat skewer)",
+    "brand": "",
+    "kalori100g": 229,
+    "protein100g": 22.3,
+    "karbonhidrat100g": 1.4,
+    "yag100g": 14.33,
+    "sodyum100g": null,
+    "potasyum100g": null,
+    "kolesterol100g": null,
+    "lif100g": null,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "kebap",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "adana kebap",
+      "adana kebabı",
+      "acılı kebap"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Şiş",
+        "gram": 90,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon",
+        "gram": 150,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "FatSecret Türkiye - Adana Kebap",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/adana-kebap",
+        "kalori": 229
+      },
+      {
+        "ad": "Diyetkolik - Adana Kebap",
+        "url": "https://www.diyetkolik.com/kac-kalori/adana-kebap",
+        "kalori": 239
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 223.8,
+      "fark_kcal": 5.2,
+      "fark_oran": 0.023,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Enerjide iki kaynak %4 içinde ama makro dağılımı ayrışıyor (protein 22.3 vs 13.9 g, yağ 14.3 vs 19.4 g). Izgara kıyma için daha tutarlı olan FatSecret seti seçildi. Diyetkolik'in doymuş yağ alanı bozuk (19.4 g yağa karşı 0.015 g), bu yüzden mikrobesinleri kullanılmadı."
+  },
+  {
+    "id": "sa-ev-0025",
+    "isim": "İskender Kebap",
+    "isim_ingilizce": "Iskender kebab (doner over bread with tomato sauce and yogurt)",
+    "brand": "",
+    "kalori100g": 151,
+    "protein100g": 9.652,
+    "karbonhidrat100g": 15.539,
+    "yag100g": 5.361,
+    "sodyum100g": 152.0,
+    "potasyum100g": 199.0,
+    "kolesterol100g": 24.0,
+    "lif100g": 1.283,
+    "seker100g": null,
+    "doymus_yag100g": 2.236,
+    "isVerified": false,
+    "_kategori": "kebap",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "iskender",
+      "iskender kebap",
+      "bursa kebabı"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 250,
+        "varsayilan": true
+      },
+      {
+        "isim": "Orta boy porsiyon",
+        "gram": 500,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - İskender Kebap",
+        "url": "https://www.diyetkolik.com/kac-kalori/iskender-kebap",
+        "kalori": 151
+      },
+      {
+        "ad": "FatSecret Türkiye - İskender Kebap",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/%C4%B0skender-kebap",
+        "kalori": 147
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 149.0,
+      "fark_kcal": 2.0,
+      "fark_oran": 0.013,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_not": "İki bağımsız kaynak enerjide %2.7, makrolarda yakın. Tabakta yoğurt ve domates soslu ekmek bulunduğu için 100 g yoğunluğu düşüktür; bol tereyağlı restoran servisi daha yüksek olur."
+  },
+  {
+    "id": "sa-ev-0026",
+    "isim": "Tavuk Şiş",
+    "isim_ingilizce": "Chicken shish kebab",
+    "brand": "",
+    "kalori100g": 181,
+    "protein100g": 20.34,
+    "karbonhidrat100g": 0.98,
+    "yag100g": 10.08,
+    "sodyum100g": null,
+    "potasyum100g": null,
+    "kolesterol100g": null,
+    "lif100g": null,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "kebap",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "tavuk şiş",
+      "tavuk sis",
+      "tavuk şiş kebap"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Şiş",
+        "gram": 100,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon",
+        "gram": 200,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "FatSecret Türkiye - Tavuk Şiş",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/tavuk-%C5%9Ei%C5%9F",
+        "kalori": 181
+      },
+      {
+        "ad": "FatSecret Türkiye - Tavuk Göğüs Eti (kavrulmuş, pişmiş), fiziksel çapa",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/tavuk-g%C3%B6%C4%9F%C3%BCs-eti-(kavrulmu%C5%9F-pi%C5%9Fmi%C5%9F)",
+        "kalori": 165
+      },
+      {
+        "ad": "USDA FNDDS - Chicken shish kabob with vegetables (2706783)",
+        "url": "https://fdc.nal.usda.gov/food-details/2706783/nutrients",
+        "kalori": 104
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 176.0,
+      "fark_kcal": 5.0,
+      "fark_oran": 0.028,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Diyetkolik kaydının enerji alanı bozuk (570 kcal), makrolarından türetilen 125 kcal aykırı kaldı. FNDDS kaydı sebze içerdiği için yoğunluğu düşük. Izgara marine tavuk için 165-181 kcal aralığı fiziksel olarak tutarlı."
+  },
+  {
+    "id": "sa-ev-0027",
+    "isim": "Menemen",
+    "isim_ingilizce": "Menemen (Turkish scrambled eggs with tomato and pepper)",
+    "brand": "",
+    "kalori100g": 108,
+    "protein100g": 5.12,
+    "karbonhidrat100g": 5.63,
+    "yag100g": 7.62,
+    "sodyum100g": null,
+    "potasyum100g": null,
+    "kolesterol100g": null,
+    "lif100g": null,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "kahvalti",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "menemen",
+      "domatesli yumurta",
+      "biberli yumurta"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 250,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yemek kaşığı",
+        "gram": 35,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "FatSecret Türkiye - Menemen",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/menemen",
+        "kalori": 108
+      },
+      {
+        "ad": "Diyetkolik - Menemen",
+        "url": "https://www.diyetkolik.com/kac-kalori/menemen",
+        "kalori": 71
+      },
+      {
+        "ad": "USDA FNDDS - Egg omelet or scrambled egg, with tomatoes, fat added (2707229)",
+        "url": "https://fdc.nal.usda.gov/food-details/2707229/nutrients",
+        "kalori": 165
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 111.6,
+      "fark_kcal": 3.6,
+      "fark_oran": 0.033,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "71-165 kcal aralığı; yumurta/sebze oranı ve yağ miktarı belirleyici. Medyan (FatSecret) alındı."
+  },
+  {
+    "id": "sa-ev-0028",
+    "isim": "Sucuklu Yumurta",
+    "isim_ingilizce": "Turkish eggs with sucuk (spicy sausage)",
+    "brand": "",
+    "kalori100g": 242,
+    "protein100g": 13.478,
+    "karbonhidrat100g": 3.378,
+    "yag100g": 19.52,
+    "sodyum100g": 780.483,
+    "potasyum100g": 264.685,
+    "kolesterol100g": 225.123,
+    "lif100g": 0.484,
+    "seker100g": null,
+    "doymus_yag100g": 7.475,
+    "isVerified": false,
+    "_kategori": "kahvalti",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "sucuklu yumurta",
+      "sucuk yumurta",
+      "sucuklu omlet"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 150,
+        "varsayilan": true
+      },
+      {
+        "isim": "Parça",
+        "gram": 50,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Sucuklu Yumurta",
+        "url": "https://www.diyetkolik.com/kac-kalori/sucuklu-yumurta",
+        "kalori": 242
+      },
+      {
+        "ad": "FatSecret Türkiye - Sucuklu Yumurta",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/sucuklu-yumurta",
+        "kalori": 232
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 243.1,
+      "fark_kcal": 1.1,
+      "fark_oran": 0.005,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_not": "İki bağımsız kaynak enerjide %4, makrolarda neredeyse birebir uyuşuyor (P 13.5/13.0, KH 3.4/3.0, yağ 19.5/18.7)."
+  },
+  {
+    "id": "sa-ev-0029",
+    "isim": "Çılbır (yoğurtlu yumurta)",
+    "isim_ingilizce": "Cilbir (poached eggs with garlic yogurt)",
+    "brand": "",
+    "kalori100g": 113,
+    "protein100g": 5.21,
+    "karbonhidrat100g": 1.747,
+    "yag100g": 9.433,
+    "sodyum100g": 502.161,
+    "potasyum100g": 92.286,
+    "kolesterol100g": 136.728,
+    "lif100g": 0.133,
+    "seker100g": null,
+    "doymus_yag100g": 1.859,
+    "isVerified": false,
+    "_kategori": "kahvalti",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "çılbır",
+      "cilbir",
+      "yoğurtlu yumurta"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 200,
+        "varsayilan": true
+      },
+      {
+        "isim": "Tek yumurtalı",
+        "gram": 120,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Diyetkolik - Çılbır (Yoğurtlu Yumurta)",
+        "url": "https://www.diyetkolik.com/kac-kalori/cilbir-yogurtlu-yumurta",
+        "kalori": 113
+      },
+      {
+        "ad": "ye-mek.net tarif analizi (591 kcal / ~490 g) - türetilmiş",
+        "url": "https://ye-mek.net/kalori/cilbir",
+        "kalori": 121
+      },
+      {
+        "ad": "FatSecret Türkiye - Çılbır",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/%C3%87%C4%B1lb%C4%B1r",
+        "kalori": 165
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 112.7,
+      "fark_kcal": 0.3,
+      "fark_oran": 0.003,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_not": "Üç kaynağın yağ değeri çok yakın (9.4/11.5/11.3 g) ama enerji 113-165 arasında. İki kaynak 113-121'de kümelendiği için medyana yakın Diyetkolik seti alındı."
+  },
+  {
+    "id": "sa-ev-0030",
+    "isim": "Fırın Sütlaç",
+    "isim_ingilizce": "Turkish baked rice pudding (sutlac)",
+    "brand": "",
+    "kalori100g": 137,
+    "protein100g": 2.89,
+    "karbonhidrat100g": 16.86,
+    "yag100g": 6.07,
+    "sodyum100g": 33,
+    "potasyum100g": 73,
+    "kolesterol100g": null,
+    "lif100g": 1.8,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "tatli",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "sütlaç",
+      "fırın sütlaç",
+      "sutlac",
+      "pirinç tatlısı"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Kase",
+        "gram": 150,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon",
+        "gram": 255,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "TÜBİTAK TurKomp - Sütlaç, Ankara (627)",
+        "url": "https://turkomp.tarimorman.gov.tr/food-sutlac-ankara-627",
+        "kalori": 148
+      },
+      {
+        "ad": "TÜBİTAK TurKomp - Sütlaç, İstanbul (628)",
+        "url": "https://turkomp.tarimorman.gov.tr/food-sutlac-istanbul-628",
+        "kalori": 136
+      },
+      {
+        "ad": "TÜBİTAK TurKomp - Sütlaç, Hamsiköy, Trabzon (569)",
+        "url": "https://turkomp.tarimorman.gov.tr/food-sutlac-hamsikoy-trabzon-569",
+        "kalori": 128
+      },
+      {
+        "ad": "Diyetkolik - Fırın Sütlaç",
+        "url": "https://www.diyetkolik.com/kac-kalori/firin-sutlac",
+        "kalori": 133
+      },
+      {
+        "ad": "FatSecret Türkiye - Sütlaç",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/s%C3%BCtla%C3%A7",
+        "kalori": 134
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 133.6,
+      "fark_kcal": 3.4,
+      "fark_oran": 0.025,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_not": "TurKomp'un üç yöresel laboratuvar analizinin ortalaması; Diyetkolik (133) ve FatSecret (134) enerjide doğruluyor. Makro dağılımında fark var: tüketici veri tabanları daha düşük yağ / daha yüksek KH veriyor; kaymaklı yöresel numuneler yağı yükseltiyor. Lif değeri (TurKomp 0.63-2.44 g) sütlaç için beklenenden yüksek, dikkatle kullanılmalı. Şeker ayrı raporlanmadığı için null."
+  }
+]

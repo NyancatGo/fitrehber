@@ -1,0 +1,65 @@
+{% extends "yasal/yasal_base.html" %}
+
+{% block yasal_baslik %}Gizlilik Politikası{% endblock %}
+
+{% block yasal_icerik %}
+<p>
+    Bu Gizlilik Politikası, <strong>fitrehber.com.tr</strong> ("FitRehber", "biz") web sitesini ve
+    bağlantılı mobil uygulamayı kullandığınızda hangi verilerin, hangi amaçlarla toplandığını ve
+    nasıl korunduğunu açıklar. Kişisel verilerin işlenmesine ilişkin yasal ayrıntılar için ayrıca
+    <a href="{% url 'kvkk' %}">KVKK Aydınlatma Metni</a>'ni inceleyebilirsiniz.
+</p>
+
+<h2>1. Topladığımız Veriler</h2>
+<ul>
+    <li><strong>Hesap bilgileri:</strong> Kullanıcı adı, e-posta adresi, ad ve soyad, şifre (şifreler geri döndürülemez şekilde şifrelenmiş/hash'lenmiş olarak saklanır).</li>
+    <li><strong>Profil ve sağlık/fitness verileri:</strong> Boy, kilo, hedef kilo, doğum tarihi, cinsiyet, fitness hedefi gibi <em>tamamen gönüllü olarak</em> girdiğiniz bilgiler. Bu veriler yalnızca size kişiselleştirilmiş takip özellikleri (BMI, hedef ilerlemesi, su/beslenme takibi vb.) sunmak için kullanılır.</li>
+    <li><strong>Kullanım verileri:</strong> Paylaştığınız içerikler, yorumlar, beğeniler, kaydettiğiniz içerikler ve site içi aktivite süreleri.</li>
+    <li><strong>Beslenme kayıtları:</strong> Öğün ve su tüketim kayıtları (girdiğiniz takdirde).</li>
+    <li><strong>Teknik veriler:</strong> IP adresi, tarayıcı bilgisi (user-agent) ve güvenlik olay kayıtları. Bu veriler güvenlik (kötüye kullanım, spam ve saldırı önleme) amacıyla işlenir.</li>
+</ul>
+
+<h2>2. Verileri Hangi Amaçlarla Kullanıyoruz?</h2>
+<ul>
+    <li>Hesabınızı oluşturmak, doğrulamak ve yönetmek,</li>
+    <li>Takip araçlarını (aktivite, beslenme, hedef ilerleme) çalıştırmak,</li>
+    <li>Topluluk özelliklerini (forum, yorum, beğeni) sunmak,</li>
+    <li>Güvenliği sağlamak; spam, kötüye kullanım ve hileli erişimi önlemek,</li>
+    <li>Yasal yükümlülüklerimizi yerine getirmek.</li>
+</ul>
+
+<h2>3. Üçüncü Taraf Hizmetler</h2>
+<ul>
+    <li><strong>Google ile Giriş (OAuth):</strong> Google hesabınızla giriş yapmayı seçerseniz, Google'dan yalnızca e-posta adresiniz ve temel profil bilgileriniz alınır.</li>
+    <li><strong>E-posta gönderimi (Resend):</strong> Doğrulama ve şifre sıfırlama e-postaları, e-posta altyapı sağlayıcımız aracılığıyla gönderilir.</li>
+    <li><strong>Analitik (Google Analytics):</strong> Site trafiğini anlamak için, <em>yalnızca çerez onayı vermeniz halinde</em> anonimleştirilmiş kullanım istatistikleri toplanabilir.</li>
+    <li><strong>Reklamlar:</strong> Sitede üçüncü taraf reklam ağları (ör. Google AdSense) kullanılması durumunda, bu ağlar çerezler aracılığıyla ilgi alanına dayalı reklam gösterebilir. Reklam çerezleri de yalnızca onayınızla etkinleşir.</li>
+</ul>
+
+<h2>4. Çerezler</h2>
+<p>
+    Sitemiz; oturumunuzu açık tutmak ve güvenliği sağlamak için <strong>zorunlu çerezler</strong>,
+    onay vermeniz halinde ise analitik ve reklam çerezleri kullanır. Ayrıntılar için
+    <a href="{% url 'cerez_politikasi' %}">Çerez Politikası</a> sayfasına bakabilirsiniz.
+</p>
+
+<h2>5. Verilerin Saklanması ve Güvenliği</h2>
+<p>
+    Verileriniz, güvenlik güncellemeleri düzenli olarak yapılan sunucularda saklanır. Tüm bağlantılar
+    SSL/TLS ile şifrelenir. Şifreleriniz hiçbir zaman düz metin olarak saklanmaz. Hesabınızı sildiğinizde
+    hesabınıza bağlı kişisel veriler sistemden kalıcı olarak silinir.
+</p>
+
+<h2>6. Haklarınız</h2>
+<p>
+    Verilerinize erişme, düzeltme, silme ve işlemeye itiraz etme haklarına sahipsiniz. Bu haklarınızı
+    kullanmak için <a href="{% url 'iletisim' %}">iletişim sayfamızdan</a> bize ulaşabilirsiniz.
+    Yasal dayanaklar ve sürece ilişkin ayrıntılar <a href="{% url 'kvkk' %}">KVKK Aydınlatma Metni</a>'nde yer alır.
+</p>
+
+<h2>7. Değişiklikler</h2>
+<p>
+    Bu politika zaman zaman güncellenebilir. Önemli değişikliklerde sayfanın üst kısmındaki
+    "Son güncelleme" tarihi yenilenir.
+</p>
+{% endblock %}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Erişim Sınırlandı | FitRehber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-color: #f97316; /* FitRehber Turuncusu */
+            --accent-glow: rgba(249, 115, 22, 0.3);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            margin: 0;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .background-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 24px auto;
+            color: var(--accent-color);
+            font-size: 32px;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.05);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.2); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(249, 115, 22, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 12px 0;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin: 0 0 32px 0;
+        }
+
+        /* Countdown Area */
+        .timer-container {
+            margin-bottom: 32px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--accent-color) 0%, #ffedd5 100%);
+            border-radius: 3px;
+            transition: width 1s linear;
+        }
+
+        .timer-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* Button */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px 28px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--text-primary);
+            color: #0f172a;
+            border-color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn.active-btn {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+        }
+        
+        .btn.active-btn:hover {
+            background: #ffedd5;
+            color: var(--accent-color);
+            border-color: #ffedd5;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-glow"></div>
+    <div class="card">
+        <div class="icon-wrapper">
+            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+        </div>
+
+        {% if level == 0 or level == 1 or level == 2 %}
+            <h1>Çok Hızlısınız</h1>
+            <p id="cooldown-desc">Sistem güvenliği ve kararlılığı için işlemleriniz geçici olarak sınırlandırılmıştır. Lütfen kısa bir süre bekleyin.</p>
+            
+            <div class="timer-container" id="timer-box">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+                <div class="timer-text" id="countdown-text">Otomatik yenileniyor: {{ burst_penalty }} saniye</div>
+            </div>
+
+            <button class="btn" id="refresh-btn" disabled>
+                Bekleniyor...
+            </button>
+        {% else %}
+            <h1>Erişiminiz Engellendi</h1>
+            <p>Sistem kaynaklarının kural dışı ve yoğun kullanımı nedeniyle bu IP adresinin erişimi kalıcı olarak sınırlandırılmıştır. Bir hata olduğunu düşünüyorsanız lütfen destek ekibiyle iletişime geçin.</p>
+            <button class="btn" onclick="window.history.back();">Geri Dön</button>
+        {% endif %}
+    </div>
+
+    {% if level == 0 or level == 1 or level == 2 %}
+    <script>
+        (function() {
+            var initialSeconds = parseInt("{{ burst_penalty }}") || 10;
+            var seconds = initialSeconds;
+            var isPost = {% if is_post %}true{% else %}false{% endif %};
+            var referer = "{{ referer|escapejs }}";
+            var countdownText = document.getElementById("countdown-text");
+            var progressFill = document.getElementById("progress-fill");
+            var refreshBtn = document.getElementById("refresh-btn");
+
+            // Butonun davranisini bastan ayarla
+            if (isPost) {
+                refreshBtn.textContent = "Hazirlaniyor...";
+                refreshBtn.onclick = function() {
+                    window.location.href = referer;
+                };
+            } else {
+                refreshBtn.textContent = "Bekleniyor...";
+                refreshBtn.onclick = function() {
+                    window.location.reload();
+                };
+            }
+            
+            function updateUI() {
+                if (seconds <= 0) {
+                    countdownText.textContent = "Hazır! Yeniden yönlendiriliyorsunuz...";
+                    countdownText.style.color = "#22c55e"; // Yesil renk
+                    progressFill.style.width = "0%";
+                    refreshBtn.disabled = false;
+                    
+                    if (isPost) {
+                        refreshBtn.textContent = "Geri Dön ve Tekrar Dene";
+                    } else {
+                        refreshBtn.textContent = "Tekrar Dene";
+                    }
+                    refreshBtn.classList.add("active-btn");
+                    
+                    // Otomatik yenile/yonlendir
+                    setTimeout(function() {
+                        if (isPost) {
+                            window.location.href = referer;
+                        } else {
+                            window.location.reload();
+                        }
+                    }, 800);
+                    return;
+                }
+                
+                countdownText.textContent = "Otomatik yenileniyor: " + seconds + " saniye";
+                var pct = (seconds / initialSeconds) * 100;
+                progressFill.style.width = pct + "%";
+                
+                seconds--;
+                setTimeout(updateUI, 1000);
+            }
+            
+            // Baslat
+            updateUI();
+        })();
+    </script>
+    {% endif %}
+</body>
+</html>

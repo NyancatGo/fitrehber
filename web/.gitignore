@@ -1,0 +1,71 @@
+# ==========================================
+# Geliştirme Ortamı ve IDE'ler
+# ==========================================
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Python & Django Temel Dosyaları
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.env.*
+!.env.example
+.venv
+env/
+venv/
+venv_temp/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Django Veritabanı (SQLite)
+# ==========================================
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+
+# ==========================================
+# Medya ve Statik Dosyalar (Kullanıcı verisi)
+# ==========================================
+media/
+# collectstatic çıktısı (source 'posts/static' klasörü değil!).
+# DİKKAT: .gitignore satır içi yorum desteklemez — '#' yalnızca satır başında
+# yorum açar. Desenin sonuna yorum yazılırsa desen literal olarak okunur ve
+# hiçbir şeyle eşleşmez. Yorum bu yüzden ayrı satırda.
+staticfiles/
+
+# ==========================================
+# Hata Logları ve Raporlar
+# ==========================================
+*.log
+celerybeat-schedule
+celerybeat.pid
+
+# ==========================================
+# Debug & Utility Scripts (Lokal Geliştirme)
+# ==========================================
+/debug_*.py
+/cleanup_*.py
+/reset_*.py
+check_output.txt
+backups/
+.test_media/
+.test_tmp/
+
+# Lokal gorsel test artefakti (uretime gitmez)
+core/local_preview_settings.py
+local_preview.sqlite3
+
+# CI her deploy'da uretir ve sunucuya yukler; uretimde git'e girmez.
+DEPLOY_ID

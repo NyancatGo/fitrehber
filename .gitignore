@@ -1,0 +1,25 @@
+# Ortak
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.sqlite3
+media/
+staticfiles/
+
+# Flutter / Android imzalama
+**/android/key.properties
+*.jks
+*.keystore

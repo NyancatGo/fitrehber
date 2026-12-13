@@ -1,0 +1,95 @@
+{# Kalori hesaplama sonuc parcasi. Hem JS fetch (kalori_hesapla) hem de #}
+{# no-JS POST (kalori_hesaplama) bu tek dosyayi kullanir. Girdi: `sonuc` dict. #}
+{# Hedef secici + makro preset gecisi JS ile, SUNUCUYA GITMEDEN, asagidaki #}
+{# json_script verisinden (tek dogruluk kaynagi) calisir; JS yoksa varsayilan #}
+{# (Koru / Dengeli) sunucu-render hali gosterilir. #}
+<div class="khs-sonuc-ic">
+  {{ sonuc.hedefler|json_script:"khs-hedefler-data" }}
+
+  {# Hedef secici: tum hedefler + kalorileri bir arada; tiklayinca hero gunceller #}
+  <div class="khs-hedef-secici" id="khs-hedef-secici" role="tablist" aria-label="Hedefini seç">
+    {% for h in sonuc.hedefler %}
+    <button type="button"
+            class="khs-hedef-chip{% if h.anahtar == 'koru' %} khs-secili{% endif %}{% if h.fark < 0 %} khs-chip-acik{% elif h.fark > 0 %} khs-chip-fazla{% endif %}"
+            data-anahtar="{{ h.anahtar }}" role="tab"
+            aria-selected="{% if h.anahtar == 'koru' %}true{% else %}false{% endif %}">
+      <span class="khs-chip-ad">{{ h.etiket }}</span>
+      <span class="khs-chip-kcal">{{ h.kalori }}<small>kcal</small></span>
+    </button>
+    {% endfor %}
+  </div>
+
+  {# Secili hedef hero (varsayilan: Koru) #}
+  <div class="khs-hero">
+    <div class="khs-hero-num" id="khs-hero-num">{{ sonuc.varsayilan_hedef.kalori }}</div>
+    <div class="khs-hero-unit">kcal / gün</div>
+    <div class="khs-hero-label" id="khs-hero-label">Kilonu korumak için günlük kalori ihtiyacın</div>
+    <div class="khs-hero-makro" id="khs-hero-makro">
+      <span class="khs-m khs-mp">P {{ sonuc.varsayilan_hedef.protein }}</span>
+      <span class="khs-m khs-mk">K {{ sonuc.varsayilan_hedef.karbonhidrat }}</span>
+      <span class="khs-m khs-my">Y {{ sonuc.varsayilan_hedef.yag }}</span>
+      <span class="khs-hero-gram">gram</span>
+    </div>
+    <div class="khs-hero-sub">
+      <i class="bi bi-activity"></i> {{ sonuc.aktivite_label }}
+      <span class="khs-hero-koru">· Kilonu koru: {{ sonuc.tdee }} kcal</span>
+    </div>
+  </div>
+
+  {# Makro dagilimi secici (artik formda degil, sonucta) #}
+  <div class="khs-makro-secici">
+    <span class="khs-makro-baslik"><i class="bi bi-pie-chart"></i> Makro dağılımı</span>
+    <div class="khs-makro-tablar" id="khs-makro-tablar">
+      {% for m in sonuc.makro_secenekleri %}
+      <button type="button" class="khs-makro-tab{% if m.anahtar == 'dengeli' %} khs-secili{% endif %}"
+              data-oran="{{ m.anahtar }}">{{ m.etiket }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="khs-metrik-grid">
+    <div class="khs-metrik">
+      <span class="khs-metrik-ust">Bazal Metabolizma</span>
+      <b class="khs-metrik-deger">{{ sonuc.bmr }}<small>kcal</small></b>
+      <span class="khs-metrik-alt">{{ sonuc.bmr_yontem }}</span>
+    </div>
+    <div class="khs-metrik">
+      <span class="khs-metrik-ust">Vücut Kitle İndeksi</span>
+      <b class="khs-metrik-deger">{{ sonuc.vki }}</b>
+      <span class="khs-metrik-alt">{{ sonuc.vki_kategori }}</span>
+    </div>
+    <div class="khs-metrik">
+      <span class="khs-metrik-ust">Vücut Yağ Oranı</span>
+      <b class="khs-metrik-deger">%{{ sonuc.yag_orani }}</b>
+      <span class="khs-metrik-alt">{{ sonuc.yag_kategori }} · {{ sonuc.yag_orani_yontem }}</span>
+    </div>
+  </div>
+
+  <div class="khs-ekstra-grid">
+    {% if sonuc.mod == 'detayli' %}
+    <div class="khs-ekstra"><span>Yağsız Kütle</span><b>{{ sonuc.yagsiz_kutle }} kg</b></div>
+    <div class="khs-ekstra"><span>Yağ Kütlesi</span><b>{{ sonuc.yag_kutlesi }} kg</b></div>
+    {% endif %}
+    <div class="khs-ekstra"><span>İdeal Kilo Aralığı</span><b>{{ sonuc.ideal_kilo_min }}–{{ sonuc.ideal_kilo_max }} kg</b></div>
+    <div class="khs-ekstra"><span>Günlük Su İhtiyacı</span><b>{{ sonuc.su_ml }} ml</b></div>
+  </div>
+
+  {% if sonuc.mod == 'detayli' %}
+  <p class="khs-kucuk-not">
+    <i class="bi bi-info-circle"></i> Yağ oranı karşılaştırması — US Navy (mezura):
+    <b>%{{ sonuc.yag_orani }}</b> · BMI tahmini: <b>%{{ sonuc.yag_orani_bmi }}</b>
+  </p>
+  {% endif %}
+
+  <div class="khs-cta">
+    <a href="{% url 'beslenme' %}" class="khs-cta-ana">
+      <i class="bi bi-clipboard-check"></i>
+      <span>Bu hedeflerle günlük takip et<small>Ücretsiz beslenme ve su takibi</small></span>
+      <i class="bi bi-arrow-right"></i>
+    </a>
+    <div class="khs-cta-uygulama">
+      <i class="bi bi-robot"></i>
+      Yapay zekâ destekli beslenme koçu <b>FitRehber mobil uygulamasında</b> (yakında).
+    </div>
+  </div>
+</div>

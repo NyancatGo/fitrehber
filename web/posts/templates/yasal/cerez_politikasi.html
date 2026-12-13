@@ -1,0 +1,47 @@
+{% extends "yasal/yasal_base.html" %}
+
+{% block yasal_baslik %}Çerez Politikası{% endblock %}
+
+{% block yasal_icerik %}
+<p>
+    Bu politika, <strong>fitrehber.com.tr</strong> üzerinde kullanılan çerezleri (cookie) ve benzeri
+    teknolojileri açıklar. Çerezler, siteyi ziyaret ettiğinizde tarayıcınıza kaydedilen küçük metin
+    dosyalarıdır.
+</p>
+
+<h2>1. Zorunlu Çerezler</h2>
+<p>Bu çerezler sitenin çalışması için gereklidir ve onay gerektirmez:</p>
+<ul>
+    <li><strong>sessionid:</strong> Oturumunuzu açık tutar (giriş yaptığınızda).</li>
+    <li><strong>csrftoken:</strong> Form gönderimlerinde güvenliği sağlar (CSRF koruması).</li>
+    <li><strong>cookie_consent (yerel depolama):</strong> Çerez tercihlerinizi hatırlar.</li>
+</ul>
+
+<h2>2. Analitik Çerezler (Onaya Bağlı)</h2>
+<p>
+    Onay vermeniz halinde Google Analytics aracılığıyla; ziyaret edilen sayfalar, ziyaret süresi ve
+    genel kullanım istatistikleri gibi anonimleştirilmiş veriler toplanır. Bu veriler siteyi
+    geliştirmek için kullanılır.
+</p>
+
+<h2>3. Reklam Çerezleri (Onaya Bağlı)</h2>
+<p>
+    Sitede üçüncü taraf reklam ağları (ör. Google AdSense) kullanılması durumunda, bu ağlar
+    onayınıza bağlı olarak ilgi alanına dayalı reklamlar göstermek için çerez kullanabilir.
+    Google'ın reklam çerezlerini nasıl kullandığına ilişkin bilgiye
+    <a href="https://policies.google.com/technologies/ads?hl=tr" rel="nofollow noopener" target="_blank">buradan</a> ulaşabilirsiniz.
+</p>
+
+<h2>4. Çerez Tercihlerinizi Yönetme</h2>
+<ul>
+    <li>Sitemizdeki çerez bildirimi üzerinden analitik/reklam çerezlerini kabul veya reddedebilirsiniz.</li>
+    <li>Tercihlerinizi sıfırlamak için tarayıcınızın site verilerini temizleyebilirsiniz; bildirim yeniden gösterilir.</li>
+    <li>Tarayıcı ayarlarınızdan tüm çerezleri engelleyebilirsiniz; ancak bu durumda giriş yapma gibi temel özellikler çalışmayabilir.</li>
+</ul>
+
+<p>
+    Kişisel verilerin işlenmesine ilişkin ayrıntılar için
+    <a href="{% url 'gizlilik_politikasi' %}">Gizlilik Politikası</a> ve
+    <a href="{% url 'kvkk' %}">KVKK Aydınlatma Metni</a> sayfalarına bakabilirsiniz.
+</p>
+{% endblock %}

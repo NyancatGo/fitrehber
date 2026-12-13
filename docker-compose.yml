@@ -1,0 +1,52 @@
+# FitRehber - tek komutla yerel demo
+#
+#   docker compose up --build
+#
+# Web:  http://localhost:8000   (demo_uye / demo_admin)
+# API:  http://localhost:8001/api/
+#
+# YALNIZCA YEREL KULLANIM ICINDIR. Asagidaki degerler gercek sir degildir;
+# DEBUG=True ile calisir ve SQLite kullanir. Production'da kullanma.
+
+x-ortak: &ortak
+  environment: &ortak-env
+    DEBUG: "True"
+    SECRET_KEY: yerel-demo-anahtari-production-icin-degildir-0000000000
+    ALLOWED_HOSTS: localhost,127.0.0.1,0.0.0.0
+    DB_ENGINE: sqlite
+    DB_NAME: /data/db.sqlite3
+  volumes:
+    - fitrehber-veri:/data
+
+services:
+  web:
+    <<: *ortak
+    build: ./web
+    environment:
+      <<: *ortak-env
+      SITE_BASE_URL: http://localhost:8000
+      # Demo hesaplarin sifresi. Degistirmek icin: FITREHBER_DEMO_SIFRE=... docker compose up
+      FITREHBER_DEMO_SIFRE: ${FITREHBER_DEMO_SIFRE:-fitrehber-demo}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 30
+      start_period: 30s
+
+  api:
+    <<: *ortak
+    build: ./api
+    environment:
+      <<: *ortak-env
+      PUBLIC_SITE_BASE_URL: http://localhost:8000
+    ports:
+      - "8001:8001"
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  fitrehber-veri:

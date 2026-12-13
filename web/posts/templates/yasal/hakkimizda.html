@@ -1,0 +1,38 @@
+{% extends "yasal/yasal_base.html" %}
+
+{% block yasal_baslik %}Hakkımızda{% endblock %}
+
+{% block yasal_icerik %}
+<p>
+    <strong>FitRehber</strong>, fitness, beslenme, supplement ve sağlıklı yaşam konularında
+    Türkçe, anlaşılır ve bilimsel kaynaklara dayanan içerikler üreten bağımsız bir platformdur.
+    Amacımız; internette dolaşan kulaktan dolma bilgilerin yerine, araştırmalara dayanan,
+    kaynağı belli ve pratik bilgiyi herkesin erişebileceği bir biçimde sunmaktır.
+</p>
+
+<h2>Ne Sunuyoruz?</h2>
+<ul>
+    <li><strong>Rehber makaleler:</strong> Antrenman, beslenme ve supplement konularında kaynaklı, güncel yazılar.</li>
+    <li><strong>Topluluk forumu:</strong> Sorularınızı sorabileceğiniz, deneyimlerinizi paylaşabileceğiniz bir topluluk alanı.</li>
+    <li><strong>Takip araçları:</strong> Aktivite, beslenme ve su takibi gibi hedeflerinize ulaşmanıza yardımcı araçlar.</li>
+</ul>
+
+<h2>İçerik İlkelerimiz</h2>
+<ul>
+    <li>İçeriklerimizde mümkün olan her yerde bilimsel çalışmalara ve güvenilir kaynaklara atıf yaparız.</li>
+    <li>Reklam veya sponsorluk içeren içerikler, ilgili sayfada açıkça belirtilir.</li>
+    <li>İçeriklerimiz düzenli olarak gözden geçirilir ve güncellenir.</li>
+</ul>
+
+<div class="yasal-kutu">
+    <strong>Önemli uyarı:</strong> FitRehber'de yer alan hiçbir içerik tıbbi tavsiye niteliği taşımaz.
+    Sağlığınızla ilgili kararlar (beslenme programı, supplement kullanımı, egzersiz programı vb.)
+    öncesinde mutlaka bir hekime veya diyetisyene danışınız.
+</div>
+
+<h2>İletişim</h2>
+<p>
+    Soru, görüş ve iş birliği talepleriniz için <a href="{% url 'iletisim' %}">iletişim sayfamızı</a>
+    ziyaret edebilirsiniz.
+</p>
+{% endblock %}

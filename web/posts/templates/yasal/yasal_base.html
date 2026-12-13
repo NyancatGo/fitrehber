@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ seo_title }}{% endblock %}
+{% block meta_description %}{{ seo_description }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .yasal-wrap {
+        max-width: 860px;
+        margin: 2.5rem auto 4rem;
+        padding: 0 1.25rem;
+    }
+    .yasal-wrap h1 {
+        font-size: 1.9rem;
+        font-weight: 800;
+        margin-bottom: .5rem;
+    }
+    .yasal-guncelleme {
+        color: #6c757d;
+        font-size: .9rem;
+        margin-bottom: 2rem;
+    }
+    .yasal-wrap h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 2rem 0 .75rem;
+    }
+    .yasal-wrap p, .yasal-wrap li {
+        line-height: 1.75;
+        color: #343a40;
+    }
+    .yasal-wrap ul { padding-left: 1.25rem; }
+    .yasal-kutu {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: .75rem;
+        padding: 1rem 1.25rem;
+        margin: 1.5rem 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="yasal-wrap">
+    <h1>{% block yasal_baslik %}{% endblock %}</h1>
+    <p class="yasal-guncelleme">Son güncelleme: {% block yasal_tarih %}12 Haziran 2026{% endblock %}</p>
+    {% block yasal_icerik %}{% endblock %}
+</div>
+{% endblock %}

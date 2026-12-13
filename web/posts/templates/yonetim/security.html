@@ -1,0 +1,52 @@
+{% extends "yonetim/base.html" %}
+
+{% block yonetim_content %}
+<div class="ym-topbar">
+    <h1 class="ym-title">Guvenlik</h1>
+</div>
+
+<div class="ym-panel">
+    <h2 class="h5">IP ban ekle</h2>
+    <form method="post" class="ym-filters">
+        {% csrf_token %}
+        <div>{{ ip_form.ip_address.label_tag }} {{ ip_form.ip_address }}</div>
+        <div>{{ ip_form.reason.label_tag }} {{ ip_form.reason }}</div>
+        <button class="btn btn-danger" type="submit">IP banla</button>
+    </form>
+</div>
+
+<div class="ym-panel">
+    <h2 class="h5">Aktif IP banlari</h2>
+    <table class="ym-table">
+        <thead><tr><th>IP</th><th>Sebep</th><th>Tarih</th><th></th></tr></thead>
+        <tbody>
+        {% for item in ip_bans %}
+        <tr>
+            <td>{{ item.ip_address }}</td>
+            <td>{{ item.reason|default:"-" }}</td>
+            <td>{{ item.created_at|date:"d.m.Y H:i" }}</td>
+            <td><form method="post" action="{% url 'yonetim:ip_ban_delete' item.id %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">Kaldir</button></form></td>
+        </tr>
+        {% empty %}<tr><td colspan="4" class="ym-muted">IP ban yok.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="ym-panel">
+    <h2 class="h5">Guvenlik ihlalleri</h2>
+    <table class="ym-table">
+        <thead><tr><th>Tarih</th><th>Kullanici</th><th>IP</th><th>Yol</th></tr></thead>
+        <tbody>
+        {% for item in violations %}
+        <tr>
+            <td>{{ item.tarih|date:"d.m.Y H:i" }}</td>
+            <td>{{ item.user.username|default:"Anonim" }}</td>
+            <td>{{ item.ip_adresi }}</td>
+            <td>{{ item.yol }}</td>
+        </tr>
+        {% empty %}<tr><td colspan="4" class="ym-muted">Ihlal yok.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+    {% include "yonetim/pagination.html" with page_obj=violations %}
+</div>
+{% endblock %}

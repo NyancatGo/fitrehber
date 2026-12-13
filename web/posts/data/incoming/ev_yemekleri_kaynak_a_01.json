@@ -1,0 +1,504 @@
+[
+  {
+    "id": "fr-ev-0001",
+    "isim": "Mercimek Çorbası (ev yapımı)",
+    "isim_ingilizce": "Homemade Turkish red lentil soup",
+    "brand": "",
+    "kalori100g": 68,
+    "protein100g": 4.2,
+    "karbonhidrat100g": 9.9,
+    "yag100g": 1.7,
+    "sodyum100g": 251,
+    "potasyum100g": 141,
+    "kolesterol100g": 0,
+    "lif100g": null,
+    "seker100g": 1.0,
+    "doymus_yag100g": 0.24,
+    "isVerified": false,
+    "_kategori": "corba",
+    "_karb_lif_dahil": true,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "mercimek çorbası",
+      "kırmızı mercimek çorbası",
+      "süzme mercimek çorbası"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Kase",
+        "gram": 245,
+        "varsayilan": true
+      },
+      {
+        "isim": "Kepçe",
+        "gram": 125,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Acıbadem Sağlık Grubu — klasik ev yapımı mercimek çorbası",
+        "url": "https://www.acibadem.com.tr/hayat/mercimek-corbasi-tarifi/",
+        "kalori": 64
+      },
+      {
+        "ad": "FatSecret — genel mercimek çorbası",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/mercimek-%C3%87orbas%C4%B1?frc=True&portionamount=100%2C000&portionid=52000",
+        "kalori": 75
+      },
+      {
+        "ad": "BesinAnaliz — ev yapımı mercimek çorbası",
+        "url": "https://www.besinanaliz.com/foods/mercimek-corbasi-ev-yapimi",
+        "kalori": 65
+      },
+      {
+        "ad": "Pediatri Diyetisyenliği Derneği/BeBiS — yoğun reçete, aykırı kontrol",
+        "url": "https://www.vitaflo-via.com/sites/default/files/2024-04/Turkish-Renal-Food-Guide-energy-and-protein-23rd-April-2024.pdf",
+        "kalori": 85
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 71.7,
+      "fark_kcal": 3.7,
+      "fark_oran": 0.052,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_cakisma_suphesi": false,
+    "_not": "Nihai enerji ve makrolar uyumlu üç pişmiş kaynak ortalamasıdır. Ham değerler: Acıbadem P3.9/C8.9/F1.7; FatSecret P4.2/C10.73/F1.85; BesinAnaliz P4.5/C10.0/F1.5. 85 kcal'lik daha yoğun BeBiS reçetesi ayrı tarif profili kabul edilerek ortalamaya alınmadı. Lif 2.5/3.2/5.0 g arasında uzlaşmadığı için null bırakıldı."
+  },
+  {
+    "id": "fr-ev-0002",
+    "isim": "Kuru Fasulye Yemeği (etsiz, ev yapımı)",
+    "isim_ingilizce": "Homemade Turkish white bean stew without meat",
+    "brand": "",
+    "kalori100g": 98,
+    "protein100g": 6.1,
+    "karbonhidrat100g": 9.5,
+    "yag100g": 1.4,
+    "sodyum100g": 94,
+    "potasyum100g": 307,
+    "kolesterol100g": 0,
+    "lif100g": 9.6,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "kuru fasulye",
+      "etsiz kuru fasulye",
+      "sade kuru fasulye",
+      "kuru fasulye yemeği"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 200,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yemek Kaşığı",
+        "gram": 25,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "Pediatri Diyetisyenliği Derneği — etsiz kuru fasulye, standart pişmiş reçete",
+        "url": "https://pedider.org.tr/sites/default/files/3-Energy%20and%20Protein%20Content%20of%20Commonly%20Used%20Turkish%20Dishes%20for%20Managing%20Food%20I%CC%87ntake%20in%20Children%20with%20Chronic%20Kidney%20Disease.pdf",
+        "kalori": 100
+      },
+      {
+        "ad": "Habertürk besin tablosu — kuru fasulye (etsiz)",
+        "url": "https://www.haberturk.com/kac-kalori/kuru-fasulye-etsiz-besin-degeri",
+        "kalori": 97
+      },
+      {
+        "ad": "Fitatu — kuru fasulye yemeği",
+        "url": "https://www.fitatu.com/catalog/de/kuru-fasulye-yemegi-kuru-fasulye--59556538",
+        "kalori": 97
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 75.0,
+      "fark_kcal": 23.0,
+      "fark_oran": 0.235,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_cakisma_suphesi": false,
+    "_not": "Pişmiş, etsiz ve az yağlı reçete kümesi kullanıldı. Ham değerler: Pediatri Diyetisyenliği Derneği E100/P5.6; Habertürk E97/P6.57/C9.91/F1.35; Fitatu E97/P6.0/C9.0/F1.5. Fitatu karbonhidratı net karbonhidrat olarak verdiğinden lif hariç işaretlendi. Lif ve mikro değerler Habertürk tablosundandır; şeker ve doymuş yağ doğrulanamadığı için null bırakıldı."
+  },
+  {
+    "id": "fr-ev-0003",
+    "isim": "Etli Biber Dolması (pirinçli, ev yapımı)",
+    "isim_ingilizce": "Turkish bell pepper stuffed with rice and meat",
+    "brand": "",
+    "kalori100g": 93,
+    "protein100g": 5.7,
+    "karbonhidrat100g": 6.1,
+    "yag100g": 4.9,
+    "sodyum100g": null,
+    "potasyum100g": null,
+    "kolesterol100g": null,
+    "lif100g": null,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "etli biber dolması",
+      "kıymalı biber dolması",
+      "pirinçli etli biber dolması"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 200,
+        "varsayilan": true
+      },
+      {
+        "isim": "Adet",
+        "gram": 100,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "İstanbul Gedik Üniversitesi — yemek besin değerleri tezi",
+        "url": "https://openaccess.gedik.edu.tr/server/api/core/bitstreams/bf914bbd-af5f-4d77-8b49-286d2e0d3435/content",
+        "kalori": 91.55
+      },
+      {
+        "ad": "FitEkran — etli biber dolması",
+        "url": "https://www.fitekran.com/besin-degeri/etli-biber-dolmasi/",
+        "kalori": 95
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 91.3,
+      "fark_kcal": 1.7,
+      "fark_oran": 0.018,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_cakisma_suphesi": false,
+    "_not": "Gedik tablosundaki 200 g pişmiş kıymalı biber dolması porsiyonu 100 g'a ölçeklendi: E91.55/P5.85/C6.05/F4.75. FitEkran: E95/P5.6/C6.18/F5.1. Zorunlu makrolar yüzde 20 altında uyuştu. Lif 0.8 ve 1.6 g ile ayrıştığından null bırakıldı."
+  },
+  {
+    "id": "fr-ev-0004",
+    "isim": "İskender Kebap (tam servis)",
+    "isim_ingilizce": "Iskender kebab with pita, yogurt and tomato sauce",
+    "brand": "",
+    "kalori100g": 177,
+    "protein100g": 8.8,
+    "karbonhidrat100g": 16.4,
+    "yag100g": 8.1,
+    "sodyum100g": 266.1,
+    "potasyum100g": 197.0,
+    "kolesterol100g": 18.8,
+    "lif100g": null,
+    "seker100g": 1.8,
+    "doymus_yag100g": 3.2,
+    "isVerified": false,
+    "_kategori": "ana_yemek",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "iskender kebap",
+      "iskender kebabı",
+      "bursa kebabı",
+      "yoğurtlu soslu iskender"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 300,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yarım Porsiyon",
+        "gram": 150,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "İstanbul Gedik Üniversitesi — yemek besin değerleri tezi",
+        "url": "https://openaccess.gedik.edu.tr/server/api/core/bitstreams/bf914bbd-af5f-4d77-8b49-286d2e0d3435/content",
+        "kalori": 174.23
+      },
+      {
+        "ad": "Fineli/THL — Kebab Iskender, ulusal gıda kompozisyon verisi",
+        "url": "https://fineli.fi/fineli/en/elintarvikkeet/33374?portionSize=100&portionUnit=G",
+        "kalori": 179
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 173.7,
+      "fark_kcal": 3.3,
+      "fark_oran": 0.019,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_cakisma_suphesi": false,
+    "_not": "Gedik'in 300 g tam servis İskender porsiyonu 100 g'a ölçeklendi: E174.23/P8.57/C16.07/F8.23. Fineli: E179/P9.1/C16.7/F8.0. Zorunlu değerlerin tamamı yüzde 7 içinde uyuştu. Fineli mikro değerleri kullanıldı; lif 1.23 ve 1.6 g ile yüzde 20'yi geçtiği için null bırakıldı."
+  },
+  {
+    "id": "fr-ev-0005",
+    "isim": "Sütlaç (İstanbul usulü, ev yapımı)",
+    "isim_ingilizce": "Homemade Istanbul-style Turkish rice pudding",
+    "brand": "",
+    "kalori100g": 141,
+    "protein100g": 3.0,
+    "karbonhidrat100g": 16.8,
+    "yag100g": 6.5,
+    "sodyum100g": 24,
+    "potasyum100g": 42,
+    "kolesterol100g": null,
+    "lif100g": 2.38,
+    "seker100g": 13.92,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "tatli",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "sütlaç",
+      "fırın sütlaç",
+      "ev yapımı sütlaç",
+      "İstanbul sütlacı"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Kase",
+        "gram": 200,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yarım Kase",
+        "gram": 125,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "TurKomp — Sütlaç, İstanbul",
+        "url": "https://turkomp.tarimorman.gov.tr/food-sutlac-istanbul-628",
+        "kalori": 136
+      },
+      {
+        "ad": "KaçKalori — çömlekte fırın sütlaç",
+        "url": "https://www.kackalori.com.tr/KacKalori/100-g-comlekte-firin-sutlac",
+        "kalori": 143
+      },
+      {
+        "ad": "Pediatri Diyetisyenliği Derneği — standart sütlaç reçetesi",
+        "url": "https://pedider.org.tr/sites/default/files/3-Energy%20and%20Protein%20Content%20of%20Commonly%20Used%20Turkish%20Dishes%20for%20Managing%20Food%20I%CC%87ntake%20in%20Children%20with%20Chronic%20Kidney%20Disease.pdf",
+        "kalori": 145
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 137.7,
+      "fark_kcal": 3.3,
+      "fark_oran": 0.023,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_cakisma_suphesi": false,
+    "_not": "Enerji üç bağımsız kaynağın ortalamasıdır. Makro ham değerleri: TurKomp P2.74/C16.22/F6.14; çömlekte fırın sütlaç P2.92/C17.44/F6.79; Pediatri Diyetisyenliği Derneği P3.3. TurKomp karbonhidratı lif hariç verir. Şeker, TurKomp'taki sakaroz, glukoz, fruktoz, laktoz ve maltoz toplamıdır; diğer mikro değerler de TurKomp'tandır."
+  },
+  {
+    "id": "fr-ev-0006",
+    "isim": "Fıstıklı Baklava (Antep usulü)",
+    "isim_ingilizce": "Gaziantep-style pistachio baklava",
+    "brand": "",
+    "kalori100g": 427,
+    "protein100g": 5.4,
+    "karbonhidrat100g": 48.1,
+    "yag100g": 22.3,
+    "sodyum100g": 321,
+    "potasyum100g": 155,
+    "kolesterol100g": null,
+    "lif100g": 6.63,
+    "seker100g": 22.08,
+    "doymus_yag100g": 7.38,
+    "isVerified": false,
+    "_kategori": "tatli",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "fıstıklı baklava",
+      "Antep fıstıklı baklava",
+      "Gaziantep baklavası"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Adet",
+        "gram": 25,
+        "varsayilan": true
+      },
+      {
+        "isim": "Porsiyon (2 Adet)",
+        "gram": 50,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "TurKomp — Antep Baklavası, fıstıklı",
+        "url": "https://turkomp.tarimorman.gov.tr/food-antep-baklavasi-fistikli-586",
+        "kalori": 432
+      },
+      {
+        "ad": "FatSecret/Güllüoğlu — Antep fıstıklı baklava",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/search?q=G%C3%BCll%C3%BCo%C4%9Flu+Antep+F%C4%B1st%C4%B1kl%C4%B1+Baklava",
+        "kalori": 429
+      },
+      {
+        "ad": "Pediatri Diyetisyenliği Derneği — fıstıklı baklava standart reçetesi",
+        "url": "https://pedider.org.tr/sites/default/files/3-Energy%20and%20Protein%20Content%20of%20Commonly%20Used%20Turkish%20Dishes%20for%20Managing%20Food%20I%CC%87ntake%20in%20Children%20with%20Chronic%20Kidney%20Disease.pdf",
+        "kalori": 420
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 414.7,
+      "fark_kcal": 12.3,
+      "fark_oran": 0.029,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_cakisma_suphesi": false,
+    "_not": "Enerji üç kaynak ortalamasıdır. Makrolar TurKomp (P5.53/C48.26/F22.64) ve Güllüoğlu (P5.6/C48.0/F22.0) ortalamasından; protein ayrıca Pediatri Diyetisyenliği Derneği P5.1 ile çapraz doğrulandı. TurKomp karbonhidratı lif hariç verir. Şeker, TurKomp'taki sakaroz, glukoz, fruktoz, laktoz ve maltoz toplamıdır."
+  },
+  {
+    "id": "fr-ev-0007",
+    "isim": "İrmik Helvası (ev yapımı)",
+    "isim_ingilizce": "Homemade Turkish semolina halva",
+    "brand": "",
+    "kalori100g": 302,
+    "protein100g": 3.6,
+    "karbonhidrat100g": 44.1,
+    "yag100g": 12.5,
+    "sodyum100g": null,
+    "potasyum100g": null,
+    "kolesterol100g": null,
+    "lif100g": 2.2,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "tatli",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "irmik helvası",
+      "ev yapımı irmik helvası",
+      "çam fıstıklı irmik helvası"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 100,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yemek Kaşığı",
+        "gram": 33,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "İstanbul Gedik Üniversitesi — yemek besin değerleri tezi",
+        "url": "https://openaccess.gedik.edu.tr/server/api/core/bitstreams/bf914bbd-af5f-4d77-8b49-286d2e0d3435/content",
+        "kalori": 309.8
+      },
+      {
+        "ad": "FatSecret — genel irmik helvası",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/search?pg=1&q=%C4%B0rmik+Helvas%C4%B1",
+        "kalori": 296
+      },
+      {
+        "ad": "Pediatri Diyetisyenliği Derneği — standart irmik helvası reçetesi",
+        "url": "https://pedider.org.tr/sites/default/files/3-Energy%20and%20Protein%20Content%20of%20Commonly%20Used%20Turkish%20Dishes%20for%20Managing%20Food%20I%CC%87ntake%20in%20Children%20with%20Chronic%20Kidney%20Disease.pdf",
+        "kalori": 300
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 303.3,
+      "fark_kcal": 1.3,
+      "fark_oran": 0.004,
+      "gecti": true
+    },
+    "_guven": "yuksek",
+    "_cakisma_suphesi": false,
+    "_not": "Ham değerler: Gedik E309.8/P3.5/C44.6/F12.9/lif2.2; FatSecret E296/P3.99/C43.55/F12.11; Pediatri Diyetisyenliği Derneği E300/P3.3. Tüm ortak değerler yüzde 20 içinde uyuştu. Gedik tablosu karbonhidratı liften ayrı verdiği için lif hariç işaretlendi; diğer mikrobesinler doğrulanamadığından null bırakıldı."
+  },
+  {
+    "id": "fr-ev-0008",
+    "isim": "Sucuklu Yumurta (ev yapımı)",
+    "isim_ingilizce": "Homemade Turkish eggs with sucuk",
+    "brand": "",
+    "kalori100g": 237,
+    "protein100g": 13.3,
+    "karbonhidrat100g": 3.2,
+    "yag100g": 19.1,
+    "sodyum100g": 780.5,
+    "potasyum100g": 264.7,
+    "kolesterol100g": 225.1,
+    "lif100g": 0.5,
+    "seker100g": null,
+    "doymus_yag100g": null,
+    "isVerified": false,
+    "_kategori": "kahvalti",
+    "_karb_lif_dahil": false,
+    "_pisme_durumu": "pismis",
+    "_aliaslar": [
+      "sucuklu yumurta",
+      "sahanda sucuklu yumurta",
+      "sucuklu sahanda yumurta"
+    ],
+    "_porsiyonlar": [
+      {
+        "isim": "Porsiyon",
+        "gram": 150,
+        "varsayilan": true
+      },
+      {
+        "isim": "Yemek Kaşığı",
+        "gram": 30,
+        "varsayilan": false
+      }
+    ],
+    "_kaynaklar": [
+      {
+        "ad": "FatSecret — genel sucuklu yumurta",
+        "url": "https://www.fatsecret.com.tr/kaloriler-beslenme/genel/sucuklu-yumurta?portionid=6749730&portionamount=100%2C000",
+        "kalori": 232
+      },
+      {
+        "ad": "FitEkran — sucuklu yumurta",
+        "url": "https://www.fitekran.com/besin-degeri/sucuklu-yumurta/",
+        "kalori": 242
+      },
+      {
+        "ad": "Caloriesta — sucuklu yumurta, mikrobesin çapraz kontrolü",
+        "url": "https://www.caloriesta.com/tr/besin-kac-kalori/sucuklu-yumurta?i=94062&v=1.0.19",
+        "kalori": 242
+      }
+    ],
+    "_dogrulama": {
+      "makro_enerji": 237.9,
+      "fark_kcal": 0.9,
+      "fark_oran": 0.004,
+      "gecti": true
+    },
+    "_guven": "orta",
+    "_cakisma_suphesi": false,
+    "_not": "Nihai makrolar iki bağımsız profilin ortalamasıdır: FatSecret E232/P13.04/C2.95/F18.65; FitEkran E242/P13.5/C3.38/F19.5. Caloriesta, FitEkran ile aynı makro profilini verdiğinden bağımsız ortalamaya ikinci kez katılmadı; sodyum değeri oradan, potasyum, kolesterol ve lif FitEkran tablosundan alındı. Şeker ve doymuş yağ bulunamadığından null bırakıldı."
+  }
+]

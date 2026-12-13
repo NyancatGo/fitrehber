@@ -1,0 +1,69 @@
+{% extends "yonetim/base.html" %}
+
+{% block yonetim_content %}
+<div class="ym-topbar">
+    <h1 class="ym-title">Kategori ve Rozet</h1>
+</div>
+
+<div class="ym-grid">
+    <div class="ym-panel">
+        <h2 class="h5">Yeni kategori</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="kind" value="kategori">
+            {{ kategori_form.as_p }}
+            <button class="btn btn-primary" type="submit">Olustur</button>
+        </form>
+    </div>
+    <div class="ym-panel">
+        <h2 class="h5">Yeni rozet</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="kind" value="rozet">
+            {{ rozet_form.as_p }}
+            <button class="btn btn-primary" type="submit">Olustur</button>
+        </form>
+    </div>
+</div>
+
+<div class="ym-panel">
+    <h2 class="h5">Kategoriler</h2>
+    <table class="ym-table">
+        <thead><tr><th>Ad</th><th>Icerik</th><th></th></tr></thead>
+        <tbody>
+        {% for item in kategoriler %}
+        <tr>
+            <td>{{ item.isim }}</td>
+            <td>{{ item.icerik_sayisi }}</td>
+            <td><div class="ym-actions">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'yonetim:category_edit' item.id %}"><i class="bi bi-pencil"></i></a>
+                <form method="post" action="{% url 'yonetim:category_delete' item.id %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+            </div></td>
+        </tr>
+        {% empty %}<tr><td colspan="3" class="ym-muted">Kategori yok.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="ym-panel">
+    <h2 class="h5">Rozetler</h2>
+    <table class="ym-table">
+        <thead><tr><th>Sira</th><th>Key</th><th>Ad</th><th>Aktif</th><th>Hedefler</th><th></th></tr></thead>
+        <tbody>
+        {% for item in rozetler %}
+        <tr>
+            <td>{{ item.sira }}</td>
+            <td>{{ item.key }}</td>
+            <td>{{ item.isim }}</td>
+            <td>{{ item.aktif|yesno:"Evet,Hayir" }}</td>
+            <td>S:{{ item.hedef_soru }} Y:{{ item.hedef_yorum }} B:{{ item.hedef_begeni }}</td>
+            <td><div class="ym-actions">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'yonetim:badge_edit' item.id %}"><i class="bi bi-pencil"></i></a>
+                <form method="post" action="{% url 'yonetim:badge_delete' item.id %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+            </div></td>
+        </tr>
+        {% empty %}<tr><td colspan="6" class="ym-muted">Rozet yok.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

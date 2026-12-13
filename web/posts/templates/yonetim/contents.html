@@ -1,0 +1,67 @@
+{% extends "yonetim/base.html" %}
+
+{% block yonetim_content %}
+<div class="ym-topbar">
+    <h1 class="ym-title">Icerik Moderasyonu</h1>
+</div>
+
+<div class="ym-panel">
+    <form method="get" class="ym-filters">
+        <div><label class="form-label">Arama</label><input class="form-control" name="q" value="{{ q }}"></div>
+        <div>
+            <label class="form-label">Durum</label>
+            <select class="form-select" name="durum">
+                <option value="">Hepsi</option>
+                {% for key,label in durumler %}<option value="{{ key }}" {% if durum == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="form-label">Tur</label>
+            <select class="form-select" name="tur">
+                <option value="">Hepsi</option>
+                <option value="haber" {% if tur == 'haber' %}selected{% endif %}>Haber</option>
+                <option value="soru" {% if tur == 'soru' %}selected{% endif %}>Soru</option>
+            </select>
+        </div>
+        <div>
+            <label class="form-label">Kategori</label>
+            <select class="form-select" name="kategori">
+                <option value="">Hepsi</option>
+                {% for item in kategoriler %}<option value="{{ item.id }}" {% if kategori == item.id|stringformat:"s" %}selected{% endif %}>{{ item.isim }}</option>{% endfor %}
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+    </form>
+</div>
+
+<div class="ym-panel">
+    <table class="ym-table">
+        <thead><tr><th>Baslik</th><th>Yazar</th><th>Tur</th><th>Durum</th><th>Tarih</th><th>Aksiyon</th></tr></thead>
+        <tbody>
+        {% for item in contents %}
+        <tr>
+            <td><a href="{{ item.get_absolute_url }}" target="_blank" rel="noopener">{{ item.baslik }}</a></td>
+            <td>{{ item.yazar.username }}</td>
+            <td>{{ item.tur }}</td>
+            <td><span class="ym-badge">{{ item.durum }}</span></td>
+            <td>{{ item.tarih|date:"d.m.Y H:i" }}</td>
+            <td>
+                <form method="post" action="{% url 'yonetim:content_status' item.id %}" class="ym-actions">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <select name="durum" class="form-select form-select-sm">
+                        {% for key,label in durumler %}<option value="{{ key }}" {% if item.durum == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                    </select>
+                    <input name="moderasyon_notu" class="form-control form-control-sm" placeholder="Not" value="{{ item.moderasyon_notu }}">
+                    <button class="btn btn-sm btn-outline-primary" type="submit"><i class="bi bi-check2"></i></button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="ym-muted">Icerik bulunamadi.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% include "yonetim/pagination.html" with page_obj=contents %}
+</div>
+{% endblock %}

@@ -197,7 +197,7 @@ CI her PR'da ruff kod denetimini, bu testleri, `check --deploy` güvenlik kontro
 - [ ] İngilizce arayüz desteği
 - [ ] Kısa demo videosu
 
-Fikrin mi var? [Bir issue aç](../../issues/new/choose).
+Fikrin mi var? [Bir issue aç](https://github.com/NyancatGo/fitrehber/issues/new/choose).
 
 ## 🤝 Katkı
 

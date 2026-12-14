@@ -4,6 +4,10 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini v
 
 ## [Yayımlanmadı]
 
+### Eklendi
+
+- Sitenin alt bilgisine GitHub reposunun bağlantısı.
+
 ## [0.1.0] - 2026-12-14
 
 İlk açık kaynak sürüm.
@@ -20,7 +24,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini v
 
 - Mobil uygulama debug derlemede varsayılan olarak yerel sunucuya (`10.0.2.2`) bağlanır; canlı sunucuya yalnızca release derlemesi bağlanır.
 - API'nin Django sürüm aralığı web ile aynı yapıldı (`>=5.2,<6.0`); iki uygulama aynı veritabanını paylaşıyor.
-- `NOTICE.md` Türk ev yemekleri verisinin karşılaştırıldığı kaynakları listeliyor.
+- `NOTICE.md` Türk ev yemekleri verisinin karşılaştırıldığı kaynakları ve `foods_cleaned.json`'ın kaynağını listeliyor.
 
 ### Düzeltildi
 

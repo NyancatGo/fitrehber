@@ -1322,7 +1322,7 @@ YASAL_SAYFALAR = {
     },
     'veri_kaynaklari': {
         'template': 'yasal/veri_kaynaklari.html',
-        'seo_title': 'Veri Kaynaklari | FitRehber',
+        'seo_title': 'Veri Kaynakları | FitRehber',
         'seo_description': 'FitRehber besin veritabaninda kullanilan veri kaynaklari ve atif bilgileri.',
     },
 }

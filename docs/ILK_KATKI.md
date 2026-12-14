@@ -1,15 +1,15 @@
 # İlk katkı için başlangıç işleri
 
-Bu liste, projeye ilk kez katkı verecekler için seçilmiş küçük ve net işlerdir. Birini almak istersen ilgili issue'ya yorum yaz (issue yoksa aç) ve [CONTRIBUTING.md](../CONTRIBUTING.md)'deki adımları izle.
+Bu liste, projeye ilk kez katkı verecekler için seçilmiş küçük ve net işlerdir. Birini almak istersen ilgili issue'ya yorum yaz, sana atanır; sonra [CONTRIBUTING.md](../CONTRIBUTING.md)'deki adımları izle. Güncel liste: [`good first issue`](https://github.com/NyancatGo/fitrehber/labels/good%20first%20issue) ve [`help wanted`](https://github.com/NyancatGo/fitrehber/labels/help%20wanted) etiketli issue'lar.
 
-| # | İş | Alan | Zorluk |
-| --- | --- | --- | --- |
-| 1 | Şüpheli besin kayıtlarını ambalajla karşılaştır | Veri | Kolay, kod gerekmez |
-| 2 | `audit_besinler` çıktısında Türkçe karakterleri okunur göster | web | Kolay |
-| 3 | `flutter analyze`'ın "deprecated" bilgi notlarını temizle | mobile | Kolay |
-| 4 | API için OpenAPI (Swagger) dokümantasyonu ekle | api | Orta |
-| 5 | `html` paket sabitlemesini kaldırmanın yolunu bul | mobile | Orta |
-| 6 | Kalori hesaplayıcıya İngilizce arayüz metinleri ekle | web | Orta |
+| # | İş | Alan | Zorluk | Issue |
+| --- | --- | --- | --- | --- |
+| 1 | Şüpheli besin kayıtlarını ambalajla karşılaştır | Veri | Kolay, kod gerekmez | [#22](https://github.com/NyancatGo/fitrehber/issues/22) |
+| 2 | `audit_besinler` çıktısında Türkçe karakterleri okunur göster | web | Kolay | [#23](https://github.com/NyancatGo/fitrehber/issues/23) |
+| 3 | `flutter analyze`'ın "deprecated" bilgi notlarını temizle | mobile | Kolay | [#24](https://github.com/NyancatGo/fitrehber/issues/24) |
+| 4 | API için OpenAPI (Swagger) dokümantasyonu ekle | api | Orta | [#25](https://github.com/NyancatGo/fitrehber/issues/25) |
+| 5 | `html` paket sabitlemesini kaldırmanın yolunu bul | mobile | Orta | [#26](https://github.com/NyancatGo/fitrehber/issues/26) |
+| 6 | Kalori hesaplayıcıya İngilizce arayüz metinleri ekle | web | Orta | [#27](https://github.com/NyancatGo/fitrehber/issues/27) |
 
 ---
 

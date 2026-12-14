@@ -367,9 +367,7 @@ def promote_source_records(*, min_score=85, limit=None, dry_run=False, queryset=
 
         with transaction.atomic():
             besin = _find_existing_food(payload)
-            created = False
             if besin is None:
-                created = True
                 stats['aktarilan'] += 1
                 if not dry_run:
                     besin = Besin.objects.create(**_food_fields(payload, kaynak))

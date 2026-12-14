@@ -48,8 +48,8 @@ MEDIA_BASE_URL = f'{SITE_BASE_URL}/media/'
 MEDIA_PREFIXES = ('ckeditor_resimleri/', 'icerik_resimleri/')
 # Geriye uyumluluk: eski testler/araclar bu adi import edebilir. Esikler artik
 # DB'den okunur (models.rozet_hedefleri); bu sabit yalnizca varsayilan kopya.
-from .models import ROZET_VARSAYILAN_HEDEFLER as ROZET_HEDEFLERI
-from .html_sanitizer import sanitize_article_html
+from .models import ROZET_VARSAYILAN_HEDEFLER as ROZET_HEDEFLERI  # noqa: E402,F401
+from .html_sanitizer import sanitize_article_html  # noqa: E402
 
 
 def icerik_web_url(obj):

@@ -1,5 +1,4 @@
-from django.shortcuts import redirect, render
-from django.contrib import messages
+from django.shortcuts import render
 from django.utils import timezone
 from functools import wraps
 

@@ -26,6 +26,7 @@ En hızlı yol Docker: `docker compose up --build` (ayrıntılar kök [README](R
 - Göndermeden önce ilgili testleri çalıştır:
 
 ```bash
+ruff check .   # Python kod denetimi (pip install ruff)
 (cd web && python manage.py test --settings=core.test_settings)
 (cd api && python manage.py test --settings=fitrehber_api.test_settings)
 (cd mobile && flutter analyze && flutter test)
@@ -35,7 +36,7 @@ En hızlı yol Docker: `docker compose up --build` (ayrıntılar kök [README](R
 
 - Commit mesajları kısa ve açıklayıcı olsun; [Conventional Commits](https://www.conventionalcommits.org/) tercih edilir (`feat:`, `fix:`, `docs:`, `test:`...).
 - PR açıklamasında neyin değiştiğini ve nasıl test ettiğini yaz; arayüz değişikliğinde ekran görüntüsü ekle.
-- CI (testler, `check --deploy`, eksik migration kontrolü, `flutter analyze`) yeşil olmadan PR birleştirilmez.
+- CI (ruff kod denetimi, testler, `check --deploy`, eksik migration kontrolü, `flutter analyze`) yeşil olmadan PR birleştirilmez.
 
 ## Kod stili
 

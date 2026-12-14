@@ -16,6 +16,13 @@ Kullanım:
     service.send_verification_email(user, "https://fitrehber.com.tr/verify/TOKEN")
 """
 
+import logging
+from datetime import date
+
+from django.conf import settings
+from django.core.cache import cache
+from django.template.loader import render_to_string
+
 _email_service_instance = None
 
 def get_email_service():
@@ -29,12 +36,6 @@ def reset_email_service():
     global _email_service_instance
     _email_service_instance = None
 
-import logging
-from datetime import date
-
-from django.conf import settings
-from django.core.cache import cache
-from django.template.loader import render_to_string
 
 logger = logging.getLogger(__name__)
 

@@ -1,0 +1,15 @@
+# Python kod denetimi (lint) ayarlari. CI her PR'da `ruff check .` calistirir.
+# Yerelde: pip install ruff && ruff check .
+target-version = "py311"
+extend-exclude = ["mobile"]
+
+[lint]
+# Ruff'in varsayilan kurallari: soz dizimi hatalari, kullanilmayan import ve
+# degiskenler, tanimsiz isimler.
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# Django ayar dosyalari ve betikler import'tan once yol/ortam ayarlayabilir.
+"**/settings*.py" = ["E402"]
+"**/scripts/*.py" = ["E402"]
+"**/migrations/*.py" = ["E501"]

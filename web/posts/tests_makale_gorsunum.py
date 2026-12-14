@@ -336,7 +336,7 @@ class CiftBaslikTestleri(TestCase):
     """
 
     def setUp(self):
-        from posts.models import Icerik, Kategori
+        from posts.models import Kategori
 
         self.kategori = Kategori.objects.create(isim="Supplement")
         self.yazar = User.objects.create_user(username='yazar',

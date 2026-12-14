@@ -7,6 +7,7 @@
 Web sitesi, REST API ve Flutter mobil uygulama — tek repoda, tek komutla ayağa kalkar.
 
 [![CI](https://github.com/NyancatGo/fitrehber/actions/workflows/ci.yml/badge.svg)](https://github.com/NyancatGo/fitrehber/actions/workflows/ci.yml)
+[![Sürüm](https://img.shields.io/github/v/release/NyancatGo/fitrehber?label=s%C3%BCr%C3%BCm)](https://github.com/NyancatGo/fitrehber/releases)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
 ![Testler](https://img.shields.io/badge/testler-790%2B-2ea44f)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
@@ -177,17 +178,19 @@ flutter run \
 ### Testler
 
 ```bash
+ruff check .   # Python kod denetimi (pip install ruff)
 (cd web    && python manage.py test --settings=core.test_settings)
 (cd api    && python manage.py test --settings=fitrehber_api.test_settings)
 (cd mobile && flutter analyze && flutter test)
 ```
 
-CI her PR'da bu testleri, `check --deploy` güvenlik kontrolünü, eksik migration kontrolünü ve `docker compose up` demosunu çalıştırır.
+CI her PR'da ruff kod denetimini, bu testleri, `check --deploy` güvenlik kontrolünü, eksik migration kontrolünü ve `docker compose up` demosunu çalıştırır.
 
 ## 🗺️ Yol haritası
 
 - [x] Web, API ve mobilin tek repoda, temiz geçmişle açık kaynak olması
 - [x] Tek komutla Docker demo
+- [x] İlk sürüm: [`v0.1.0`](https://github.com/NyancatGo/fitrehber/releases/tag/v0.1.0)
 - [ ] `v1.0.0` sürümü ve sürüm notları
 - [ ] OpenAPI (Swagger) ile API dokümantasyonu
 - [ ] Türkçe besin verisi ve porsiyon çözümleyicinin ayrı bir Python paketi olarak yayımlanması
@@ -231,7 +234,7 @@ docker compose up --build
 # Demo login: demo_uye / fitrehber-demo
 ```
 
-790+ automated tests, `check --deploy`, a missing-migration check and a Docker smoke test run on every pull request. Contributions in English or Turkish are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the starter tasks in [docs/ILK_KATKI.md](docs/ILK_KATKI.md).
+790+ automated tests, `check --deploy`, a missing-migration check and a Docker smoke test run on every pull request. Contributions in English or Turkish are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [good first issues](https://github.com/NyancatGo/fitrehber/labels/good%20first%20issue) (every starter issue has a short English summary).
 
 Code is MIT-licensed. Part of the food data is derived from Open Food Facts (ODbL) and USDA; see [NOTICE.md](NOTICE.md).
 

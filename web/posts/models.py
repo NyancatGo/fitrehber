@@ -4,6 +4,9 @@ from decimal import Decimal
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models import Sum
+from django.db.models.signals import m2m_changed, post_delete, post_save, pre_save
+from django.dispatch import receiver
 from django.contrib.auth.models import User
 from django.urls import reverse
 from django.utils import timezone
@@ -918,10 +921,6 @@ class AdminActionLog(models.Model):
         return f"{self.actor} - {self.action} - {self.tarih}"
 
 
-from django.db.models import Sum
-from django.db.models.signals import post_delete, post_save, pre_save
-from django.dispatch import receiver
-
 def gunluk_toplami_guncelle(user, tarih):
     kayitlar = OgunKaydi.objects.filter(user=user, tarih=tarih)
     toplamlar = kayitlar.aggregate(
@@ -1009,7 +1008,6 @@ def aktivite_create_comment(sender, instance, created, **kwargs):
                 instance.yazar_id, instance.pk,
             )
 
-from django.db.models.signals import m2m_changed
 
 
 def _m2m_ciftleri(instance, pk_set, reverse, HedefModel):

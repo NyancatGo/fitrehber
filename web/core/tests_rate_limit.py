@@ -1,7 +1,9 @@
 import json
+from io import StringIO
 
 from django.contrib.auth.models import AnonymousUser, User
 from django.core.cache import cache
+from django.core.management import call_command
 from django.http import HttpResponse
 from django.test import RequestFactory, TestCase, override_settings
 
@@ -113,9 +115,6 @@ class RateLimitMiddlewareTests(TestCase):
         response = middleware(self._request())
         self.assertEqual(response.status_code, 200)
 
-
-from django.core.management import call_command
-from io import StringIO
 
 @override_settings(
     CACHES=TEST_CACHES,

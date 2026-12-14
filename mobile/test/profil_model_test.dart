@@ -1,3 +1,4 @@
+import 'package:fitrehber_mobile/core/constants/api_sabitleri.dart';
 import 'package:fitrehber_mobile/shared/models/profil_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -68,7 +69,7 @@ void main() {
     expect(profile.email, 'baran@example.com');
     expect(
       profile.avatarUrl,
-      'https://fitrehber.com.tr/media/avatars/baran.png',
+      '${ApiSabitleri.webUrl}/media/avatars/baran.png',
     );
     expect(profile.height, 180);
     expect(profile.weight, 81.5);
@@ -114,7 +115,7 @@ void main() {
     expect(profile.username, 'Nyancat');
     expect(
       profile.avatarUrl,
-      'https://fitrehber.com.tr/media/profil_fotograflari/avatar.webp',
+      '${ApiSabitleri.webUrl}/media/profil_fotograflari/avatar.webp',
     );
     expect(profile.bio, 'Merhaba, ben spor tutkunuyum!');
     expect(profile.isAdmin, isTrue);

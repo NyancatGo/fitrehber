@@ -9,4 +9,4 @@ sys.path.insert(0, project_root)
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')
 
 # Uygulamayı çalıştır
-from core.wsgi import application
+from core.wsgi import application  # noqa: E402,F401 (Passenger bu adi arar)

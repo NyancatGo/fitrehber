@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 
 from posts.forms import ProfilFormu
 from posts.image_optimization import add_local_image_loading_attributes, optimize_profile_photo, optimize_uploaded_image
-from posts.models import Icerik, Kategori, Profil
+from posts.models import Icerik, Kategori
 
 
 def build_noisy_image_bytes(fmt="JPEG", size=(2600, 1800)):

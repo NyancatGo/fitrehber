@@ -20,7 +20,6 @@ modül aynı listeyi kullanır; böylece WEB ile mobil aynı içeriği gösterir
 
 from __future__ import annotations
 
-import html as html_lib
 import logging
 import re
 

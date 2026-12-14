@@ -1,11 +1,9 @@
 from django import template
 from django.template.defaultfilters import timesince as django_timesince
 from django.utils import timezone
-from datetime import datetime
 
 from posts.html_sanitizer import sanitize_article_html
 from posts.image_optimization import add_local_image_dimensions, mark_local_image_loading_attributes
-from django.utils.safestring import mark_safe
 
 register = template.Library()
 

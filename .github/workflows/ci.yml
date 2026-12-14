@@ -47,6 +47,20 @@ jobs:
               - 'docker-compose.yml'
               - '.github/workflows/ci.yml'
 
+  lint:
+    name: Python lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ruff'i kur
+        run: python -m pip install "ruff>=0.15,<1"
+      # Kurallar kok dizindeki ruff.toml'da.
+      - name: Kod denetimi
+        run: ruff check . --output-format=github
+
   web:
     name: Web (Django)
     needs: changes

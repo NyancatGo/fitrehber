@@ -483,7 +483,9 @@ class AiContextBuilderTests(SimpleTestCase):
                 {'isim': 'Bilinmeyen yöresel sos', 'gram': 50, 'kalori': 90, 'protein': 1.0, 'karbonhidrat': 5.0, 'yag': 7.0},
             ],
         }
-        lookup = lambda name: corba_besin if 'mercimek' in name.lower() else None
+        def lookup(name):
+            return corba_besin if 'mercimek' in name.lower() else None
+
         prod_grounded = ground_action(mixed_block, find_besin=lookup, keep_unmatched=False)
         self.assertEqual(len(prod_grounded['besinler']), 1)
         self.assertEqual(prod_grounded['besinler'][0]['gram'], 250.0)
@@ -2016,7 +2018,6 @@ class IsActiveUserPermissionTests(SimpleTestCase):
     Ban atlatma (ban bypass) acigi icin regresyon testi."""
 
     def _request(self, *, is_authenticated=True, is_banned=False, timeout_until=None):
-        from django.utils import timezone as _tz
         if not is_authenticated:
             user = SimpleNamespace(is_authenticated=False)
         else:
@@ -2758,7 +2759,7 @@ class ActivityHelperSourceTests(SimpleTestCase):
         from api.views import YorumBegen
 
         user = SimpleNamespace(id=1, is_authenticated=True)
-        request = RequestFactory().post(f'/api/yorumlar/5/begen/')
+        request = RequestFactory().post('/api/yorumlar/5/begen/')
         request.user = user
 
         yorum = SimpleNamespace(id=5, icerik=SimpleNamespace(id=2))
@@ -2766,7 +2767,7 @@ class ActivityHelperSourceTests(SimpleTestCase):
         # Ilk cagri: begeni YOK → ekle
         with mock.patch('api.views.get_object_or_404', return_value=yorum), \
              mock.patch('api.views.YorumBegenenler.objects.filter') as fmock, \
-             mock.patch('api.views.YorumBegenenler.objects.create') as cmock, \
+             mock.patch('api.views.YorumBegenenler.objects.create'), \
              mock.patch('api.views._aktivite_olustur') as akt_olustur, \
              mock.patch('api.views._aktivite_sil') as akt_sil, \
              mock.patch('api.views._check_rozet_aktiviteleri') as rozet_mock:
@@ -2811,7 +2812,7 @@ class ActivityHelperSourceTests(SimpleTestCase):
         from api.views import IcerikBegen
 
         user = SimpleNamespace(id=1, is_authenticated=True)
-        request = RequestFactory().post(f'/api/icerikler/3/begen/')
+        request = RequestFactory().post('/api/icerikler/3/begen/')
         request.user = user
         icerik = SimpleNamespace(id=3)
 
@@ -2842,7 +2843,7 @@ class ActivityHelperSourceTests(SimpleTestCase):
         from api.views import IcerikKaydet
 
         user = SimpleNamespace(id=1, is_authenticated=True)
-        request = RequestFactory().post(f'/api/icerikler/3/kaydet/')
+        request = RequestFactory().post('/api/icerikler/3/kaydet/')
         request.user = user
         icerik = SimpleNamespace(id=3)
 

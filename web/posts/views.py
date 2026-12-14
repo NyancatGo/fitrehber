@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect, reverse
-from django.db.models import Q, Count, Sum, Prefetch, Max
+from django.db.models import Q, Count, Max
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 
@@ -40,7 +40,7 @@ from django.contrib.auth import login, logout
 from allauth.account.models import EmailAddress
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib import messages
-from django.http import JsonResponse, HttpResponse, HttpResponseRedirect, HttpResponsePermanentRedirect, StreamingHttpResponse, Http404
+from django.http import JsonResponse, HttpResponse, HttpResponseRedirect, HttpResponsePermanentRedirect, Http404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.template.loader import render_to_string
 from django.utils import timezone
@@ -256,7 +256,7 @@ def mobile_auth_callback(request):
         # Flutter web: doğrudan 302 ile uygulamanın kendi URL'ine dön.
         separator = '&' if '?' in redirect_uri else '?'
         return redirect(f"{redirect_uri}{separator}{callback_query}")
-    except Exception as exc:
+    except Exception:
         import logging
         logging.getLogger(__name__).exception("mobile_auth_callback failed")
         if settings.DEBUG:
@@ -364,8 +364,6 @@ def detay(request, slug):
         if request.META.get('QUERY_STRING'):
             hedef = f"{hedef}?{request.META['QUERY_STRING']}"
         return HttpResponsePermanentRedirect(hedef)
-
-    id = icerik.id
 
     if request.method == 'POST':
         if not request.user.is_authenticated:
@@ -922,8 +920,10 @@ def profil_sayfasi(request, username):
 
     # --- ROZET İLERLEMELERİ (YENİ MANTIK) ---
     def calc_progress(current, target):
-        if target == 0: return 0
-        if current >= target: return 100
+        if target == 0:
+            return 0
+        if current >= target:
+            return 100
         return int((current / target) * 100)
 
     # Eşikler tek kaynaktan: posts_rozet tablosu (yoksa sabit varsayılanlar).
@@ -1537,7 +1537,6 @@ def sitemap_xml(request):
     return HttpResponse(xml, content_type='application/xml; charset=utf-8')
 
 # --- ADMIN MONITOR DASHBOARD ---
-from .models import Aktivite, GunlukAktivite
 
 def log_ihlali(request):
     """Güvenlik ihlalini veritabanına kaydeder."""

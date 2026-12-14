@@ -5,8 +5,7 @@ from django.utils import timezone
 from django.core.cache import cache
 from django.conf import settings
 from django.db.models import Q
-from .models import GunlukAktivite, Icerik, Kategori
-from django.urls import reverse
+from .models import GunlukAktivite, Icerik
 from core.security_utils import get_client_ip
 
 

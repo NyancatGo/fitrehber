@@ -1,7 +1,7 @@
-"""HTML temizleyici golden-vector'ları (çapraz repo parite).
+"""HTML temizleyici golden-vector'ları (web/ ve api/ arası parite).
 
-Bu vektörler `fitrehber-api/api/html_sanitizer_fixtures.py` ile BİREBİR aynı
-olmalıdır. İki repo ayrı cPanel hesaplarında ayrı ayrı deploy edildiği için
+Bu vektörler `api/api/html_sanitizer_fixtures.py` ile BİREBİR aynı
+olmalıdır. `web/` ve `api/` production'da ayrı cPanel hesaplarında ayrı ayrı deploy edildiği için
 ortak bir Python paketi paylaşılamıyor; bunun yerine projenin mevcut parite
 deseni kullanılıyor (``MIRROR_SUTUNLARI`` gibi).
 

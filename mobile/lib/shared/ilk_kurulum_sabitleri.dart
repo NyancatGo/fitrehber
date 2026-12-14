@@ -5,7 +5,7 @@
 /// İlk kurulum ve profil düzenlemede izin verilen fitness hedefleri.
 /// Bu liste guncellenirse API ve web tarafi da senkronize edilmeli
 /// (api/serializers.py: ONBOARDING_GOAL_CHOICES,
-///  WEB/posts/forms.py: ONBOARDING_GOAL_CHOICES).
+///  web/posts/forms.py: ONBOARDING_GOAL_CHOICES).
 const List<String> onboardingGoalChoices = [
   'Yağ kaybı',
   'Kas kazanımı',

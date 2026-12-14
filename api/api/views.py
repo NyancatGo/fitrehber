@@ -518,7 +518,7 @@ class IcerikListesi(IcerikEngagementContextMixin, generics.ListCreateAPIView):
         # ONEMLI: get_permissions sinif duzeyindeki permission_classes
         # listesini gormezden gelir; IsActiveUser'i burada da elle eklemezsek
         # banli/susturulmus kullanici GET/POST yapmaya devam eder
-        # (Antigravity Faz 1 boslugu).
+        # (guvenlik incelemesinde bulunan izin boslugu).
         if self.request.method == 'POST':
             return [IsAuthenticated(), IsActiveUser(), IsOnboardedUser()]
         return [IsActiveUser(), IsOnboardedUser()]
@@ -1453,7 +1453,7 @@ class OgunSil(WriteScopedThrottleMixin, APIView):
 class OgunGuncelle(WriteScopedThrottleMixin, APIView):
     """Tek atomic PATCH ile bir OgunKaydi'nin miktar+makro alanlarini gunceller.
 
-    Antigravity #2 — Eski 'POST + DELETE' iki-istek workflow'unun atomic
+    Eski 'POST + DELETE' iki-istek workflow'unun atomic
     olmamasi (network kesilirse duplicate kayit kalir) sebebiyle eklendi.
     Mobil tek istek atar, sunucu transaction.atomic() icinde tum islemi
     yurutur.

@@ -14,7 +14,7 @@ Yani kayıtlı bir kullanıcı, site yöneticisinin oturumunda çalışan kalıc
 (stored) XSS enjekte edebilirdi.
 
 Parite notu: Mobil API aynı etiket listesini **zaten** temizliyor
-(``fitrehber-api/api/serializers.py`` → ``_normalize_article_blocks``). Bu
+(``api/api/serializers.py`` → ``_normalize_article_blocks``). Bu
 modül aynı listeyi kullanır; böylece WEB ile mobil aynı içeriği gösterir.
 """
 

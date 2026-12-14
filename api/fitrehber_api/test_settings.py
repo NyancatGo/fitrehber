@@ -26,7 +26,7 @@ CACHES = {
 
 # Production'daki guvenlik basliklari (SECURE_SSL_REDIRECT, HSTS, secure cookies)
 # testte aktif kalirsa test istemcisi 301 alir ve butun testler kirilir.
-# WEB/core/test_settings.py ile ayni politikayi uygula.
+# web/core/test_settings.py ile ayni politikayi uygula.
 DEBUG = True
 SECURE_SSL_REDIRECT = False
 SECURE_HSTS_SECONDS = 0

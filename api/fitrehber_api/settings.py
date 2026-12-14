@@ -28,11 +28,11 @@ load_dotenv(BASE_DIR / '.env', override=True)
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
 # SECURITY WARNING: keep the secret key used in production secret!
-# WEB/core/settings.py ile ayni politika: DEBUG'da gecici bir gelistirme
+# web/core/settings.py ile ayni politika: DEBUG'da gecici bir gelistirme
 # anahtarina duser, aksi halde eksik SECRET_KEY'i sessizce Django'nun ilk
 # kullanimdaki ImproperlyConfigured hatasina birakmak yerine burada acikca
 # durdurur. CI test job'i placeholder bir SECRET_KEY veriyor
-# (.github/workflows/deploy-cpanel.yml), test_settings sonrasinda kendi
+# (.github/workflows/ci.yml), test_settings sonrasinda kendi
 # sabit anahtarini yaziyor.
 SECRET_KEY = os.getenv('SECRET_KEY')
 if not SECRET_KEY:
@@ -166,7 +166,7 @@ USE_I18N = True
 
 USE_TZ = True
 
-# WEB/core/settings.py ile ayni. Aksi halde API aynasindaki modeller
+# web/core/settings.py ile ayni. Aksi halde API aynasindaki modeller
 # AutoField PK uretir ve WEB'in BigAutoField semasiyla miraz olur
 # (Django W042 uyarilari).
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
@@ -231,7 +231,7 @@ CACHES = {
 }
 
 # ==================== PRODUCTION SECURITY ====================
-# Reverse proxy guven ayarlari — WEB/core/settings.py ile ayni politika.
+# Reverse proxy guven ayarlari — web/core/settings.py ile ayni politika.
 TRUST_PROXY_HEADERS = os.getenv('TRUST_PROXY_HEADERS', 'False') == 'True'
 
 if not DEBUG:

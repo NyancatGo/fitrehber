@@ -12,7 +12,10 @@ void main() {
       );
 
       expect(istek.codeChallenge, hasLength(43));
-      expect(istek.authorizationUrl.scheme, 'https');
+      expect(
+        istek.authorizationUrl.scheme,
+        Uri.parse(ApiSabitleri.webUrl).scheme,
+      );
       // OAuth başlangıcı WEB hostunda olmalı. Host, ortam degiskeniyle
       // degisebilecegi icin sabit kodlanmaz.
       expect(istek.authorizationUrl.host, Uri.parse(ApiSabitleri.webUrl).host);

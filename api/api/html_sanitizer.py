@@ -13,13 +13,13 @@ Yani kayıtlı bir kullanıcı, kalıcı (stored) XSS enjekte edebiliyordu.
 
 Parite notu
 -----------
-Bu modül, WEB reposundaki ``WEB/posts/html_sanitizer.py`` ile **birebir aynı**
+Bu modül, `web/` klasöründeki ``web/posts/html_sanitizer.py`` ile **birebir aynı**
 kuralları uygular (bs4 yolu). Altındaki ``html_sanitizer_stdlib`` modülü de
 WEB'in kopyasıdır; bs4 kurulu değilse o yola düşülür.
 
-İki repo ayrı cPanel hesabında ayrı ayrı deploy edildiği için ortak bir
+`web/` ve `api/` production'da ayrı cPanel hesaplarında ayrı ayrı deploy edildiği için ortak bir
 paket yerine golden-vector testleriyle senkron tutuluyor
-(``WEB/posts/tests_parite.py`` ve ``fitrehber-api/api/tests.py``).
+(``web/posts/tests_parite.py`` ve ``api/api/tests.py``).
 
 API tarafında ``<style>`` **her zaman** atılır: API'den içerik oluşturan
 normal kullanıcı CSS/phishing overlay'i yapabilirdi. Yalnızca superuser'ın

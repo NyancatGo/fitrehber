@@ -2,7 +2,7 @@
 
 Neden?
 
-`SECURITY_REVIEW.md` "Açık Sorunlar" listesinde CSP'nin olmadığı yazıyordu.
+Önceki bir güvenlik incelemesinde CSP'nin olmadığı açık sorun olarak yazılmıştı.
 Sayfa şu anda üç ayrı kaynaktan içerik gösteriyor:
 
 * Kullanıcı yazdığı makale/soru gövdesi (HTML) → `mark_safe` ile basılıyor

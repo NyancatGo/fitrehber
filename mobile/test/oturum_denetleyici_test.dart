@@ -2,7 +2,7 @@
 //   - HTTP auth hatası (String/Exception) -> oturum sonlandırılmalı (cikisYap)
 //   - DioException ağ hatası -> oturum KORUNMALI, profil önbellekten/boş gelmeli
 //
-// Antigravity Faz 2 #5 regresyon testi: çevrimdışıyken uygulama açılırken
+// Regresyon testi: çevrimdışıyken uygulama açılırken
 // kullanıcı zorla çıkışa atılmamalı.
 
 import 'package:dio/dio.dart';

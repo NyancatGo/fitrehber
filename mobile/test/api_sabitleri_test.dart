@@ -18,25 +18,38 @@
 // ---------------------------------------------------------------------------
 
 import 'package:fitrehber_mobile/core/constants/api_sabitleri.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('ApiSabitleri kök adresleri', () {
-    test('baseUrl ve webUrl varsayılan olarak üretim adreslerinde', () {
-      // Tanım verilmediğinde (normal CI koşusu) üretim adresi beklenir.
+    test('baseUrl ve webUrl varsayılanları derleme türüne göre seçilir', () {
+      // Tanım verilmediğinde: release -> üretim, debug/test -> yerel sunucu.
+      // `flutter test` debug modda koşar; bu yüzden yerel adres beklenir.
       const tanimli = String.fromEnvironment('API_BASE_URL');
       if (tanimli.isEmpty) {
-        expect(ApiSabitleri.baseUrl, 'https://api.fitrehber.com.tr/api');
+        expect(
+          ApiSabitleri.baseUrl,
+          kReleaseMode ? ApiSabitleri.uretimApiUrl : ApiSabitleri.yerelApiUrl,
+        );
       } else {
         expect(ApiSabitleri.baseUrl, tanimli);
       }
 
       const webTanimli = String.fromEnvironment('WEB_BASE_URL');
       if (webTanimli.isEmpty) {
-        expect(ApiSabitleri.webUrl, 'https://fitrehber.com.tr');
+        expect(
+          ApiSabitleri.webUrl,
+          kReleaseMode ? ApiSabitleri.uretimWebUrl : ApiSabitleri.yerelWebUrl,
+        );
       } else {
         expect(ApiSabitleri.webUrl, webTanimli);
       }
+    });
+
+    test('üretim adresleri değişmedi', () {
+      expect(ApiSabitleri.uretimApiUrl, 'https://api.fitrehber.com.tr/api');
+      expect(ApiSabitleri.uretimWebUrl, 'https://fitrehber.com.tr');
     });
 
     test('kendi profil ucu kullanici id icermez', () {

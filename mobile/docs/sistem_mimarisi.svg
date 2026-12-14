@@ -51,20 +51,20 @@
   <rect class="bg" width="1280" height="840" rx="0" />
 
   <text x="48" y="56" class="title">FitRehber Mobil Sistem Mimarisi</text>
-  <text x="48" y="84" class="subtitle">Flutter mobil istemci, WEB auth/portal katmanı, fitrehber-api REST katmanı, ortak veritabanı ve dış servisler.</text>
+  <text x="48" y="84" class="subtitle">Flutter mobil istemci, web/ auth/portal katmanı, api/ REST katmanı, ortak veritabanı ve dış servisler.</text>
 
   <rect x="40" y="122" width="280" height="590" rx="18" class="panel panel-mobile" />
   <rect x="360" y="122" width="260" height="590" rx="18" class="panel panel-web" />
   <rect x="660" y="122" width="280" height="590" rx="18" class="panel panel-api" />
   <rect x="980" y="122" width="260" height="590" rx="18" class="panel panel-data" />
 
-  <text x="64" y="158" class="layer-title">fitrehber-mobile</text>
+  <text x="64" y="158" class="layer-title">mobile/</text>
   <text x="64" y="178" class="layer-sub">Flutter / Riverpod / Dio</text>
 
-  <text x="384" y="158" class="layer-title">WEB</text>
+  <text x="384" y="158" class="layer-title">web/</text>
   <text x="384" y="178" class="layer-sub">Django Portal / allauth / Resend</text>
 
-  <text x="684" y="158" class="layer-title">fitrehber-api</text>
+  <text x="684" y="158" class="layer-title">api/</text>
   <text x="684" y="178" class="layer-sub">Django REST Framework / SimpleJWT</text>
 
   <text x="1004" y="158" class="layer-title">Veri &amp; Dış Servisler</text>

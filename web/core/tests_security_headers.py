@@ -1,7 +1,7 @@
 """Guvenlik basliklari (CSP, Referrer-Policy, Permissions-Policy) testleri.
 
-Once bu basliklar hic gonderilmiyordu (SECURITY_REVIEW.md'de acik sorun olarak
-isaretlenmisti).
+Once bu basliklar hic gonderilmiyordu (onceki bir guvenlik incelemesinde acik
+sorun olarak isaretlenmisti).
 """
 
 from unittest import mock

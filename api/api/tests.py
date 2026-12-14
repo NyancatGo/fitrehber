@@ -2013,7 +2013,7 @@ class ArticleMobileBlockLoggingTests(SimpleTestCase):
 
 class IsActiveUserPermissionTests(SimpleTestCase):
     """is_banned ve timeout_until kontrolu API katmaninda calismali.
-    Antigravity #1 — Ban Bypass zafiyeti icin regresyon kalkani."""
+    Ban atlatma (ban bypass) acigi icin regresyon testi."""
 
     def _request(self, *, is_authenticated=True, is_banned=False, timeout_until=None):
         from django.utils import timezone as _tz
@@ -2390,7 +2390,7 @@ class GoogleTokenExchangeTests(TestCase):
 
 
 class OgunEkleNegativeMacroTests(SimpleTestCase):
-    """Antigravity #6 — Custom food path'inde negatif makrolar reddedilmeli.
+    """Custom food path'inde negatif makrolar reddedilmeli.
 
     API modelleri managed=False oldugu icin DB hit'i mock'lariz; gercek
     validasyon view body'sinde Decimal/int parse sonrasi yapildigi icin
@@ -2447,7 +2447,7 @@ class OgunEkleNegativeMacroTests(SimpleTestCase):
 
 
 class GunlukToplamiRaceLockTests(SimpleTestCase):
-    """Antigravity #4 — _gunluk_toplami_guncelle select_for_update kullanmali.
+    """_gunluk_toplami_guncelle select_for_update kullanmali.
 
     Gercek concurrency testi DB driver'a bagli. Burada fonksiyon iskeletini
     inceleyerek select_for_update cagrisinin var oldugunu kanitliyoruz —
@@ -2640,8 +2640,8 @@ def Decimal_(value):
 
 
 # =============================================================================
-# Faz 1 boslugu — IcerikListesi/YorumListesi.get_permissions, IsActiveUser'i
-# atlayabilir miydi? (Antigravity ek bulgusu)
+# Izin boslugu — IcerikListesi/YorumListesi.get_permissions, IsActiveUser'i
+# atlayabilir miydi? (guvenlik incelemesi ek bulgusu)
 # =============================================================================
 
 
@@ -3125,7 +3125,7 @@ class AuthPayloadNameTests(SimpleTestCase):
 # normalize fonksiyonuna NFKD adimi eklendi, API'ye eklenmedi; 9.110 alias'in
 # 373'u iki tarafta farkli anahtar uretmeye basladi.
 #
-# WEB tarafindaki esi: WEB/posts/tests_parite.py
+# WEB tarafindaki esi: web/posts/tests_parite.py
 # ALTIN VEKTORLER IKI DOSYADA DA BIREBIR AYNI OLMALI.
 
 
@@ -3137,7 +3137,7 @@ class NormalizeParityTests(SimpleTestCase):
     hata mesaji yok, log yok, sadece sonuc yok.
     """
 
-    # (girdi, beklenen cikti) — WEB/posts/tests_parite.py ile ayni liste.
+    # (girdi, beklenen cikti) — web/posts/tests_parite.py ile ayni liste.
     ALTIN_VEKTORLER = (
         ('İçim Süzme Peynir', 'icim suzme peynir'),
         ('BİTTER ÇİKOLATA', 'bitter cikolata'),
@@ -3196,10 +3196,10 @@ class NormalizeParityTests(SimpleTestCase):
 class AramaParityTests(SimpleTestCase):
     """Besin aramasinin siralamasi ve miktar siniri WEB ile ayni olmali."""
 
-    # WEB/posts/beslenme_views.besin_ara ile birebir ayni olmali.
+    # web/posts/beslenme_views.besin_ara ile birebir ayni olmali.
     BEKLENEN_SIRALAMA = ('search_rank', '-is_verified', '-quality_score', 'isim')
 
-    # WEB/posts/beslenme_views._MAX_MIKTAR ile ayni olmali.
+    # web/posts/beslenme_views._MAX_MIKTAR ile ayni olmali.
     BEKLENEN_MAX_MIKTAR = Decimal('10000')
 
     def test_siralama_web_ile_ayni(self):
@@ -3235,10 +3235,10 @@ class MirrorSemaParityTests(SimpleTestCase):
     sutun yazmak, ancak uretimde sorgu atildiginda ortaya cikar.
 
     WEB tarafindaki esi ayni listeyi TERS yonde dogrular: orada bu sutunlarin
-    hala var oldugu kontrol edilir (bkz. WEB/posts/tests_parite.py).
+    hala var oldugu kontrol edilir (bkz. web/posts/tests_parite.py).
     """
 
-    # Mirror modellerin sutun listesi — fitrehber-api/api/models.py'den
+    # Mirror modellerin sutun listesi — api/api/models.py'den
     # uretildi. IKI DOSYADA DA BIREBIR AYNI OLMALI.
     #
     # WEB bu tablolara sutun EKLEYEBILIR (mirror onu gormek zorunda degil).
@@ -3347,7 +3347,7 @@ class MirrorSemaParityTests(SimpleTestCase):
                     set(beklenen),
                     msg=(
                         f'{tablo} mirror sutunlari degisti. Ayni degisikligi '
-                        'WEB/posts/tests_parite.py icine de tasi.'
+                        'web/posts/tests_parite.py icine de tasi.'
                     ),
                 )
 
@@ -3966,9 +3966,9 @@ class OnboardingHedefPariteTestleri(SimpleTestCase):
     sadece bir dropdown bozulmaz — KALORİ HESABI sessizce bozulur.
 
     Altın liste:
-      fitrehber-api/api/serializers.py → ONBOARDING_GOAL_CHOICES
-      WEB/posts/forms.py                → ONBOARDING_GOAL_CHOICES
-      fitrehber-mobile/lib/shared/ilk_kurulum_sabitleri.dart → onboardingGoalChoices
+      api/api/serializers.py → ONBOARDING_GOAL_CHOICES
+      web/posts/forms.py                → ONBOARDING_GOAL_CHOICES
+      mobile/lib/shared/ilk_kurulum_sabitleri.dart → onboardingGoalChoices
     """
 
     BEKLENEN = (
@@ -4008,7 +4008,7 @@ class SanitizerParityTests(SimpleTestCase):
       * WEB'de de hicbir temizleme yoktu (sadece mobil okuma tarafinda
         normalizer var).
 
-    ALTIN VEKTORLER `WEB/posts/html_sanitizer_fixtures.py` ile birebir ayni
+    ALTIN VEKTORLER `web/posts/html_sanitizer_fixtures.py` ile birebir ayni
     olmali (parite nobetcisi).
     """
 

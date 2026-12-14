@@ -2,8 +2,8 @@
 
 Neden var?
 ---------
-Bu modül, WEB reposundaki ``WEB/posts/html_sanitizer_stdlib.py`` dosyasının
-**birebir aynısıdır**. İki repo ayrı cPanel hesaplarında ayrı ayrı deploy
+Bu modül, `web/` klasöründeki ``web/posts/html_sanitizer_stdlib.py`` dosyasının
+**birebir aynısıdır**. `web/` ve `api/` production'da ayrı cPanel hesaplarında ayrı ayrı deploy
 edildiği için ortak bir Python paketi paylaşılamıyor; bunun yerine projenin
 mevcut parite deseni kullanılıyor (``MIRROR_SUTUNLARI`` gibi).
 

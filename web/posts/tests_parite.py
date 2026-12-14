@@ -11,7 +11,7 @@ yanar. Gecmiste tam olarak bu oldu ve aylarca fark edilmedi: buradaki
 373'u iki tarafta farkli anahtar uretmeye basladi. Hata mesaji yoktu, log
 yoktu — yalniz arama sonucu bostu.
 
-API tarafindaki esi: fitrehber-api/api/tests.py
+API tarafindaki esi: api/api/tests.py
   - NormalizeParityTests
   - AramaParityTests
 ALTIN VEKTORLER IKI DOSYADA DA BIREBIR AYNI OLMALI.
@@ -34,7 +34,7 @@ class NormalizeParityTests(SimpleTestCase):
     sessizce bos doner.
     """
 
-    # (girdi, beklenen cikti) — fitrehber-api/api/tests.py ile ayni liste.
+    # (girdi, beklenen cikti) — api/api/tests.py ile ayni liste.
     ALTIN_VEKTORLER = (
         ('İçim Süzme Peynir', 'icim suzme peynir'),
         ('BİTTER ÇİKOLATA', 'bitter cikolata'),
@@ -85,10 +85,10 @@ class NormalizeParityTests(SimpleTestCase):
 class AramaParityTests(SimpleTestCase):
     """Besin aramasinin siralamasi ve miktar siniri API ile ayni olmali."""
 
-    # fitrehber-api/api/views.BesinArama.get_queryset ile birebir ayni olmali.
+    # api/api/views.BesinArama.get_queryset ile birebir ayni olmali.
     BEKLENEN_SIRALAMA = ('search_rank', '-is_verified', '-quality_score', 'isim')
 
-    # fitrehber-api/api/views._MAX_MIKTAR ile ayni olmali.
+    # api/api/views._MAX_MIKTAR ile ayni olmali.
     BEKLENEN_MAX_MIKTAR = Decimal('10000')
 
     def test_siralama_api_ile_ayni(self):
@@ -102,7 +102,7 @@ class AramaParityTests(SimpleTestCase):
             kaynak.replace('"', "'"),
             msg=(
                 'Besin arama siralamasi API ile ayrildi. API tarafi: '
-                'fitrehber-api/api/views.py::BesinArama.get_queryset'
+                'api/api/views.py::BesinArama.get_queryset'
             ),
         )
 
@@ -118,10 +118,10 @@ class MirrorSemaParityTests(SimpleTestCase):
     yeniden adlandirilirsa KIRILIR — cunku o an API uretimde 500 dondurmeye
     baslar ve bunu haber verecek baska hicbir sey yoktur.
 
-    API tarafindaki esi: fitrehber-api/api/tests.py::MirrorSemaParityTests
+    API tarafindaki esi: api/api/tests.py::MirrorSemaParityTests
     """
 
-    # Mirror modellerin sutun listesi — fitrehber-api/api/models.py'den
+    # Mirror modellerin sutun listesi — api/api/models.py'den
     # uretildi. IKI DOSYADA DA BIREBIR AYNI OLMALI.
     #
     # WEB bu tablolara sutun EKLEYEBILIR (mirror onu gormek zorunda degil).
@@ -241,7 +241,7 @@ class MirrorSemaParityTests(SimpleTestCase):
                     set(),
                     msg=(
                         f'{tablo} tablosundan API mirror'"'"'inin dayandigi sutun(lar) '
-                        f'kaldirildi: {sorted(eksik)}. fitrehber-api/api/models.py '
+                        f'kaldirildi: {sorted(eksik)}. api/api/models.py '
                         'da guncellenmeli, yoksa API uretimde 500 doner.'
                     ),
                 )
@@ -307,7 +307,7 @@ class MirrorSemaParityTests(SimpleTestCase):
                         f'sutun(lar) var: {sorted(eksik)}. Bu sutunlar DB '
                         'tarafinda varsayilansiz NOT NULL ise, API INSERT '
                         'yaparken MySQL strict mode\'da 500 doner. Cozum: '
-                        'fitrehber-api/api/models.py icindeki ayni modele '
+                        'api/api/models.py icindeki ayni modele '
                         'alan ekle (managed=False) ya da WEB tarafinda sutuna '
                         'null=True veya default ver.'
                     ),
@@ -429,9 +429,9 @@ class OnboardingHedefPariteTests(SimpleTestCase):
     bozulur.
 
     Altın liste:
-      fitrehber-api/api/serializers.py → ONBOARDING_GOAL_CHOICES
-      WEB/posts/forms.py                → ONBOARDING_GOAL_CHOICES
-      fitrehber-mobile/lib/shared/ilk_kurulum_sabitleri.dart → onboardingGoalChoices
+      api/api/serializers.py → ONBOARDING_GOAL_CHOICES
+      web/posts/forms.py                → ONBOARDING_GOAL_CHOICES
+      mobile/lib/shared/ilk_kurulum_sabitleri.dart → onboardingGoalChoices
     """
 
     BEKLENEN = (
@@ -476,7 +476,7 @@ class SanitizerParityTests(SimpleTestCase):
         yazilabiliyordu.
 
     Artik ikisi de ayni kurallari uyguluyor. ALTIN VEKTORLER
-    `fitrehber-api/api/html_sanitizer_fixtures.py` ile birebir ayni olmali.
+    `api/api/html_sanitizer_fixtures.py` ile birebir ayni olmali.
     """
 
     def test_golden_vectors_ayni_sonucu(self):

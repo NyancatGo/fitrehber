@@ -1,7 +1,7 @@
 """Web beslenme takibi: sayfa + JSON endpoint'leri.
 
 Sunucu mantigi (toplam yeniden hesaplama, makro hesabi, ogun ekle/sil/guncelle,
-su ekle) mobil API'deki `fitrehber-api/api/views.py` ile birebir ayni davranisi
+su ekle) mobil API'deki `api/api/views.py` ile birebir ayni davranisi
 uretir; tek fark session-auth (login_required) + CSRF kullanmasidir. Gunluk
 toplam agregasyonu `_gunluk_toplami_guncelle` icinde row-level lock altinda
 yeniden hesaplanir, boylece eszamanli ekle/sil yarisi tutar tutmaz.
@@ -122,7 +122,7 @@ def _parse_tarih(raw):
 def _gunluk_toplami_guncelle(user, tarih):
     """Kullanicinin o gune ait kalori/makro toplamini lock altinda yeniden hesaplar.
 
-    Kaynak: fitrehber-api/api/views.py `_gunluk_toplami_guncelle`. Cagiran kod
+    Kaynak: api/api/views.py `_gunluk_toplami_guncelle`. Cagiran kod
     transaction.atomic() icinde olmali (select_for_update gereksinimi).
     """
     GunlukBeslenmeSu.objects.get_or_create(

@@ -6,7 +6,9 @@
 # bu dosyayi guncelle.
 
 # Web framework
-Django>=5.2,<6.1
+# web/requirements.txt ile AYNI aralik olmali: iki uygulama ayni veritabanini
+# (auth_user, django_session...) paylasiyor ve sema web/ tarafinda yonetiliyor.
+Django>=5.2,<6.0
 
 # REST API katmani
 djangorestframework>=3.15,<4

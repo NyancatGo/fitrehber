@@ -26,9 +26,9 @@ En hızlı yol Docker: `docker compose up --build` (ayrıntılar kök [README](R
 - Göndermeden önce ilgili testleri çalıştır:
 
 ```bash
-cd web && python manage.py test --settings=core.test_settings
-cd api && python manage.py test --settings=fitrehber_api.test_settings
-cd mobile && flutter analyze && flutter test
+(cd web && python manage.py test --settings=core.test_settings)
+(cd api && python manage.py test --settings=fitrehber_api.test_settings)
+(cd mobile && flutter analyze && flutter test)
 ```
 
 ## Commit ve PR

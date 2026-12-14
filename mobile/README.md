@@ -4,10 +4,11 @@ FitRehber Mobil; beslenme takibi, kişisel hedef hesaplama, sağlık içerikleri
 forum, profil yönetimi ve yapay zeka asistanını tek uygulamada birleştiren Flutter
 tabanlı bir fitness rehberi uygulamasıdır.
 
-Bu repo yalnızca bir mobil arayüz değildir. Mobil uygulama, WEB projesinin sahip
-olduğu kayıt/e-posta doğrulama/şifre sıfırlama akışlarıyla ve `fitrehber-api`
-projesinin sunduğu JWT tabanlı REST API katmanıyla birlikte çalışan üç parçalı
-FitRehber sisteminin mobil istemcisidir.
+Bu klasör yalnızca bir mobil arayüz değildir. Mobil uygulama, aynı repodaki
+[`web/`](../web) projesinin sahip olduğu kayıt/e-posta doğrulama/şifre sıfırlama
+akışlarıyla ve [`api/`](../api) projesinin sunduğu JWT tabanlı REST API katmanıyla
+birlikte çalışan üç parçalı FitRehber sisteminin mobil istemcisidir. Genel bakış ve
+tek komutla demo için [kök README](../README.md)'ye bakın.
 
 ## İçindekiler
 
@@ -26,8 +27,8 @@ FitRehber sisteminin mobil istemcisidir.
 | Alan | Açıklama |
 | --- | --- |
 | Kimlik doğrulama | E-posta/parola, Google OAuth 2.0 + PKCE, JWT access/refresh token ve güvenli token saklama. |
-| E-posta doğrulama | Mobil kayıt WEB projesindeki `/mobile/auth/register/` endpointine gider; kullanıcı inactive açılır ve doğrulama maili gönderilir. |
-| Şifre sıfırlama | Mobil uygulama reset talebini WEB endpointine iletir; reset linki mevcut güvenli web reset sayfasına gider. |
+| E-posta doğrulama | Mobil kayıt `web/` projesindeki `/mobile/auth/register/` endpointine gider; kullanıcı inactive açılır ve doğrulama maili gönderilir. |
+| Şifre sıfırlama | Mobil uygulama reset talebini `web/` endpointine iletir; reset linki mevcut güvenli web reset sayfasına gider. |
 | Oturum yönetimi | Riverpod tabanlı `OturumDenetleyici`, token/profil/ilk kurulum durumuna göre uygulama yönünü belirler. |
 | Backend entegrasyonu | Dio tabanlı `ApiServisi`, token ekleme, 401 sonrası refresh ve kullanıcı dostu hata yönetimini merkezi olarak yürütür. |
 | Beslenme takibi | Günlük kalori, makro ve su hedefleri Mifflin-St Jeor + sabit aktivite çarpanı ile hesaplanır. |
@@ -38,7 +39,7 @@ FitRehber sisteminin mobil istemcisidir.
 
 ## Sistem Mimarisi
 
-Aşağıdaki mimari FitRehber Mobil'in WEB, API, veritabanı ve dış servislerle
+Aşağıdaki mimari FitRehber Mobil'in web sitesi, API, veritabanı ve dış servislerle
 ilişkisini gösterir. Diyagram repo içinde SVG olarak tutulur ve GitHub README'de
 doğrudan görüntülenir.
 
@@ -48,10 +49,10 @@ Mimari üç ana sahiplik sınırına ayrılır:
 
 | Katman | Sorumluluk |
 | --- | --- |
-| `fitrehber-mobile` | Flutter UI, Riverpod state yönetimi, Dio istekleri, yerel hesaplama, token saklama. |
-| `WEB` | Kayıt, e-posta doğrulama, şifre sıfırlama, Resend/allauth akışları ve portal davranışları. |
-| `fitrehber-api` | JWT login/refresh, profil, beslenme, içerik, yorum, AI ve mobil REST endpointleri. |
-| `MariaDB / MySQL` | WEB tarafından yönetilen, API tarafından `managed=False` mirror modellerle okunan ortak veri şeması. |
+| `mobile/` | Flutter UI, Riverpod state yönetimi, Dio istekleri, yerel hesaplama, token saklama. |
+| `web/` | Kayıt, e-posta doğrulama, şifre sıfırlama, Resend/allauth akışları ve portal davranışları. |
+| `api/` | JWT login/refresh, profil, beslenme, içerik, yorum, AI ve mobil REST endpointleri. |
+| `MariaDB / MySQL` | `web/` tarafından yönetilen, `api/` tarafından `managed=False` mirror modellerle okunan ortak veri şeması. |
 | Dış servisler | Google OAuth ve Xiaomi MiMo AI API entegrasyonları. |
 
 ## Temel Akışlar
@@ -78,15 +79,15 @@ e-posta doğrulama ekranına yönlendirilir.
 ```text
 KayitEkrani
 -> KimlikServisi.kayitOl
--> POST https://fitrehber.com.tr/mobile/auth/register/
--> WEB KullaniciKayitFormu validasyonu
+-> POST {WEB_BASE_URL}/mobile/auth/register/
+-> web/ KullaniciKayitFormu validasyonu
 -> user.is_active = False
 -> EmailAddress.send_confirmation(...)
 -> Resend / BrowserConsole backend
 -> EpostaDogrulamaEkrani
 ```
 
-Kayıt, doğrulama maili ve şifre sıfırlama akışları WEB projesinin sahipliğinde
+Kayıt, doğrulama maili ve şifre sıfırlama akışları `web/` projesinin sahipliğinde
 kalır. Mobil uygulama bu akışları JSON endpointleri üzerinden başlatır.
 
 ### 3. Normal API İsteği
@@ -96,7 +97,7 @@ Ekran
 -> Provider / Denetleyici
 -> ApiServisi
 -> Authorization: Bearer <access>
--> fitrehber-api DRF view
+-> api/ DRF view
 -> JSON model dönüşümü
 -> Riverpod state update
 -> Flutter rebuild
@@ -124,9 +125,9 @@ dosyasında merkezi tutulur ve testlerle korunur.
 
 ```text
 Mobil state + code_verifier üretir
--> WEB /accounts/mobile-google/start/
+-> web/ /accounts/mobile-google/start/
 -> Google/allauth doğrulaması
--> WEB MobileOAuthCode üretir
+-> web/ MobileOAuthCode üretir
 -> fitrehber://oauth/callback veya web callback
 -> API /api/auth/google/token/
 -> state + code_verifier kontrolü
@@ -252,17 +253,22 @@ Bu bölüm, projede değişiklik yapılırken hangi katmana bakılması gerekti�
 
 ## Kurulum
 
-Flutter SDK kurulu olmalıdır.
+Flutter SDK kurulu olmalıdır. Önce kök dizinde `docker compose up --build` ile
+yerel web ve API sunucularını başlatın (bkz. [kök README](../README.md)).
 
 ```bash
 flutter pub get
-flutter run
+flutter run        # Android emülatörü: debug derleme yerel sunucuya (10.0.2.2) bağlanır
 ```
 
-WEB build/ön test için:
+Debug derlemede adres verilmezse uygulama `http://10.0.2.2:8001/api` ve
+`http://10.0.2.2:8000` adreslerini kullanır; canlı sunucuya yalnızca release
+derlemesi bağlanır. Başka bir cihaz veya platform için adresleri açıkça verin:
 
 ```bash
-flutter run -d chrome
+flutter run -d chrome \
+  --dart-define=API_BASE_URL=http://localhost:8001/api \
+  --dart-define=WEB_BASE_URL=http://localhost:8000
 ```
 
 ## Test ve Doğrulama

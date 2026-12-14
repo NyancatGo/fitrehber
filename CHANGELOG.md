@@ -11,3 +11,15 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini v
 - Yerel geliştirme için SQLite desteği (`DB_ENGINE=sqlite`).
 - MIT lisansı, katkı rehberi, davranış kuralları, güvenlik politikası, issue ve PR şablonları.
 - GitHub Actions CI: web, API ve mobil testleri, `check --deploy`, eksik migration kontrolü ve Docker demo testi.
+
+### Değişti
+
+- Mobil uygulama debug derlemede varsayılan olarak yerel sunucuya (`10.0.2.2`) bağlanır; canlı sunucuya yalnızca release derlemesi bağlanır.
+- API'nin Django sürüm aralığı web ile aynı yapıldı (`>=5.2,<6.0`); iki uygulama aynı veritabanını paylaşıyor.
+- `NOTICE.md` Türk ev yemekleri verisinin karşılaştırıldığı kaynakları listeliyor.
+
+### Düzeltildi
+
+- README ve CONTRIBUTING'deki test komutları art arda yapıştırıldığında da çalışıyor.
+- Eski çoklu repo düzeninden kalan yol ve isim göndermeleri güncellendi.
+- `mobile/pubspec.lock` artık git tarafından yok sayılmıyor.

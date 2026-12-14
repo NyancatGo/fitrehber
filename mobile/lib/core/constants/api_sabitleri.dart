@@ -6,6 +6,8 @@
 // sadece burası güncellenir ve tüm uygulama otomatik olarak yeni adresi kullanır.
 // ---------------------------------------------------------------------------
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
+
 /// Backend API uç noktalarının merkezi tanımı.
 ///
 /// Sınıf örneği oluşturulmaz; tüm üyeler `static`tir ve doğrudan
@@ -14,24 +16,37 @@ class ApiSabitleri {
   /// Mobil uygulamanın veri alışverişi yaptığı ana API kök adresi.
   ///
   /// Ortam değiştirme: `--dart-define=API_BASE_URL=https://.../api` ile
-  /// verilebilir. Verilmezse üretim adresi kullanılır.
+  /// verilebilir. Verilmezse:
+  ///   - release derlemesi üretim adresini kullanır,
+  ///   - debug/profile derlemesi yerel geliştirme sunucusunu kullanır
+  ///     (`10.0.2.2`, Android emülatöründen bilgisayarın `localhost`'udur).
   ///
-  /// Önceden adres doğrudan kod içine yazılıydı; bu yüzden debug/CI/fork
-  /// build'leri de CANLI API'ye ve canlı MySQL'e bağlanıyordu. Test
-  /// yapmak veya staging kurmak imkânsızdı.
+  /// Böylece repoyu klonlayıp `flutter run` diyen biri yanlışlıkla canlı
+  /// API'ye ve canlı veritabanına yazmaz.
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://api.fitrehber.com.tr/api',
+    defaultValue: kReleaseMode ? uretimApiUrl : yerelApiUrl,
   );
 
   /// Web sitesinin kök adresi. Bazı kimlik doğrulama işlemleri web tarafında
   /// JSON uç noktaları üzerinden yürütüldüğü için ayrıca tutulur.
   ///
   /// Ortam değiştirme: `--dart-define=WEB_BASE_URL=https://...`
+  /// Varsayılanı `baseUrl` ile aynı kurala uyar (release: üretim, debug: yerel).
   static const String webUrl = String.fromEnvironment(
     'WEB_BASE_URL',
-    defaultValue: 'https://fitrehber.com.tr',
+    defaultValue: kReleaseMode ? uretimWebUrl : yerelWebUrl,
   );
+
+  /// Üretim (canlı) adresleri.
+  static const String uretimApiUrl = 'https://api.fitrehber.com.tr/api';
+  static const String uretimWebUrl = 'https://fitrehber.com.tr';
+
+  /// Yerel geliştirme adresleri (`docker compose up` ile ayağa kalkan demo).
+  /// iOS simülatörü, masaüstü veya web için `--dart-define` ile
+  /// `http://localhost:8001/api` ve `http://localhost:8000` verilebilir.
+  static const String yerelApiUrl = 'http://10.0.2.2:8001/api';
+  static const String yerelWebUrl = 'http://10.0.2.2:8000';
 
   /// Medya dosyalarının (avatar, içerik görselleri vb.) kök adresi.
   ///

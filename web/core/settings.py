@@ -264,7 +264,7 @@ MEDIA_URL = '/media/'
 # Dosyaların bilgisayarda saklanacağı fiziksel klasör
 #
 # MEDIA_ROOT ortam değişkeni ile ayarlanabilir. Neden:
-#   * API (fitrehber-api) ayrı bir cPanel hesabında çalışıyor ve aynı
+#   * API (`api/`) ayrı bir cPanel hesabında çalışıyor ve aynı
 #     /media/ yolunu servis ediyor. İki sürecin aynı dizini kullanması
 #     gerekiyor; ortak bir yol (env) burada tek noktadan ayarlanabilir.
 #   * WEB'de sabit kodlanmışken, API tarafında MEDIA_ROOT ayarı yapılsa bile
@@ -416,7 +416,7 @@ CACHES = {
             # Varsayilan 300 cok kisaydi: tablo bu esigi asinca Django en eski
             # satirlari siler ve AKTIF rate-limit sayaclari daha suresi dolmadan
             # dusurulur — yani tarayici limiti zayiflar. Tablo paylasildigi icin
-            # (API de ayni tabloyu kullanir) bu deger her iki repoda AYNI
+            # (API de ayni tabloyu kullanir) bu deger hem web/ hem api/ ayarlarinda AYNI
             # olmali; aksi halde culling taraflardan farkli hesaplanir.
             'MAX_ENTRIES': 10000,
         },

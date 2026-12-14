@@ -170,16 +170,16 @@ flutter run \
   --dart-define=WEB_BASE_URL=http://10.0.2.2:8000
 ```
 
-`10.0.2.2`, Android emülatöründen bilgisayarın `localhost`'udur. `--dart-define` verilmezse uygulama canlı sunucuya bağlanır.
+`10.0.2.2`, Android emülatöründen bilgisayarın `localhost`'udur. Debug derlemede `--dart-define` verilmezse de bu yerel adresler kullanılır, yani `flutter run` canlı sunucuya dokunmaz; yalnızca release derlemesi canlı sunucuya bağlanır. iOS simülatörü, masaüstü veya web için `localhost` adreslerini `--dart-define` ile ver.
 
 </details>
 
 ### Testler
 
 ```bash
-cd web    && python manage.py test --settings=core.test_settings
-cd api    && python manage.py test --settings=fitrehber_api.test_settings
-cd mobile && flutter analyze && flutter test
+(cd web    && python manage.py test --settings=core.test_settings)
+(cd api    && python manage.py test --settings=fitrehber_api.test_settings)
+(cd mobile && flutter analyze && flutter test)
 ```
 
 CI her PR'da bu testleri, `check --deploy` güvenlik kontrolünü, eksik migration kontrolünü ve `docker compose up` demosunu çalıştırır.

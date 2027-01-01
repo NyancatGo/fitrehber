@@ -27,7 +27,7 @@ python-dotenv>=1.0,<2
 PyMySQL>=1.1,<2
 
 # Goruntu isleme (profil/icerik resim normalize, EXIF, thumbnail)
-Pillow>=10.0,<12
+Pillow>=13.0.0,<14
 
 # HTML parse (makale yazi_mobil_bloklar normalizer + dump scriptleri)
 beautifulsoup4>=4.12,<5
